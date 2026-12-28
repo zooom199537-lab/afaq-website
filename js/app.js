@@ -6357,7 +6357,7 @@
         (active
           ? 'bg-gradient-to-l from-[#881337] to-[#e11d48] text-white border-rose-400 shadow-md'
           : 'bg-white dark:bg-[#132329] text-slate-700 dark:text-slate-200 border-[#e4dacb] dark:border-slate-700 hover:border-rose-400') +
-        '">' + ((c.code === 'sports') ? '<span class="text-sm leading-none">' + c.flag + '</span>' : '<img src="https://flagcdn.com/w40/' + c.code + '.png" alt="" class="w-5 h-3.5 rounded-sm object-cover" loading="lazy" />') + '<span>' + esc(c.name) + '</span></button>';
+        '">' + ((c.code === 'sports' || c.code === 'kids') ? '<span class="text-sm leading-none">' + c.flag + '</span>' : '<img src="https://flagcdn.com/w40/' + c.code + '.png" alt="" class="w-5 h-3.5 rounded-sm object-cover" loading="lazy" />') + '<span>' + esc(c.name) + '</span></button>';
     }).join('');
     countriesBar.querySelectorAll('[data-tvcc]').forEach(btn => {
       btn.addEventListener('click', () => {

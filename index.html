@@ -991,6 +991,34 @@
   #tvEmbFsExitBtn { display: none; position: fixed; top: 14px; right: 14px; z-index: 2147483647; background: rgba(225,29,72,0.94); color: #fff; border: 1.5px solid rgba(255,255,255,0.7); border-radius: 9999px; padding: 7px 14px; font-size: 13px; font-weight: 800; box-shadow: 0 6px 20px rgba(0,0,0,0.45); cursor: pointer; }
   .tv-emb-in-fs #tvEmbFsExitBtn, :fullscreen #tvEmbFsExitBtn, :-webkit-full-screen #tvEmbFsExitBtn { display: inline-flex; align-items: center; gap: 4px; }
 </style>
+<style id="mobileScrollTurbo">
+  /* GPU-only smooth scrolling on mobile while keeping BOTH tickers moving smoothly */
+  @media (max-width: 900px), (hover: none) {
+    #snowHintBar,
+    .updates-ticker-wrap,
+    .updates-ticker-dot,
+    .live-tv-blink-dot,
+    #liveTvCornerBtn,
+    #liveNewsCornerBtn,
+    #rewardsCornerBtn,
+    #visitedCountriesBtn,
+    #musicToggleBtn,
+    #snowToggleBtn,
+    .ny-light,
+    .pulse-ring {
+      animation: none !important;
+    }
+    /* Keep nice static borders/glows instead of heavy repainting animations */
+    .updates-ticker-wrap { border-color: rgba(250, 204, 21, 0.55) !important; box-shadow: 0 2px 10px rgba(0,0,0,0.18) !important; }
+    #liveTvCornerBtn { box-shadow: 0 4px 14px rgba(225,29,72,0.28) !important; }
+    #liveNewsCornerBtn { box-shadow: 0 4px 14px rgba(2,132,199,0.28) !important; }
+  }
+  /* Skip off-screen rendering for heavy sections */
+  #articlesGrid, #gamesSection, #booksSection, #animeStoriesSection {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 700px;
+  }
+</style>
 </head>
 <body class="min-h-screen">
   <div id="google_translate_element" class="notranslate"></div>
@@ -3282,7 +3310,7 @@
 </nav>
 
 
-<script src="js/app.js?v=3" defer></script>
+<script src="js/app.js?v=4" defer></script>
 <div id="afaqShareToast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#0f4c5c] text-white text-xs font-extrabold shadow-lg">✓ تم نسخ الرابط</div>
 <!-- New Year 2027 Greeting Card Maker Modal -->
 <div id="nyCardModal" class="hidden" style="position:fixed;inset:0;z-index:90;background:rgba(2,6,23,0.72);display:none;align-items:center;justify-content:center;padding:16px;">

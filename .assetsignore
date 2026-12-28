@@ -1,0 +1,10 @@
+.git
+.github
+scripts
+wrangler.jsonc
+wrangler.toml
+.assetsignore
+__pycache__
+*.py
+*.yml
+*.yaml

@@ -1,0 +1,37 @@
+name: Update Live TV Channels
+
+on:
+  schedule:
+    # Every 6 hours (00:00, 06:00, 12:00, 18:00 UTC = 03:00, 09:00, 15:00, 21:00 UTC+3)
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-tv:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check IPTV streams and update data/tv/*.json
+        run: python3 scripts/update_tv_channels.py
+
+      - name: Commit and push updated channel lists
+        run: |
+          if [ -n "$(git status --porcelain data/tv)" ]; then
+            git config user.name "afaq-tv-bot"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add data/tv/*.json
+            git commit -m "Auto-update working Live TV channels ($(date -u +%Y-%m-%d_%H:%M))"
+            git push
+          else
+            echo "No TV channel changes detected."
+          fi

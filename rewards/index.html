@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ركن المكافآت والمهام | موسوعة آفاق</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Supabase JS v2 (Publishable key only - safe with RLS enabled) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-71EG6ZXVRC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-71EG6ZXVRC');
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(ellipse 80% 50% at 15% 0%, rgba(56, 189, 248, 0.14), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 85% 10%, rgba(250, 204, 21, 0.11), transparent 55%),
+        radial-gradient(ellipse 60% 45% at 50% 95%, rgba(16, 185, 129, 0.10), transparent 60%),
+        linear-gradient(165deg, #050d13 0%, #091c25 48%, #040b10 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      padding-bottom: 56px;
+      overflow-x: hidden;
+    }
+
+    /* Smooth luxury LED animations (pure CSS, 0% server load) */
+    @keyframes ledBlueYellow {
+      0%, 100% {
+        border-color: rgba(56, 189, 248, 0.9);
+        box-shadow: 0 0 18px rgba(56, 189, 248, 0.34), inset 0 0 10px rgba(56, 189, 248, 0.12);
+      }
+      50% {
+        border-color: rgba(250, 204, 21, 0.92);
+        box-shadow: 0 0 20px rgba(250, 204, 21, 0.32), inset 0 0 10px rgba(250, 204, 21, 0.12);
+      }
+    }
+    @keyframes sectionLedCycle {
+      0%, 100% {
+        border-color: rgba(56, 189, 248, 0.72);
+        box-shadow: 0 6px 22px -6px rgba(56, 189, 248, 0.32), inset 0 1px 0 rgba(255,255,255,0.08);
+      }
+      25% {
+        border-color: rgba(250, 204, 21, 0.75);
+        box-shadow: 0 6px 22px -6px rgba(250, 204, 21, 0.30), inset 0 1px 0 rgba(255,255,255,0.08);
+      }
+      50% {
+        border-color: rgba(52, 211, 153, 0.75);
+        box-shadow: 0 6px 22px -6px rgba(52, 211, 153, 0.30), inset 0 1px 0 rgba(255,255,255,0.08);
+      }
+      75% {
+        border-color: rgba(167, 139, 250, 0.75);
+        box-shadow: 0 6px 22px -6px rgba(167, 139, 250, 0.32), inset 0 1px 0 rgba(255,255,255,0.08);
+      }
+    }
+    @keyframes shimmerBar {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wallet, .auth-banner, .card, .w-card, .ref-box, .prog-fill { animation: none !important; }
+    }
+
+    /* Top bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(5, 13, 19, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.09);
+      padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 8px;
+      font-weight: 900; font-size: 16px;
+      background: linear-gradient(90deg, #fde047, #38bdf8, #fde047);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerBar 5s linear infinite;
+    }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .back-btn, .auth-top-btn {
+      text-decoration: none; color: #f1f5f9; font-weight: 800; font-size: 12.5px;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16);
+      padding: 7px 14px; border-radius: 12px; transition: 0.2s; cursor: pointer; font-family: inherit;
+    }
+    .auth-top-btn {
+      border-color: rgba(56,189,248,0.65);
+      background: linear-gradient(135deg, rgba(2,132,199,0.28), rgba(250,204,21,0.14));
+      color: #fef08a;
+    }
+    .back-btn:hover, .auth-top-btn:hover { background: rgba(56, 189, 248, 0.24); border-color: #38bdf8; color: #fff; }
+
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 20px 14px; }
+
+    /* Auth Card (moves to bottom slot automatically after sign-in!) */
+    .auth-banner {
+      background: linear-gradient(135deg, rgba(13, 52, 68, 0.82), rgba(7, 19, 27, 0.94));
+      backdrop-filter: blur(12px);
+      border: 1.5px solid #38bdf8;
+      animation: ledBlueYellow 3s ease-in-out infinite;
+      border-radius: 20px; padding: 15px 18px; margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .auth-banner.signed-in {
+      animation: none;
+      margin-top: 26px;
+      margin-bottom: 0;
+      border-color: rgba(52, 211, 153, 0.45);
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.32), rgba(7, 20, 26, 0.88));
+      box-shadow: 0 8px 24px -10px rgba(16, 185, 129, 0.35);
+    }
+    .auth-banner-title { font-size: 14.5px; font-weight: 800; color: #fff; }
+    .auth-banner-sub { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+
+    /* Luxury Wallet Hero */
+    .wallet {
+      position: relative;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(250, 204, 21, 0.16), transparent 45%),
+        radial-gradient(circle at 12% 80%, rgba(56, 189, 248, 0.16), transparent 48%),
+        linear-gradient(135deg, #0d3a49 0%, #071d27 65%, #0b2c38 100%);
+      border: 2px solid #38bdf8;
+      animation: ledBlueYellow 3.2s ease-in-out infinite;
+      border-radius: 26px; padding: 24px 22px; margin-bottom: 22px;
+      overflow: hidden;
+    }
+    .wallet-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .bal-label { font-size: 12.5px; font-weight: 700; color: #94a3b8; letter-spacing: 0.2px; }
+    .bal-usd {
+      font-size: 38px; font-weight: 900; line-height: 1.08; margin-top: 2px;
+      background: linear-gradient(90deg, #fef08a 0%, #facc15 45%, #fde68a 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 12px rgba(250, 204, 21, 0.25));
+    }
+    .bal-local { font-size: 16px; font-weight: 800; color: #7dd3fc; margin-top: 5px; }
+    .bal-pts {
+      display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px;
+      margin-top: 10px; padding: 5px 13px; border-radius: 999px;
+      background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.14);
+      font-size: 12.5px; font-weight: 800; color: #fff;
+    }
+    .mini-btn {
+      background: rgba(56,189,248,0.18); border: 1px solid rgba(56,189,248,0.45);
+      color: #e0f2fe; border-radius: 999px; padding: 2px 10px; font-size: 11px;
+      font-family: inherit; font-weight: 800; cursor: pointer; transition: 0.2s;
+    }
+    .mini-btn:hover { background: rgba(56,189,248,0.35); }
+    .conv-box {
+      min-width: 240px; flex: 1; max-width: 320px;
+      background: rgba(5, 13, 19, 0.55); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px; padding: 14px;
+    }
+    .conv-box label { display: block; font-size: 12px; font-weight: 800; color: #e2e8f0; margin-bottom: 7px; }
+    .conv-box select {
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      background: #07141a; color: #fff; border: 1.5px solid rgba(56,189,248,0.7);
+      font-family: inherit; font-size: 13px; font-weight: 700; outline: none;
+    }
+    .prog-wrap { margin-top: 18px; }
+    .prog-label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: #e2e8f0; margin-bottom: 7px; }
+    .prog-bar {
+      width: 100%; height: 11px; background: rgba(255,255,255,0.12);
+      border-radius: 999px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);
+    }
+    .prog-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #facc15, #34d399, #38bdf8);
+      background-size: 200% 100%;
+      animation: shimmerBar 3.6s linear infinite;
+      border-radius: 999px; transition: width 0.35s ease;
+    }
+
+    /* Section Headings */
+    .sec-title {
+      font-size: 18.5px; font-weight: 900; margin: 26px 0 14px; color: #f8fafc;
+      display: flex; align-items: center; gap: 9px;
+    }
+    .sec-title::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(90deg, rgba(56,189,248,0.45), rgba(250,204,21,0.25), transparent);
+    }
+
+    /* LED Task Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 13px; }
+    .card {
+      background: linear-gradient(155deg, rgba(16, 38, 49, 0.85), rgba(6, 17, 24, 0.92));
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(56, 189, 248, 0.5);
+      animation: sectionLedCycle 7s linear infinite;
+      border-radius: 20px; padding: 17px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      transition: transform 0.22s ease, filter 0.22s ease;
+    }
+    .card:nth-child(1) { animation-delay: 0s; }
+    .card:nth-child(2) { animation-delay: -1s; }
+    .card:nth-child(3) { animation-delay: -2s; }
+    .card:nth-child(4) { animation-delay: -3s; }
+    .card:nth-child(5) { animation-delay: -4s; }
+    .card:nth-child(6) { animation-delay: -5s; }
+    .card:nth-child(7) { animation-delay: -6s; }
+    .card:hover { transform: translateY(-4px); filter: brightness(1.08); }
+    .c-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .c-icon {
+      width: 44px; height: 44px; border-radius: 14px;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 22px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.18);
+    }
+    .c-badge {
+      font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.28);
+    }
+    .c-badge.high {
+      background: rgba(250, 204, 21, 0.16); color: #fde047; border-color: rgba(250,204,21,0.34);
+    }
+    .c-title { font-size: 15.5px; font-weight: 900; color: #fff; margin-bottom: 5px; }
+    .c-desc { font-size: 12.5px; color: #cbd5e1; line-height: 1.6; }
+
+    .c-btn {
+      width: 100%; padding: 10px 14px; border-radius: 13px; border: none; cursor: pointer;
+      font-family: inherit; font-size: 13px; font-weight: 800;
+      background: linear-gradient(135deg, #0284c7, #0ea5e9); color: #fff;
+      box-shadow: 0 6px 16px -6px rgba(14, 165, 233, 0.65);
+      transition: transform 0.15s, filter 0.2s;
+      text-align: center; text-decoration: none; display: block;
+    }
+    .c-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+    .c-btn.gold {
+      background: linear-gradient(135deg, #d97706, #facc15); color: #07141a;
+      box-shadow: 0 6px 16px -6px rgba(250, 204, 21, 0.6);
+    }
+    .c-btn.danger {
+      background: rgba(239, 68, 68, 0.18); color: #fecaca;
+      border: 1px solid rgba(239,68,68,0.45); box-shadow: none;
+    }
+    .c-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    /* Referral Box with LED Glow */
+    .ref-box {
+      background: linear-gradient(135deg, rgba(12, 46, 62, 0.72), rgba(7, 20, 28, 0.92));
+      border: 1.5px solid #38bdf8;
+      animation: ledBlueYellow 3.8s ease-in-out infinite;
+      border-radius: 20px; padding: 18px; margin-top: 22px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .ref-input {
+      flex: 1; min-width: 200px; background: #050e14; color: #7dd3fc;
+      border: 1px solid rgba(56,189,248,0.3); border-radius: 12px;
+      padding: 9px 12px; font-size: 12px; direction: ltr; text-align: left;
+    }
+
+    /* Withdraw Cards with LED borders */
+    .w-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 13px; }
+    .w-card {
+      background: linear-gradient(155deg, rgba(14, 30, 40, 0.85), rgba(6, 15, 22, 0.94));
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      animation: sectionLedCycle 8.5s linear infinite;
+      border-radius: 18px; padding: 16px;
+    }
+    .w-card:nth-child(2) { animation-delay: -2.1s; }
+    .w-card:nth-child(3) { animation-delay: -4.2s; }
+    .w-card:nth-child(4) { animation-delay: -6.3s; }
+    .w-card.unlocked {
+      border-color: #facc15 !important;
+      animation: ledBlueYellow 2.4s ease-in-out infinite;
+      background: linear-gradient(155deg, rgba(161, 98, 7, 0.22), rgba(7, 20, 26, 0.94));
+    }
+    .w-lock {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+      background: rgba(239, 68, 68, 0.16); color: #fca5a5; margin-bottom: 9px;
+    }
+    .w-card.unlocked .w-lock { background: rgba(34, 197, 94, 0.22); color: #86efac; }
+    .w-name { font-size: 15.5px; font-weight: 900; color: #fff; }
+    .w-min { font-size: 12px; color: #94a3b8; margin: 5px 0 12px; font-weight: 700; }
+
+    /* Withdraw History */
+    .hist-box {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px; padding: 15px; margin-top: 14px;
+    }
+    .hist-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 12.5px;
+    }
+    .hist-row:last-child { border-bottom: none; }
+    .st-pill { padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .st-pending { background: rgba(250,204,21,0.18); color: #fde047; }
+    .st-paid { background: rgba(34,197,94,0.2); color: #86efac; }
+    .st-rejected { background: rgba(239,68,68,0.2); color: #fca5a5; }
+
+    /* Modals */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(2, 8, 12, 0.78); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: linear-gradient(160deg, #0f2c38, #07171f);
+      border: 1.5px solid #38bdf8;
+      border-radius: 24px; width: 100%; max-width: 420px; padding: 24px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65); position: relative;
+    }
+    .modal-close {
+      position: absolute; left: 14px; top: 14px;
+      width: 32px; height: 32px; border-radius: 999px;
+      background: rgba(255,255,255,0.1); border: none; color: #fff;
+      font-size: 16px; font-weight: 900; cursor: pointer;
+    }
+    .modal h3 { font-size: 19px; font-weight: 900; color: #facc15; margin-bottom: 6px; }
+    .modal p { font-size: 12.5px; color: #cbd5e1; margin-bottom: 14px; line-height: 1.6; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: #e2e8f0; margin-bottom: 5px; }
+    .field input {
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      background: #050f15; border: 1.5px solid rgba(255,255,255,0.18);
+      color: #fff; font-family: inherit; font-size: 13px; direction: ltr; text-align: left; outline: none;
+    }
+    .field input:focus { border-color: #38bdf8; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+    .tab-btn {
+      padding: 8px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.05); color: #cbd5e1;
+      font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .tab-btn.active { background: linear-gradient(135deg, #0284c7, #0ea5e9); color: #fff; border-color: #38bdf8; }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #0f4c5c; color: #fff; border: 1.5px solid #facc15;
+      padding: 10px 20px; border-radius: 999px; font-size: 13px; font-weight: 800;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5); display: none; z-index: 120;
+      max-width: 92vw; text-align: center;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+<!-- COMING SOON FULL LOCK OVERLAY -->
+<div id="comingSoonLock" style="position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at top,#0f4c5c 0%,#071820 55%,#040d12 100%);display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;font-family:'Cairo',sans-serif;">
+  <div style="max-width:460px;width:100%;background:rgba(11,34,48,0.92);border:2px solid rgba(250,204,21,0.55);border-radius:26px;padding:30px 24px;box-shadow:0 24px 60px rgba(0,0,0,0.55);color:#f8fafc;">
+    <div style="font-size:52px;margin-bottom:10px;">🔒</div>
+    <h1 style="margin:0 0 8px;font-size:22px;font-weight:800;color:#fde047;">ركن المكافآت والمهام — قريباً</h1>
+    <p style="margin:0 0 18px;font-size:14.5px;line-height:1.9;color:#e2e8f0;">
+      قريباً رح يتم تفعيل <strong>ركن المكافآت والمهام</strong> لتقدر تربح نقاط من خلال <strong>مهام بسيطة</strong> (استبيانات، تجربة تطبيقات، وفيديوهات قصيرة) وتستبدلها ببطاقات الألعاب والهدايا الرقمية 🤑
+    </p>
+    <p style="margin:0 0 20px;font-size:12.5px;color:#94a3b8;">إذا عندك سؤال أو حابب نضيف شي جديد، تواصل معنا على تلجرام.</p>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <a href="https://t.me/IIIEl" target="_blank" rel="noopener noreferrer" style="display:block;padding:12px 18px;border-radius:14px;background:linear-gradient(135deg,#229ED9,#0284c7);color:#fff;font-weight:800;font-size:14px;text-decoration:none;">✈️ تواصل معنا على تلجرام (@IIIEL)</a>
+      <a href="/" style="display:block;padding:11px 18px;border-radius:14px;background:rgba(255,255,255,0.1);border:1px solid rgba(148,163,184,0.35);color:#f8fafc;font-weight:700;font-size:13.5px;text-decoration:none;">← العودة إلى موسوعة آفاق</a>
+    </div>
+  </div>
+</div>
+
+  <header class="topbar">
+    <div class="brand">🎁 ركن المكافآت والمهام</div>
+    <div class="top-actions">
+      <button id="headerAuthBtn" class="auth-top-btn" onclick="openAuthModal('login')">🔐 تسجيل الدخول</button>
+      <a href="../" class="back-btn">← العودة للموسوعة</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Top Auth Slot (visible at top ONLY when logged out) -->
+    <div id="authTopSlot">
+      <section id="authBanner" class="auth-banner">
+        <div>
+          <div class="auth-banner-title" id="authBannerTitle">🔐 سجّل دخولك لحفظ رصيدك الحقيقي وطلب السحب بأمان</div>
+          <div class="auth-banner-sub" id="authBannerSub">الأرصدة محمية على خادم Supabase ولا يمكن تزويرها من المتصفح.</div>
+        </div>
+        <div style="display:flex;gap:8px;" id="authBannerBtns">
+          <button class="c-btn gold" style="width:auto;padding:8px 16px;" onclick="openAuthModal('signup')">إنشاء حساب</button>
+          <button class="c-btn" style="width:auto;padding:8px 16px;" onclick="openAuthModal('login')">دخول</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Luxury Wallet -->
+    <section class="wallet">
+      <div class="wallet-top">
+        <div>
+          <div class="bal-label">رصيدك الحقيقي الموثّق (بالدولار الأمريكي)</div>
+          <div class="bal-usd" id="balUsd">$0.0000</div>
+          <div class="bal-local" id="balLocal">≈ 0.00 TRY</div>
+          <div class="bal-pts">
+            <span>🪙 <span id="balPts">0</span> نقطة</span>
+            <span style="opacity:.4">|</span>
+            <span>1,000 نقطة = $1.00</span>
+            <button class="mini-btn" onclick="refreshWallet(true)" title="تحديث الرصيد">🔄 تحديث</button>
+          </div>
+        </div>
+        <div class="conv-box">
+          <label for="currencySel">🌍 حوّل رصيدك لعملة بلدك (أشهر 30 دولة):</label>
+          <select id="currencySel"></select>
+          <div style="font-size:11px;color:#94a3b8;margin-top:6px;">أسعار صرف تقريبية مرجعية للعرض السريع.</div>
+        </div>
+      </div>
+
+      <div class="prog-wrap">
+        <div class="prog-label">
+          <span>التقدّم لفتح أول سحب ($5.00 / 5,000 نقطة)</span>
+          <span id="progPct">0%</span>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      </div>
+    </section>
+
+    <!-- Tasks -->
+    <h2 class="sec-title">📋 المهام المتاحة لجمع النقاط</h2>
+    <section class="grid">
+      <div class="card">
+        <div>
+          <div class="c-head"><span class="c-icon">🎬</span><span class="c-badge">Offerwall</span></div>
+          <div class="c-title">مشاهدة فيديوهات قصيرة</div>
+          <div class="c-desc">شاهد مقاطع إعلانية من شبكة المكافآت المعتمدة لتُضاف نقاطك تلقائياً عبر Supabase.</div>
+        </div>
+        <button class="c-btn" onclick="openOfferwall('video')">فتح الفيديوهات</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="c-head"><span class="c-icon">📊</span><span class="c-badge high">أعلى ربح</span></div>
+          <div class="c-title">استطلاعات الرأي</div>
+          <div class="c-desc">أجب عن استبيانات قصيرة — من أعلى المهام ربحاً حسب بلدك.</div>
+        </div>
+        <button class="c-btn gold" onclick="openOfferwall('survey')">افتح الاستطلاعات</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="c-head"><span class="c-icon">🔗</span><span class="c-badge">Shortlinks</span></div>
+          <div class="c-title">تخطي الروابط المختصرة</div>
+          <div class="c-desc">مرّ عبر رابط معتمد للمكافآت وتخطَّ الإعلان لتحصل على نقاطك تلقائياً.</div>
+        </div>
+        <button class="c-btn" onclick="openOfferwall('shortlink')">افتح الروابط</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="c-head"><span class="c-icon">🌐</span><span class="c-badge">PTC</span></div>
+          <div class="c-title">زيارة مواقع مؤقتة</div>
+          <div class="c-desc">افتح موقعاً معلناً لثوانٍ معدودة واكسب نقاطك فور انتهاء العدّاد.</div>
+        </div>
+        <button class="c-btn" onclick="openOfferwall('ptc')">تصفّح المواقع</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="c-head"><span class="c-icon">📱</span><span class="c-badge high">عروض CPA</span></div>
+          <div class="c-title">تجربة تطبيقات وألعاب</div>
+          <div class="c-desc">حمّل تطبيقاً أو نفّذ مرحلة بسيطة بلعبة عبر شبكة عروض المكافآت.</div>
+        </div>
+        <button class="c-btn gold" onclick="openOfferwall('offer')">تصفّح العروض</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="c-head"><span class="c-icon">📺</span><span class="c-badge">مجتمع آفاق</span></div>
+          <div class="c-title">اشترك بقناتنا على يوتيوب</div>
+          <div class="c-desc">تابع قناة موسوعة آفاق الرسمية (@vip5640) لمحتوى جديد يومياً.</div>
+        </div>
+        <a class="c-btn" href="https://youtube.com/@vip5640?si=-rM4Kon3X9TZg8kh" target="_blank" rel="noopener">افتح القناة</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="c-head"><span class="c-icon">✈️</span><span class="c-badge">دعم ومساعدة</span></div>
+          <div class="c-title">واجهت مشكلة أو خطأ؟</div>
+          <div class="c-desc">إذا صادفك أي خطأ أو مشكلة في الموقع، تواصل معنا مباشرة على تلجرام (@IIIEL) لنحلّها لك بأسرع وقت!</div>
+        </div>
+        <a class="c-btn" href="https://t.me/IIIEl" target="_blank" rel="noopener">تواصل معنا على تلجرام</a>
+      </div>
+    </section>
+
+    <!-- Referral -->
+    <div class="ref-box">
+      <div style="flex:1;min-width:220px;">
+        <div style="font-size:15px;font-weight:900;color:#fde047;">🎁 شارك الرابط واحصل على +20 نقطة هدية!</div>
+        <div id="refSubText" style="font-size:12.5px;color:#cbd5e1;margin-top:3px;">سجّل دخولك وانسخ رابطك الخاص — شاركه مع أصدقائك واحصل على +20 نقطة هدية مع كل صديق جديد يسجّل عن طريقك!</div>
+      </div>
+      <div style="display:flex;gap:8px;flex:1;min-width:240px;">
+        <input class="ref-input" id="refInput" readonly value="https://ffaa1.com/rewards/" />
+        <button class="c-btn gold" style="width:auto;padding:9px 18px;" onclick="copyRef()">نسخ</button>
+      </div>
+    </div>
+
+    <!-- Withdrawals -->
+    <h2 class="sec-title">🔒 طرق السحب المالي (تفتح تلقائياً عند الوصول للحد الأدنى)</h2>
+    <section class="w-grid" id="withdrawGrid"></section>
+
+    <!-- Gift Cards & Game Top-Ups -->
+    <h2 class="sec-title" style="margin-top:26px;">🎮 بطاقات الهدايا وشحن الألعاب (ستيم، جوجل بلاي، ببجي، فري فاير...)</h2>
+    <section class="w-grid" id="giftCardsGrid"></section>
+
+    <div class="hist-box" id="withdrawHistoryBox" style="display:none;">
+      <div style="font-size:14px;font-weight:900;color:#facc15;margin-bottom:8px;">📜 سجل طلبات السحب الخاصة بك</div>
+      <div id="withdrawHistoryList"></div>
+    </div>
+
+    <!-- Bottom Auth Slot (when logged in, account card automatically moves HERE!) -->
+    <div id="authBottomSlot"></div>
+  </main>
+
+  <!-- Auth Modal -->
+  <div class="modal-bg" id="authModal" onclick="if(event.target===this)closeAuthModal()">
+    <div class="modal">
+      <button class="modal-close" onclick="closeAuthModal()">×</button>
+      <h3 id="authModalTitle">تسجيل الدخول</h3>
+      <p>سجّل بحسابك ليُحفظ رصيدك الحقيقي بأمان على خادم Supabase.</p>
+      <div class="tabs">
+        <button class="tab-btn active" id="tabLogin" onclick="setAuthMode('login')">تسجيل الدخول</button>
+        <button class="tab-btn" id="tabSignup" onclick="setAuthMode('signup')">حساب جديد</button>
+      </div>
+      <form onsubmit="submitAuth(event)">
+        <div class="field">
+          <label for="authEmail">البريد الإلكتروني</label>
+          <input id="authEmail" type="email" required placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="authPassword">كلمة المرور (6 أحرف على الأقل)</label>
+          <input id="authPassword" type="password" required minlength="6" placeholder="••••••••" />
+        </div>
+        <button class="c-btn gold" type="submit" id="authSubmitBtn">دخول الآن</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Withdraw Modal -->
+  <div class="modal-bg" id="withdrawModal" onclick="if(event.target===this)closeWithdrawModal()">
+    <div class="modal">
+      <button class="modal-close" onclick="closeWithdrawModal()">×</button>
+      <div id="wFormView">
+        <h3 id="wModalTitle">طلب سحب</h3>
+        <p id="wModalDesc">أدخل عنوان محفظتك أو رقم حسابك بدقة، ثم اضغط إرسال الطلب.</p>
+        <div style="margin:12px 0;padding:11px 13px;border-radius:14px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.38);font-size:12.5px;line-height:1.75;color:#e0f2fe;">
+          <strong style="color:#7dd3fc;">⚡ لتسليم هديتك بأسرع وقت:</strong><br/>
+          بعد إرسال الطلب، افتح تلجرام واترك لنا <strong>بريدك الإلكتروني المسجّل في الموقع</strong> برسالة قصيرة ليتم التحقق والرد عليك فوراً.
+          <a href="https://t.me/IIIEl" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 12px;border-radius:10px;background:#229ED9;color:#fff;font-weight:800;font-size:12px;text-decoration:none;">✈️ تواصل عبر تلجرام (@IIIEL)</a>
+        </div>
+        <form onsubmit="submitWithdraw(event)">
+          <input type="hidden" id="wMethod" />
+          <div class="field">
+            <label for="wDest">عنوان المحفظة / رقم الحساب</label>
+            <input id="wDest" type="text" required placeholder="USDT / Paribu / Payeer / Papara..." />
+          </div>
+          <div class="field">
+            <label for="wPts">عدد النقاط المطلوب سحبها</label>
+            <input id="wPts" type="number" required min="5000" step="100" />
+          </div>
+          <button class="c-btn gold" type="submit" id="wSubmitBtn">إرسال طلب السحب</button>
+        </form>
+      </div>
+      <div id="wSuccessView" style="display:none;text-align:center;padding:8px 2px;">
+        <div style="font-size:42px;margin-bottom:8px;">🎉</div>
+        <h3 style="margin:0 0 8px;color:#4ade80;">تم إرسال طلبك بنجاح!</h3>
+        <p style="font-size:13px;line-height:1.8;color:#e2e8f0;margin:0 0 12px;">
+          لتسليم مكافأتك أو هديتك بأسرع وقت، اضغط على زر <strong>تلجرام</strong> بالأسفل وأرسل لنا <strong>بريدك الإلكتروني المسجّل</strong> برسالة قصيرة:
+        </p>
+        <div id="wSuccessSummary" style="margin:0 0 12px;padding:10px 12px;border-radius:12px;background:rgba(15,23,42,0.75);border:1px solid rgba(148,163,184,0.3);font-size:12px;color:#cbd5e1;direction:ltr;word-break:break-all;"></div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a id="wTgDirectLink" href="https://t.me/IIIEl" target="_blank" rel="noopener noreferrer" class="c-btn" style="display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#229ED9,#0284c7);color:#fff;text-decoration:none;font-weight:800;">
+            ✈️ أرسل إيميلك على تلجرام (@IIIEL) للرد السريع
+          </a>
+          <button type="button" class="c-btn" onclick="copyWithdrawEmail()" style="background:rgba(255,255,255,0.08);border:1px solid rgba(148,163,184,0.35);color:#f8fafc;">📋 نسخ الإيميل المسجّل</button>
+          <button type="button" class="c-btn" onclick="closeWithdrawModal()" style="background:transparent;border:1px solid rgba(148,163,184,0.22);color:#94a3b8;font-size:12px;">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. SUPABASE PUBLIC CONFIG (Safe to expose with RLS enabled)
+    // =========================================================================
+    const SUPABASE_URL = 'https://nadjoktfksyifgmersom.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_x65ktikc3aM0lzOan7x92Q_mxznCcxJ';
+
+    // 2. OFFERWALL LINKS (Paste your approved URLs later; {USER_ID} is auto-filled)
+    const OFFERWALL_URLS = {
+      video: '',
+      survey: '',
+      shortlink: '',
+      ptc: '',
+      offer: ''
+    };
+
+    // Capture referral ID from URL (?ref=UUID)
+    try {
+      const refParam = new URLSearchParams(window.location.search).get('ref');
+      if (refParam && /^[0-9a-f-]{36}$/i.test(refParam)) {
+        localStorage.setItem('afaq_ref_id', refParam);
+      }
+    } catch(e) {}
+
+    async function tryClaimReferralBonus() {
+      if (!sb || !currentUser) return;
+      let refId = '';
+      try { refId = localStorage.getItem('afaq_ref_id') || ''; } catch(e) {}
+      if (!refId || refId === currentUser.id) return;
+      try {
+        const { data, error } = await sb.rpc('claim_referral_bonus', { p_referrer_id: refId });
+        if (!error && data === true) {
+          try { localStorage.removeItem('afaq_ref_id'); } catch(e) {}
+        }
+      } catch(e) {}
+    }
+
+    const sb = (window.supabase && window.supabase.createClient)
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+      : null;
+
+    const CURRENCIES = [
+      { code: 'TRY', name: 'تركيا — ليرة تركية', rate: 35.0 },
+      { code: 'USD', name: 'الولايات المتحدة — دولار', rate: 1.0 },
+      { code: 'EUR', name: 'أوروبا — يورو', rate: 0.92 },
+      { code: 'SAR', name: 'السعودية — ريال سعودي', rate: 3.75 },
+      { code: 'AED', name: 'الإمارات — درهم إماراتي', rate: 3.67 },
+      { code: 'EGP', name: 'مصر — جنيه مصري', rate: 49.5 },
+      { code: 'JOD', name: 'الأردن — دينار أردني', rate: 0.71 },
+      { code: 'KWD', name: 'الكويت — دينار كويتي', rate: 0.31 },
+      { code: 'QAR', name: 'قطر — ريال قطري', rate: 3.64 },
+      { code: 'BHD', name: 'البحرين — دينار بحريني', rate: 0.38 },
+      { code: 'OMR', name: 'عُمان — ريال عُماني', rate: 0.38 },
+      { code: 'IQD', name: 'العراق — دينار عراقي', rate: 1310.0 },
+      { code: 'MAD', name: 'المغرب — درهم مغربي', rate: 9.9 },
+      { code: 'DZD', name: 'الجزائر — دينار جزائري', rate: 134.0 },
+      { code: 'TND', name: 'تونس — دينار تونسي', rate: 3.12 },
+      { code: 'LYD', name: 'ليبيا — دينار ليبي', rate: 4.85 },
+      { code: 'LBP', name: 'لبنان — ليرة لبنانية', rate: 89500.0 },
+      { code: 'SYP', name: 'سوريا — ليرة سورية', rate: 13000.0 },
+      { code: 'YER', name: 'اليمن — ريال يمني', rate: 250.0 },
+      { code: 'SDG', name: 'السودان — جنيه سوداني', rate: 600.0 },
+      { code: 'ILS', name: 'فلسطين — شيكل', rate: 3.65 },
+      { code: 'GBP', name: 'بريطانيا — جنيه إسترليني', rate: 0.79 },
+      { code: 'CAD', name: 'كندا — دولار كندي', rate: 1.40 },
+      { code: 'AUD', name: 'أستراليا — دولار أسترالي', rate: 1.54 },
+      { code: 'CHF', name: 'سويسرا — فرنك سويسري', rate: 0.88 },
+      { code: 'JPY', name: 'اليابان — ين ياباني', rate: 154.0 },
+      { code: 'CNY', name: 'الصين — يوان صيني', rate: 7.25 },
+      { code: 'INR', name: 'الهند — روبية هندية', rate: 84.5 },
+      { code: 'RUB', name: 'روسيا — روبل روسي', rate: 98.0 },
+      { code: 'BRL', name: 'البرازيل — ريال برازيلي', rate: 6.0 }
+    ];
+
+    const METHODS = [
+      { id: 'binance', name: 'Binance (USDT / Pay)', minPts: 5000, icon: '🟡', destLabel: 'عنوان محفظة USDT أو Pay ID', destPh: 'مثال: 123456789 أو TRC20...' },
+      { id: 'paribu',  name: 'Paribu (تركيا)',       minPts: 5000, icon: '🟢', destLabel: 'عنوان محفظة Paribu (USDT)', destPh: 'عنوان USDT TRC20...' },
+      { id: 'payeer',  name: 'Payeer (USD)',         minPts: 5000, icon: '🔵', destLabel: 'رقم حساب Payeer', destPh: 'مثال: P10000000' },
+      { id: 'papara',  name: 'تحويل محلي / Papara',  minPts: 10500, icon: '💳', destLabel: 'رقم حساب Papara / IBAN', destPh: 'رقم الحساب أو IBAN...' }
+    ];
+
+    const GIFT_CARDS = [
+      { id: 'steam',      name: 'بطاقة Steam (ستيم)',           minPts: 5500,  icon: '🎮', destLabel: 'البريد الإلكتروني لاستلام كود Steam', destPh: 'you@example.com' },
+      { id: 'googleplay', name: 'بطاقة Google Play (جوجل)',     minPts: 5500,  icon: '📱', destLabel: 'البريد الإلكتروني لاستلام كود Google Play', destPh: 'you@example.com' },
+      { id: 'pubg',       name: 'شدات ببجي PUBG Mobile UC',     minPts: 5500,  icon: '🪖', destLabel: 'معرّف اللاعب (Player ID) في ببجي', destPh: 'مثال: 5123456789' },
+      { id: 'freefire',   name: 'جواهر فري فاير Free Fire',     minPts: 5500,  icon: '🔥', destLabel: 'معرّف اللاعب (Player ID) في فري فاير', destPh: 'مثال: 1234567890' },
+      { id: 'roblox',     name: 'بطاقة Roblox (روبوكس)',        minPts: 5500,  icon: '🧱', destLabel: 'البريد الإلكتروني أو اسم المستخدم في Roblox', destPh: 'you@example.com أو @username' },
+      { id: 'mlbb',       name: 'جواهر Mobile Legends (MLBB)',  minPts: 5500,  icon: '⚔️', destLabel: 'Player ID + Zone ID في موبايل ليجندز', destPh: 'مثال: 123456789 (1234)' },
+      { id: 'psn',        name: 'بطاقة PlayStation Store',      minPts: 10500, icon: '🕹️', destLabel: 'البريد الإلكتروني لاستلام كود PlayStation', destPh: 'you@example.com' },
+      { id: 'xbox',       name: 'بطاقة Xbox / Microsoft',       minPts: 10500, icon: '🟩', destLabel: 'البريد الإلكتروني لاستلام كود Xbox', destPh: 'you@example.com' }
+    ];
+
+    let currentUser = null;
+    let currentPoints = 0;
+    let authMode = 'login';
+
+    const sel = document.getElementById('currencySel');
+    CURRENCIES.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c.code;
+      opt.textContent = `${c.name} (${c.code})`;
+      sel.appendChild(opt);
+    });
+    try { sel.value = localStorage.getItem('afaq_cur') || 'TRY'; } catch(e) { sel.value = 'TRY'; }
+    sel.addEventListener('change', () => {
+      try { localStorage.setItem('afaq_cur', sel.value); } catch(e) {}
+      renderWallet();
+    });
+
+    function showMsg(t) {
+      const el = document.getElementById('toast');
+      el.textContent = t;
+      el.classList.add('show');
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    function renderAuthUI() {
+      const banner = document.getElementById('authBanner');
+      const topSlot = document.getElementById('authTopSlot');
+      const bottomSlot = document.getElementById('authBottomSlot');
+      const title = document.getElementById('authBannerTitle');
+      const sub = document.getElementById('authBannerSub');
+      const btns = document.getElementById('authBannerBtns');
+      const topBtn = document.getElementById('headerAuthBtn');
+      const refInp = document.getElementById('refInput');
+      const refSub = document.getElementById('refSubText');
+
+      if (currentUser) {
+        // Automatically move account card to BOTTOM so Wallet & Tasks stay FIRST!
+        if (bottomSlot && banner.parentElement !== bottomSlot) bottomSlot.appendChild(banner);
+        banner.classList.add('signed-in');
+        title.textContent = '✅ مرحباً بك: ' + (currentUser.email || '');
+        sub.textContent = 'حسابك موثّق ومرتبط مباشرة بقاعدة البيانات الآمنة (Supabase).';
+        btns.innerHTML = `<button class="c-btn danger" style="width:auto;padding:8px 16px;" onclick="signOutUser()">تسجيل الخروج</button>`;
+        if (topBtn) topBtn.style.display = 'none';
+        refInp.value = `https://ffaa1.com/rewards/?ref=${currentUser.id}`;
+        if (refSub) refSub.textContent = '✅ رابطك جاهز! شاركه مع أصدقائك واحصل على +20 نقطة هدية مع كل صديق جديد يسجّل عن طريقك.';
+      } else {
+        // Move login prompt back to TOP when signed out
+        if (topSlot && banner.parentElement !== topSlot) topSlot.appendChild(banner);
+        banner.classList.remove('signed-in');
+        title.textContent = '🔐 سجّل دخولك لحفظ رصيدك الحقيقي وطلب السحب بأمان';
+        sub.textContent = 'الأرصدة محمية على خادم Supabase ولا يمكن تزويرها من المتصفح.';
+        btns.innerHTML = `
+          <button class="c-btn gold" style="width:auto;padding:8px 16px;" onclick="openAuthModal('signup')">إنشاء حساب</button>
+          <button class="c-btn" style="width:auto;padding:8px 16px;" onclick="openAuthModal('login')">دخول</button>
+        `;
+        if (topBtn) {
+          topBtn.style.display = 'inline-block';
+          topBtn.textContent = '🔐 تسجيل الدخول';
+          topBtn.onclick = () => openAuthModal('login');
+        }
+        refInp.value = 'https://ffaa1.com/rewards/';
+        if (refSub) refSub.textContent = 'سجّل دخولك وانسخ رابطك الخاص — شاركه مع أصدقائك واحصل على +20 نقطة هدية مع كل صديق جديد يسجّل عن طريقك!';
+      }
+    }
+
+    function renderWallet() {
+      const pts = Number(currentPoints || 0);
+      const usd = pts / 1000;
+      const curObj = CURRENCIES.find(x => x.code === sel.value) || CURRENCIES[0];
+      const localVal = usd * curObj.rate;
+      const decimals = curObj.rate >= 100 ? 0 : 2;
+
+      document.getElementById('balPts').textContent = pts.toLocaleString('en-US');
+      document.getElementById('balUsd').textContent = '$' + usd.toFixed(4);
+      document.getElementById('balLocal').textContent =
+        `≈ ${localVal.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })} ${curObj.code}`;
+
+      const pct = Math.min(100, Math.round((pts / 5000) * 100));
+      document.getElementById('progPct').textContent = pct + '%';
+      document.getElementById('progFill').style.width = pct + '%';
+
+      function renderCardList(list, ctaText) {
+        return list.map(m => {
+          const ok = Boolean(currentUser) && pts >= m.minPts;
+          const needUsd = (m.minPts / 1000).toFixed(2);
+          const rem = Math.max(0, m.minPts - pts);
+          return `
+            <div class="w-card ${ok ? 'unlocked' : ''}">
+              <div class="w-lock">${ok ? '🔓 متاح الآن' : '🔒 مقفل'}</div>
+              <div class="w-name">${m.icon} ${m.name}</div>
+              <div class="w-min">الحد الأدنى: ${m.minPts.toLocaleString('en-US')} نقطة ($${needUsd}) ${m.minPts % 1000 === 500 ? '<span style="color:#94a3b8;font-size:11px;">(شامل رسوم الكود)</span>' : ''}</div>
+              <button class="c-btn ${ok ? 'gold' : ''}" ${ok ? '' : 'disabled'} onclick="openWithdrawModal('${m.id}', '${m.name}', ${m.minPts})">
+                ${!currentUser ? 'سجّل الدخول أولاً' : (ok ? ctaText : `يتبقى ${rem.toLocaleString('en-US')} نقطة`)}
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+      const wg = document.getElementById('withdrawGrid');
+      if (wg) wg.innerHTML = renderCardList(METHODS, 'اطلب السحب الآن');
+      const gcGrid = document.getElementById('giftCardsGrid');
+      if (gcGrid) gcGrid.innerHTML = renderCardList(GIFT_CARDS, 'اطلب البطاقة الآن');
+    }
+
+    async function refreshWallet(notify) {
+      if (!sb || !currentUser) {
+        currentPoints = 0;
+        renderWallet();
+        document.getElementById('withdrawHistoryBox').style.display = 'none';
+        if (notify) showMsg('سجّل دخولك أولاً لعرض رصيدك الحقيقي.');
+        return;
+      }
+      const { data, error } = await sb
+        .from('user_wallets')
+        .select('points, total_earned_points')
+        .eq('user_id', currentUser.id)
+        .maybeSingle();
+
+      if (error) {
+        if (notify) showMsg('تعذّر تحديث الرصيد، حاول مجدداً.');
+        return;
+      }
+      currentPoints = data ? Number(data.points || 0) : 0;
+      renderWallet();
+      await loadWithdrawHistory();
+      if (notify) showMsg('✅ تم تحديث الرصيد من Supabase');
+    }
+
+    async function loadWithdrawHistory() {
+      const box = document.getElementById('withdrawHistoryBox');
+      const list = document.getElementById('withdrawHistoryList');
+      if (!sb || !currentUser) { box.style.display = 'none'; return; }
+      const { data, error } = await sb
+        .from('withdrawal_requests')
+        .select('method, destination, usd_amount, status, created_at')
+        .eq('user_id', currentUser.id)
+        .order('created_at', { ascending: false })
+        .limit(10);
+      if (error || !data || !data.length) { box.style.display = 'none'; return; }
+      const stLabel = { pending: 'قيد المراجعة', paid: 'تم الدفع', rejected: 'مرفوض' };
+      box.style.display = 'block';
+      list.innerHTML = data.map(r => `
+        <div class="hist-row">
+          <div>
+            <strong>${r.method.toUpperCase()}</strong> — <span dir="ltr" style="color:#7dd3fc;">${r.destination}</span>
+            <div style="font-size:11px;color:#94a3b8;">${(r.created_at || '').slice(0,10)}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <strong style="color:#facc15;">$${Number(r.usd_amount).toFixed(2)}</strong>
+            <span class="st-pill st-${r.status}">${stLabel[r.status] || r.status}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.openAuthModal = function(mode) {
+      setAuthMode(mode || 'login');
+      document.getElementById('authModal').classList.add('open');
+    };
+    window.closeAuthModal = function() {
+      document.getElementById('authModal').classList.remove('open');
+    };
+    window.setAuthMode = function(mode) {
+      authMode = mode;
+      document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('tabSignup').classList.toggle('active', mode === 'signup');
+      document.getElementById('authModalTitle').textContent = mode === 'login' ? 'تسجيل الدخول' : 'إنشاء حساب جديد';
+      document.getElementById('authSubmitBtn').textContent = mode === 'login' ? 'دخول الآن' : 'إنشاء الحساب';
+    };
+
+    window.submitAuth = async function(e) {
+      e.preventDefault();
+      if (!sb) { showMsg('تعذّر تحميل اتصال Supabase.'); return; }
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      const btn = document.getElementById('authSubmitBtn');
+      btn.disabled = true;
+      try {
+        if (authMode === 'signup') {
+          const { data, error } = await sb.auth.signUp({ email, password });
+          if (error) throw error;
+          if (data.session) {
+            currentUser = data.user;
+            closeAuthModal();
+            renderAuthUI();
+            await refreshWallet(false);
+            await tryClaimReferralBonus();
+            showMsg('🎉 تم إنشاء حسابك وتسجيل الدخول!');
+          } else {
+            closeAuthModal();
+            showMsg('📩 تم إنشاء الحساب! افحص بريدك الإلكتروني لتأكيد الحساب ثم سجّل الدخول.');
+          }
+        } else {
+          const { data, error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          currentUser = data.user;
+          closeAuthModal();
+          renderAuthUI();
+          await refreshWallet(false);
+          showMsg('✅ تم تسجيل الدخول بنجاح!');
+        }
+      } catch (err) {
+        showMsg('⚠️ ' + (err.message || 'حدث خطأ، تأكد من البريد وكلمة المرور.'));
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    window.signOutUser = async function() {
+      if (sb) await sb.auth.signOut();
+      currentUser = null;
+      currentPoints = 0;
+      renderAuthUI();
+      renderWallet();
+      document.getElementById('withdrawHistoryBox').style.display = 'none';
+      showMsg('تم تسجيل الخروج.');
+    };
+
+    window.openOfferwall = function(type) {
+      if (!currentUser) {
+        showMsg('سجّل دخولك أولاً لتُضاف النقاط إلى حسابك!');
+        openAuthModal('login');
+        return;
+      }
+      const rawUrl = OFFERWALL_URLS[type] || '';
+      if (!rawUrl) {
+        showMsg('⏳ هذه الشبكة جاهزة للربط! فور موافقة TimeWall / Monlix سيتم تفعيلها هنا.');
+        return;
+      }
+      const finalUrl = rawUrl.replaceAll('{USER_ID}', encodeURIComponent(currentUser.id));
+      window.open(finalUrl, '_blank', 'noopener');
+    };
+
+    window.openWithdrawModal = function(id, name, minPts) {
+      if (!currentUser) { openAuthModal('login'); return; }
+      const item = [...METHODS, ...GIFT_CARDS].find(x => x.id === id);
+      document.getElementById('wMethod').value = id;
+      document.getElementById('wModalTitle').textContent = 'طلب سحب — ' + name;
+      document.getElementById('wModalDesc').textContent =
+        `رصيدك الحالي: ${currentPoints.toLocaleString('en-US')} نقطة ($${(currentPoints/1000).toFixed(2)}). أدخل البيانات بدقة لإرسال الطلب.`;
+      const lbl = document.querySelector('label[for="wDest"]');
+      const dInp = document.getElementById('wDest');
+      if (lbl && item && item.destLabel) lbl.textContent = item.destLabel;
+      if (dInp && item && item.destPh) dInp.placeholder = item.destPh;
+      const pInp = document.getElementById('wPts');
+      pInp.min = minPts;
+      pInp.value = Math.min(currentPoints, Math.max(minPts, currentPoints));
+      const fv = document.getElementById('wFormView');
+      const sv = document.getElementById('wSuccessView');
+      if (fv) fv.style.display = 'block';
+      if (sv) sv.style.display = 'none';
+      document.getElementById('withdrawModal').classList.add('open');
+    };
+    window.closeWithdrawModal = function() {
+      document.getElementById('withdrawModal').classList.remove('open');
+    };
+
+    window.submitWithdraw = async function(e) {
+      e.preventDefault();
+      if (!sb || !currentUser) return;
+      const method = document.getElementById('wMethod').value;
+      const destination = document.getElementById('wDest').value.trim();
+      const points = parseInt(document.getElementById('wPts').value, 10);
+      const btn = document.getElementById('wSubmitBtn');
+      btn.disabled = true;
+      try {
+        const { error } = await sb.rpc('request_withdrawal', {
+          p_method: method,
+          p_destination: destination,
+          p_points: points
+        });
+        if (error) throw error;
+        await refreshWallet(false);
+        const userEmail = (currentUser && currentUser.email) ? currentUser.email : '';
+        const item = [...METHODS, ...GIFT_CARDS].find(x => x.id === method);
+        const mName = item ? item.name : method;
+        const msgText = `مرحباً، قدّمت طلب سحب (${mName} - ${points.toLocaleString('en-US')} نقطة) من موسوعة آفاق. بريدي المسجّل: ${userEmail}`;
+        const tgLink = document.getElementById('wTgDirectLink');
+        if (tgLink) tgLink.href = 'https://t.me/IIIEl?text=' + encodeURIComponent(msgText);
+        const sumEl = document.getElementById('wSuccessSummary');
+        if (sumEl) sumEl.textContent = userEmail || '—';
+        const fv = document.getElementById('wFormView');
+        const sv = document.getElementById('wSuccessView');
+        if (fv) fv.style.display = 'none';
+        if (sv) sv.style.display = 'block';
+        showMsg('✅ تم إرسال الطلب! افتح تلجرام وأرسل إيميلك للرد السريع.');
+      } catch (err) {
+        showMsg('⚠️ ' + (err.message || 'تعذّر إرسال الطلب.'));
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    window.copyWithdrawEmail = function() {
+      const em = (currentUser && currentUser.email) ? currentUser.email : '';
+      if (!em) return;
+      if (navigator.clipboard) navigator.clipboard.writeText(em).catch(()=>{});
+      showMsg('✅ تم نسخ الإيميل: ' + em);
+    };
+
+    window.copyRef = function() {
+      const inp = document.getElementById('refInput');
+      inp.select();
+      if (navigator.clipboard) navigator.clipboard.writeText(inp.value).catch(()=>{});
+      else document.execCommand('copy');
+      showMsg('✅ تم نسخ الرابط');
+    };
+
+    async function init() {
+      renderAuthUI();
+      renderWallet();
+      if (!sb) return;
+      const { data } = await sb.auth.getSession();
+      if (data && data.session && data.session.user) {
+        currentUser = data.session.user;
+        renderAuthUI();
+        await refreshWallet(false);
+      }
+      sb.auth.onAuthStateChange(async (_event, session) => {
+        currentUser = session ? session.user : null;
+        renderAuthUI();
+        await refreshWallet(false);
+      });
+    }
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "name": "موسوعة آفاق",
+  "short_name": "موسوعة آفاق",
+  "description": "آلاف المقالات والقصص، القرآن الكريم، الأحاديث النبوية، أوقات الأذان، الطقس، والألعاب الفورية.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#0b1b22",
+  "theme_color": "#0f4c5c",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

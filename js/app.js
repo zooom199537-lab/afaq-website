@@ -6247,6 +6247,7 @@
 (function() {
   const TV_COUNTRIES = [
     { code: 'sports', name: 'القنوات الرياضية', flag: '⚽', url: 'https://iptv-org.github.io/iptv/categories/sports.m3u' },
+    { code: 'kids', name: 'قنوات الأطفال', flag: '🧸', url: 'https://iptv-org.github.io/iptv/categories/kids.m3u' },
     { code: 'sy', name: 'سوريا', flag: '🇸🇾' },
     { code: 'tr', name: 'تركيا', flag: '🇹🇷' },
     { code: 'eg', name: 'مصر', flag: '🇪🇬' },
@@ -6937,7 +6938,7 @@ window.loadSectionSocialBar = function() {
     lastLangKey = fl;
     const status = document.getElementById('newsStatusLabel');
     const grid = document.getElementById('newsGrid');
-    const cacheKey = 'afaq_news_' + fl + '_' + cat;
+    const cacheKey = 'afaq_news_v2_' + fl + '_' + cat;
 
     if (!forceRefresh) {
       try {

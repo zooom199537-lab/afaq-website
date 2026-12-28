@@ -987,6 +987,10 @@
   .updates-ticker-track, .news-ticker-track { will-change: transform; backface-visibility: hidden; }
   header, nav { transform: translateZ(0); }
 </style>
+<style id="embeddedTvFsExitStyle">
+  #tvEmbFsExitBtn { display: none; position: fixed; top: 14px; right: 14px; z-index: 2147483647; background: rgba(225,29,72,0.94); color: #fff; border: 1.5px solid rgba(255,255,255,0.7); border-radius: 9999px; padding: 7px 14px; font-size: 13px; font-weight: 800; box-shadow: 0 6px 20px rgba(0,0,0,0.45); cursor: pointer; }
+  .tv-emb-in-fs #tvEmbFsExitBtn, :fullscreen #tvEmbFsExitBtn, :-webkit-full-screen #tvEmbFsExitBtn { display: inline-flex; align-items: center; gap: 4px; }
+</style>
 </head>
 <body class="min-h-screen">
   <div id="google_translate_element" class="notranslate"></div>
@@ -1603,9 +1607,12 @@
             <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">قنوات التلفزيون المباشرة</h2>
             <p class="text-xs sm:text-sm text-rose-50/90 leading-relaxed">اختر الدولة لتظهر قنواتها المفتوحة المباشرة. لو توقفت قناة أو صار عطل، اضغط زر التحديث لإعادة جلب الروابط وإصلاح البث فوراً.</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button id="tvRefreshListBtn" type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-l from-[#c8963e] to-[#e0b25c] hover:brightness-110 text-[#0b1b22] font-extrabold text-xs sm:text-sm shadow-md transition">🔄 تحديث القنوات</button>
-            <button id="tvBackHomeBtn" type="button" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-extrabold text-xs sm:text-sm transition">🏠 الرئيسية</button>
+          <div class="flex flex-col items-start sm:items-end gap-2 shrink-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="tvRefreshListBtn" type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-l from-[#c8963e] to-[#e0b25c] hover:brightness-110 text-[#0b1b22] font-extrabold text-xs sm:text-sm shadow-md transition">🔄 تحديث القنوات</button>
+              <button id="tvBackHomeBtn" type="button" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-extrabold text-xs sm:text-sm transition">🏠 الرئيسية</button>
+            </div>
+            <div id="tvEmbUpdateBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/25 border border-white/25 text-[11px] font-bold text-amber-100 leading-tight">🔄 جاري حساب وقت التحديث...</div>
           </div>
         </div>
         <div class="text-[11px] text-rose-100/85 bg-black/20 rounded-xl px-3 py-2 border border-white/10">
@@ -3222,21 +3229,24 @@
 <!-- Live TV HLS Player Modal -->
 <div id="tvPlayerModal" class="hidden fixed inset-0 z-[96] bg-black/88  flex items-center justify-center p-2 sm:p-4">
   <div class="w-full max-w-4xl bg-[#0e1b20] rounded-2xl sm:rounded-3xl overflow-hidden border border-rose-400/40 shadow-2xl flex flex-col">
-    <div class="px-4 py-2.5 bg-[#132329] border-b border-slate-700/70 flex flex-wrap items-center justify-between gap-2 text-white">
-      <div class="min-w-0">
-        <div id="tvPlayerTitle" class="font-extrabold text-sm sm:text-base truncate">قناة مباشرة</div>
-        <div id="tvPlayerStatus" class="text-[11px] text-rose-200 font-bold">جاري الاتصال بالبث...</div>
+    <div class="px-3 py-2.5 bg-[#132329] border-b border-slate-700/70 flex flex-col gap-2 text-white">
+      <div class="min-w-0 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div id="tvPlayerTitle" class="font-extrabold text-sm sm:text-base truncate">قناة مباشرة</div>
+          <div id="tvPlayerStatus" class="text-[11px] text-rose-200 font-bold truncate">جاري الاتصال بالبث...</div>
+        </div>
+        <button id="tvClosePlayerBtn" type="button" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs font-extrabold transition whitespace-nowrap shrink-0">إغلاق ✕</button>
       </div>
-      <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-        <button id="tvRetryStreamBtn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#0b1b22] text-xs font-extrabold transition">🔄 تحديث / إصلاح البث</button>
-        <button id="tvFullscreenBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition">⛶ ملء الشاشة</button>
-        <a id="tvOpenRawLink" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition">↗ رابط مباشر</a>
-        <button id="tvClosePlayerBtn" type="button" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs font-extrabold transition">إغلاق ✕</button>
+      <div class="flex flex-wrap items-center gap-1.5 w-full">
+        <button id="tvRetryStreamBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#0b1b22] text-[11px] font-extrabold transition whitespace-nowrap">🔄 إصلاح البث</button>
+        <button id="tvFullscreenBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-bold transition whitespace-nowrap">⛶ ملء الشاشة</button>
+        <a id="tvOpenRawLink" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-bold transition whitespace-nowrap">↗ رابط مباشر</a>
       </div>
     </div>
     <div id="tvServersBar" class="hidden px-4 py-2 bg-[#0b171c] border-b border-slate-700/60 flex flex-wrap items-center gap-1.5 text-white"></div>
     <div class="relative w-full bg-black" style="aspect-ratio: 16 / 9; max-height: 72vh;">
       <video id="tvVideoEl" class="w-full h-full bg-black" controls playsinline autoplay></video>
+      <button id="tvEmbFsExitBtn" type="button" aria-label="خروج من ملء الشاشة">✕ خروج</button>
       <div id="tvVideoErrorOverlay" class="hidden absolute inset-0 bg-black/80 text-white flex flex-col items-center justify-center p-5 text-center gap-3">
         <div class="text-base font-extrabold text-rose-300">تعذّر تشغيل البث حالياً</div>
         <div class="text-xs text-slate-200 max-w-md leading-relaxed">قد يكون رابط القناة متوقفاً أو محجوباً جغرافياً من مصدره. اضغط «تحديث / إصلاح البث» لإعادة المحاولة أو جرّب قناة أخرى.</div>
@@ -3299,5 +3309,37 @@
   </div>
 </div>
 
+<script id="tvEmbUpdateCountdown">
+(function(){
+  var el = document.getElementById('tvEmbUpdateBadge');
+  function upd(){
+    if (!el) return;
+    var now = new Date();
+    var minsSince = (now.getUTCHours() % 6) * 60 + now.getUTCMinutes();
+    var minsNext = 360 - minsSince;
+    var aH = Math.floor(minsSince / 60), aM = minsSince % 60;
+    var nH = Math.floor(minsNext / 60), nM = minsNext % 60;
+    var agoTxt = aH > 0 ? (aH + ' س' + (aM ? ' و' + aM + ' د' : '')) : (aM > 0 ? (aM + ' د') : 'الآن');
+    var nxtTxt = nH > 0 ? (nH + ' س' + (nM ? ' و' + nM + ' د' : '')) : (nM + ' د');
+    el.textContent = '✅ آخر تحديث: قبل ' + agoTxt + ' • القادم خلال: ' + nxtTxt;
+  }
+  upd();
+  setInterval(upd, 60000);
+  document.addEventListener('fullscreenchange', function(){
+    var v = document.getElementById('tvVideoEl');
+    var w = v && v.parentElement;
+    if (document.fullscreenElement) { if (w) w.classList.add('tv-emb-in-fs'); }
+    else { if (w) w.classList.remove('tv-emb-in-fs'); }
+  });
+  var exBtn = document.getElementById('tvEmbFsExitBtn');
+  if (exBtn) exBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function(){});
+    else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+    var v = document.getElementById('tvVideoEl');
+    if (v && v.parentElement) v.parentElement.classList.remove('tv-emb-in-fs');
+  });
+})();
+</script>
 </body>
 </html>

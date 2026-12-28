@@ -6384,6 +6384,10 @@
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
       .then(txt => {
         const list = parseM3U(txt);
+        if (code === 'kids') {
+          const _arPat = /[\u0600-\u06FF]|spacetoon|mbc\s*3|baraem|jeem|toyor|karameesh|atfal|mawaheb|majid|sat-?7\s*kids|taha|hodhod|arabic|arab/i;
+          list.sort((a, b) => (_arPat.test(b.name) ? 1 : 0) - (_arPat.test(a.name) ? 1 : 0));
+        }
         channelCache[code] = list;
         currentChannels = list;
         if (!list.length) {

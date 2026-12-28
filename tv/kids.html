@@ -212,7 +212,9 @@
     }
     function render(){
       const q = (search.value || '').trim().toLowerCase();
-      const list = q ? channels.filter(c => c.name.toLowerCase().includes(q)) : channels;
+      const _arPat = /[\u0600-\u06FF]|spacetoon|mbc\s*3|baraem|jeem|toyor|karameesh|atfal|mawaheb|majid|sat-?7\s*kids|taha|hodhod|arabic|arab/i;
+      const list = (q ? channels.filter(c => c.name.toLowerCase().includes(q)) : channels.slice())
+        .sort((a, b) => (_arPat.test(b.name) ? 1 : 0) - (_arPat.test(a.name) ? 1 : 0));
       if (!list.length){ status.classList.remove('hidden'); status.textContent = 'لم يتم العثور على قنوات مطابقة.'; grid.innerHTML = ''; return; }
       status.classList.add('hidden');
       grid.innerHTML = list.map((c,i) =>

@@ -31,6 +31,7 @@ PLAYLISTS = {
     "gb": "https://iptv-org.github.io/iptv/countries/uk.m3u",
     "iq": "https://iptv-org.github.io/iptv/countries/iq.m3u",
     "jo": "https://iptv-org.github.io/iptv/countries/jo.m3u",
+    "kids": "https://iptv-org.github.io/iptv/categories/kids.m3u",
     "kw": "https://iptv-org.github.io/iptv/countries/kw.m3u",
     "lb": "https://iptv-org.github.io/iptv/countries/lb.m3u",
     "ma": "https://iptv-org.github.io/iptv/countries/ma.m3u",

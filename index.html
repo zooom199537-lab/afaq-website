@@ -73,8 +73,8 @@
       overflow: hidden;
     }
     .glass {
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      
+      
     }
     .hide-scrollbar::-webkit-scrollbar { display: none; }
     .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -605,10 +605,7 @@
       animation: tickerScrollRTL 68s linear infinite;
       will-change: transform;
     }
-    .updates-ticker-wrap:hover .updates-ticker-track,
-    .updates-ticker-wrap:active .updates-ticker-track {
-      animation-play-state: paused;
-    }
+    /* ticker stays running on tap/hover */
     .updates-ticker-dot {
       animation: tickerDotPulse 1.6s ease-in-out infinite;
     }
@@ -753,10 +750,7 @@
     animation: tickerScrollRTL 75s linear infinite;
     will-change: transform;
   }
-  .news-ticker-viewport:hover .news-ticker-track,
-  .news-ticker-viewport:active .news-ticker-track {
-    animation-play-state: paused;
-  }
+  /* news ticker stays running on tap/hover */
   @media (prefers-reduced-motion: reduce) {
     #liveNewsCornerBtn, .news-ticker-track { animation: none !important; }
   }
@@ -912,8 +906,8 @@
     border-top: 1.5px solid #e4dacb;
     box-shadow: 0 -4px 18px rgba(15, 76, 92, 0.08);
     padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    
+    
   }
   html.dark #afaqBottomNav {
     background: rgba(14, 27, 32, 0.96);
@@ -988,6 +982,11 @@
   body { top: 0 !important; }
 </style>
   <meta name='dmca-site-verification' content='Zzl4YThYT0dvL1NJbVR2NUNxL1BpZjJQdzFXNzNWOElWanNrOXlmZHpkYUFGemxPcmpZUTlJbm8vZzl6OEdXZQ2' />
+<style id="perfSmoothScroll">
+  .updates-ticker-wrap, .news-ticker-viewport { contain: layout style; }
+  .updates-ticker-track, .news-ticker-track { will-change: transform; backface-visibility: hidden; }
+  header, nav { transform: translateZ(0); }
+</style>
 </head>
 <body class="min-h-screen">
   <div id="google_translate_element" class="notranslate"></div>
@@ -1320,7 +1319,7 @@
              class="absolute inset-0 w-full h-full object-cover opacity-90" />
         <div class="absolute inset-0 bg-gradient-to-l from-[#0b2f39]/95 via-[#0f4c5c]/82 to-[#0f4c5c]/35"></div>
         <div class="relative z-10 p-6 sm:p-10 md:p-12 flex flex-col justify-center min-h-[260px] sm:min-h-[310px] max-w-2xl text-white">
-          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-xs font-semibold text-[#f7dca0] mb-4">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-white/15  border border-white/20 text-xs font-semibold text-[#f7dca0] mb-4">
             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
             <span>موسوعة معرفية وترفيهية شاملة</span>
           </div>
@@ -1892,7 +1891,7 @@
       <div id="hadithGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
       <!-- Hadith Modal -->
-      <div id="hadithModal" class="hidden fixed inset-0 z-[65] bg-[#071317]/80 backdrop-blur-md flex items-center justify-center p-4">
+      <div id="hadithModal" class="hidden fixed inset-0 z-[65] bg-[#071317]/80  flex items-center justify-center p-4">
         <div class="bg-white dark:bg-[#132329] rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-[#c8963e]/40">
           <div class="px-5 py-4 bg-[#0f4c5c] text-white flex items-center justify-between gap-3">
             <h3 id="hadithModalTitle" class="font-extrabold text-base sm:text-lg leading-snug">—</h3>
@@ -1934,26 +1933,26 @@
 
             <!-- Luxury Profile Info Cards -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-              <div class="p-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-[#f7dca0]/30">
+              <div class="p-3.5 rounded-2xl bg-white/10  border border-[#f7dca0]/30">
                 <div class="text-[11px] text-[#f7dca0] font-bold mb-0.5 flex items-center gap-1"><i data-lucide="user" class="w-3 h-3"></i> الاسم</div>
                 <div class="text-sm sm:text-base font-extrabold text-white">مصطفى</div>
               </div>
-              <div class="p-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-[#f7dca0]/30">
+              <div class="p-3.5 rounded-2xl bg-white/10  border border-[#f7dca0]/30">
                 <div class="text-[11px] text-[#f7dca0] font-bold mb-0.5 flex items-center gap-1"><i data-lucide="calendar" class="w-3 h-3"></i> العمر</div>
                 <div class="text-sm sm:text-base font-extrabold text-white">31 سنة</div>
               </div>
-              <div class="p-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-[#f7dca0]/30">
+              <div class="p-3.5 rounded-2xl bg-white/10  border border-[#f7dca0]/30">
                 <div class="text-[11px] text-[#f7dca0] font-bold mb-0.5 flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3"></i> الدولة</div>
                 <div class="text-sm sm:text-base font-extrabold text-white">سوريا</div>
               </div>
-              <div class="p-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-[#f7dca0]/30">
+              <div class="p-3.5 rounded-2xl bg-white/10  border border-[#f7dca0]/30">
                 <div class="text-[11px] text-[#f7dca0] font-bold mb-0.5 flex items-center gap-1"><i data-lucide="code-2" class="w-3 h-3"></i> المهنة</div>
                 <div class="text-sm sm:text-base font-extrabold text-white">برمجة وكتابة مقالات</div>
               </div>
             </div>
 
             <!-- Elegant Founder Bio Quote -->
-            <div class="p-5 rounded-2xl bg-white/8 backdrop-blur-md border-r-4 border-[#f7dca0] space-y-2">
+            <div class="p-5 rounded-2xl bg-white/8  border-r-4 border-[#f7dca0] space-y-2">
               <p class="text-base sm:text-lg text-[#f7dca0] font-extrabold leading-relaxed">
                 «بكبر فيكن، وبوجودكن ودعمكن بستمر… وإن شاء الله دايماً أقدر فيدكن بشي حقيقي وممتع من خلال موسوعة آفاق.»
               </p>
@@ -1974,7 +1973,7 @@
             </div>
           </div>
 
-          <div class="flex flex-col items-center justify-center bg-white/10 backdrop-blur-md rounded-3xl p-5 border border-white/20">
+          <div class="flex flex-col items-center justify-center bg-white/10  rounded-3xl p-5 border border-white/20">
             <img loading="lazy" decoding="async" src="images/telegram-qr.webp" alt="باركود تلجرام @IIIEL" class="w-48 h-auto rounded-2xl shadow-lg border-2 border-white/80 mb-3">
             <div class="text-sm font-extrabold text-[#f7dca0]">امسح الباركود للتواصل السريع</div>
             <a href="https://t.me/IIIEl" target="_blank" rel="noopener noreferrer" class="text-xs text-white/85 hover:underline mt-0.5">t.me/IIIEl</a>
@@ -2024,7 +2023,7 @@
           <h2 id="prayerTitle" class="text-2xl sm:text-3xl font-extrabold">أوقات الأذان والصلاة المباشرة</h2>
           <p id="prayerSubtitle" class="text-sm text-white/85">اكتب اسم أي دولة أو مدينة أو منطقة في العالم لتظهر لك المواقيت فوراً مع عد تنازلي مباشر للصلاة القادمة.</p>
         </div>
-        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 text-center min-w-[210px] shrink-0">
+        <div class="bg-white/10  rounded-2xl p-4 border border-white/20 text-center min-w-[210px] shrink-0">
           <div class="text-[11px] text-[#f7dca0] font-bold mb-0.5" id="prayerNextLabel">الصلاة القادمة</div>
           <div class="text-xl font-extrabold" id="prayerNextName">—</div>
           <div class="text-2xl font-mono font-extrabold tracking-wider text-[#f7dca0] mt-1" id="prayerCountdown">--:--:--</div>
@@ -2190,7 +2189,7 @@
       </div>
 
       <!-- Anime Story Reader Modal -->
-      <div id="animeModal" class="hidden fixed inset-0 z-[72] bg-[#071317]/85 backdrop-blur-md flex items-center justify-center p-4">
+      <div id="animeModal" class="hidden fixed inset-0 z-[72] bg-[#071317]/85  flex items-center justify-center p-4">
         <div class="bg-white dark:bg-[#132329] rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl border border-fuchsia-400/40">
           <div class="px-5 py-4 bg-gradient-to-l from-[#3b0764] to-[#6d28d9] text-white flex items-center justify-between gap-3">
             <div>
@@ -2206,7 +2205,7 @@
           <div class="relative w-full h-44 sm:h-52 shrink-0 overflow-hidden bg-[#0b161a]">
             <img id="animeModalBanner" src="" alt="" class="w-full h-full object-cover" />
             <div class="absolute inset-0 bg-gradient-to-t from-[#09131a]/80 via-transparent to-transparent"></div>
-            <div id="animeModalBannerCaption" class="absolute bottom-2.5 right-4 px-3 py-1 rounded-full bg-black/50 backdrop-blur-sm text-amber-200 text-[11px] font-bold"></div>
+            <div id="animeModalBannerCaption" class="absolute bottom-2.5 right-4 px-3 py-1 rounded-full bg-black/50  text-amber-200 text-[11px] font-bold"></div>
           </div>
           <div id="animeModalBody" class="p-6 overflow-y-auto space-y-4 text-[15px] sm:text-base leading-loose text-[#1c282e] dark:text-slate-100"></div>
         </div>
@@ -2295,7 +2294,7 @@
   </footer>
 
 <!-- === PRIVACY POLICY, TERMS & MEDICAL DISCLAIMER MODAL === -->
-<div id="legalModal" class="hidden fixed inset-0 z-[105] bg-[#061318]/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
+<div id="legalModal" class="hidden fixed inset-0 z-[105] bg-[#061318]/80  flex items-center justify-center p-3 sm:p-4">
   <div class="relative w-full max-w-[calc(100vw-24px)] sm:max-w-2xl max-h-[88vh] rounded-3xl overflow-hidden bg-white dark:bg-[#102027] border border-[#c8963e]/50 shadow-2xl flex flex-col">
     <!-- Header -->
     <div class="px-5 py-4 bg-gradient-to-l from-[#0a2933] to-[#0f4c5c] text-white flex items-center justify-between gap-3 shrink-0">
@@ -2368,7 +2367,7 @@
 
 
 <!-- === DAILY CHECK-IN POPUP MODAL (50-DAY CHALLENGE) === -->
-<div id="dailyCheckinModal" class="hidden fixed inset-0 z-[90] bg-[#061318]/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
+<div id="dailyCheckinModal" class="hidden fixed inset-0 z-[90] bg-[#061318]/80  flex items-center justify-center p-3 sm:p-4">
   <div class="relative w-full max-w-[calc(100vw-24px)] sm:max-w-lg rounded-3xl overflow-hidden bg-white dark:bg-[#102027] border-2 border-[#c8963e]/60 shadow-2xl animate-fadeUp max-h-[90vh] flex flex-col">
     <!-- Top luxury header -->
     <div class="px-5 py-4 bg-gradient-to-l from-[#0a2933] via-[#134c43] to-[#0f4c5c] text-white flex items-center justify-between gap-3">
@@ -2424,7 +2423,7 @@
 </div>
 
 <!-- AI ASSISTANT MODAL -->
-  <div id="aiChatModal" class="hidden fixed inset-0 z-[85] bg-[#071317]/75 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="aiChatModal" class="hidden fixed inset-0 z-[85] bg-[#071317]/75  flex items-center justify-center p-4">
     <div class="bg-white dark:bg-[#132329] rounded-3xl max-w-lg w-full h-[540px] max-h-[85vh] flex flex-col overflow-hidden shadow-2xl border border-indigo-400/40">
       <div class="px-5 py-4 bg-gradient-to-l from-indigo-700 to-teal-700 text-white flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
@@ -2462,7 +2461,7 @@
 
 
   <!-- SUBSCRIBE TO BLOG MODAL -->
-  <div id="subscribeModal" class="hidden fixed inset-0 z-[86] bg-[#071317]/80 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="subscribeModal" class="hidden fixed inset-0 z-[86] bg-[#071317]/80  flex items-center justify-center p-4">
     <div class="bg-white dark:bg-[#132329] rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-[#c8963e]/50">
       <div class="px-6 py-5 bg-gradient-to-l from-[#0b2a34] via-[#0f4c5c] to-[#1c355c] text-white flex items-center justify-between">
         <div>
@@ -2504,7 +2503,7 @@
 
   
   <!-- OWNER PASSWORD GATE MODAL -->
-  <div id="ownerPinModal" class="hidden fixed inset-0 z-[90] bg-[#071317]/85 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="ownerPinModal" class="hidden fixed inset-0 z-[90] bg-[#071317]/85  flex items-center justify-center p-4">
     <div class="bg-white dark:bg-[#132329] rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-[#c8963e]/50 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="font-extrabold text-base text-[#0f4c5c] dark:text-[#e3b868] flex items-center gap-2">
@@ -2522,7 +2521,7 @@
   </div>
 
   <!-- AD-SKIP INTERSTITIAL MODAL -->
-  <div id="adGateModal" class="hidden fixed inset-0 z-[120] bg-[#071317]/80 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-4">
+  <div id="adGateModal" class="hidden fixed inset-0 z-[120] bg-[#071317]/80  flex items-center justify-center p-2.5 sm:p-4">
     <div class="bg-white dark:bg-[#132329] rounded-3xl max-w-[calc(100vw-20px)] sm:max-w-lg w-full max-h-[90vh] flex flex-col mx-auto overflow-hidden shadow-2xl border border-[#e6dccb] dark:border-slate-700 animate-fadeUp">
       <!-- Header -->
       <div class="px-5 py-3.5 bg-[#0f4c5c] text-white flex items-center justify-between gap-3">
@@ -2576,7 +2575,7 @@
   </div>
 
   <!-- OWNER EARNINGS & AD SETTINGS MODAL -->
-  <div id="dashboardModal" class="hidden fixed inset-0 z-[65] bg-[#071317]/75 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="dashboardModal" class="hidden fixed inset-0 z-[65] bg-[#071317]/75  flex items-center justify-center p-4">
     <div class="bg-white dark:bg-[#132329] rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#e6dccb] dark:border-slate-700 animate-fadeUp">
       <div class="sticky top-0 z-10 px-6 py-4 bg-[#0f4c5c] text-white flex items-center justify-between">
         <div class="flex items-center gap-2.5">
@@ -2825,7 +2824,7 @@
   </div>
 
   <!-- INSTANT GAME PLAYER MODAL -->
-  <div id="gameModal" class="hidden fixed inset-0 z-[72] bg-[#071317]/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
+  <div id="gameModal" class="hidden fixed inset-0 z-[72] bg-[#071317]/85  flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white dark:bg-[#132329] rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-[#e6dccb] dark:border-slate-700 animate-fadeUp">
       <div class="sticky top-0 z-10 px-5 py-3.5 bg-[#43276b] text-white flex items-center justify-between gap-2">
         <div class="min-w-0">
@@ -3154,7 +3153,7 @@
 
 
 <!-- REWARDS COMING SOON LOCK MODAL -->
-<div id="rewardsSoonModal" class="hidden fixed inset-0 z-[92] bg-[#071317]/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this)closeRewardsSoonModal()">
+<div id="rewardsSoonModal" class="hidden fixed inset-0 z-[92] bg-[#071317]/80  flex items-center justify-center p-4" onclick="if(event.target===this)closeRewardsSoonModal()">
   <div class="bg-white dark:bg-[#132329] rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border-2 border-amber-400/60 text-center">
     <div class="px-6 py-6 bg-gradient-to-l from-[#0b2230] via-[#0f4c5c] to-[#1e3a5f] text-white">
       <div class="text-5xl mb-2">🔒</div>
@@ -3182,21 +3181,24 @@
 
 
 <!-- GameMonetize Global HTML5 Games Player Modal -->
-<div id="gmPlayerModal" class="hidden fixed inset-0 z-[95] bg-black/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+<div id="gmPlayerModal" class="hidden fixed inset-0 z-[95] bg-black/85  flex items-center justify-center p-2 sm:p-4">
   <div class="w-full max-w-5xl bg-[#0e1b20] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#c8963e]/40 shadow-2xl flex flex-col max-h-[94vh]">
-    <div class="px-4 py-2.5 bg-[#132329] border-b border-slate-700/70 flex items-center justify-between gap-2 text-white">
-      <div class="min-w-0">
-        <div id="gmPlayerTitle" class="font-extrabold text-sm sm:text-base truncate">لعبة HTML5</div>
-        <div id="gmPlayerCat" class="text-[11px] text-[#f7dca0] font-bold">GameMonetize</div>
+    <div class="px-3 py-2.5 bg-[#132329] border-b border-slate-700/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-white">
+      <div class="min-w-0 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div id="gmPlayerTitle" class="font-extrabold text-sm sm:text-base truncate">لعبة HTML5</div>
+          <div id="gmPlayerCat" class="text-[11px] text-[#f7dca0] font-bold truncate">GameMonetize</div>
+        </div>
       </div>
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button id="gmFullscreenBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition">ملء الشاشة</button>
-        <a id="gmOpenExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition">فتح بنافذة</a>
-        <button id="gmClosePlayerBtn" type="button" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs font-extrabold transition">إغلاق ✕</button>
+      <div class="flex flex-wrap items-center gap-1.5 w-full sm:w-auto sm:shrink-0">
+        <button id="gmRotateBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-[11px] font-extrabold transition whitespace-nowrap">🔄 بالعرض</button>
+        <button id="gmFullscreenBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-bold transition whitespace-nowrap">⛶ ملء الشاشة</button>
+        <a id="gmOpenExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-bold transition whitespace-nowrap">↗ بنافذة</a>
+        <button id="gmClosePlayerBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-[11px] font-extrabold transition whitespace-nowrap">إغلاق ✕</button>
       </div>
     </div>
     <div id="gmIframeWrap" class="relative w-full bg-black" style="aspect-ratio: 16 / 10; min-height: 360px; max-height: 76vh;">
-      <button id="gmExitFsBtn" type="button" style="position:absolute;top:8px;right:8px;z-index:2147483647;opacity:0.82;" class="items-center gap-1 px-2.5 py-1 rounded-full bg-black/75 hover:bg-rose-600 hover:opacity-100 text-white border border-amber-300/70 shadow-lg text-[11px] font-extrabold backdrop-blur transition">✕ تصغير</button>
+      <button id="gmExitFsBtn" type="button" style="position:absolute;top:8px;right:8px;z-index:2147483647;opacity:0.82;" class="items-center gap-1 px-2.5 py-1 rounded-full bg-black/75 hover:bg-rose-600 hover:opacity-100 text-white border border-amber-300/70 shadow-lg text-[11px] font-extrabold  transition">✕ تصغير</button>
       <iframe id="gmGameIframe" src="about:blank" class="w-full h-full border-0" allow="autoplay; fullscreen; gamepad; clipboard-write" allowfullscreen loading="lazy"></iframe>
     </div>
   </div>
@@ -3218,7 +3220,7 @@
 
 
 <!-- Live TV HLS Player Modal -->
-<div id="tvPlayerModal" class="hidden fixed inset-0 z-[96] bg-black/88 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+<div id="tvPlayerModal" class="hidden fixed inset-0 z-[96] bg-black/88  flex items-center justify-center p-2 sm:p-4">
   <div class="w-full max-w-4xl bg-[#0e1b20] rounded-2xl sm:rounded-3xl overflow-hidden border border-rose-400/40 shadow-2xl flex flex-col">
     <div class="px-4 py-2.5 bg-[#132329] border-b border-slate-700/70 flex flex-wrap items-center justify-between gap-2 text-white">
       <div class="min-w-0">
@@ -3273,7 +3275,7 @@
 <script src="js/app.js" defer></script>
 <div id="afaqShareToast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#0f4c5c] text-white text-xs font-extrabold shadow-lg">✓ تم نسخ الرابط</div>
 <!-- New Year 2027 Greeting Card Maker Modal -->
-<div id="nyCardModal" class="hidden" style="position:fixed;inset:0;z-index:90;background:rgba(2,6,23,0.72);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;">
+<div id="nyCardModal" class="hidden" style="position:fixed;inset:0;z-index:90;background:rgba(2,6,23,0.72);display:none;align-items:center;justify-content:center;padding:16px;">
   <div style="width:100%;max-width:460px;background:#ffffff;color:#1e293b;border-radius:24px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,0.4);direction:rtl;">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
       <div style="font-weight:900;font-size:15px;color:#0f4c5c;">🎉 اصنع بطاقة تهنئة 2027 باسمك</div>

@@ -43,13 +43,22 @@
     <section class="rounded-3xl p-6 bg-gradient-to-l from-[#3b0724] via-[#881337] to-[#0f4c5c] text-white shadow-xl space-y-2">
       <h1 class="text-2xl sm:text-3xl font-extrabold">📺 فهرس قنوات التلفزيون المباشرة (19 قسم)</h1>
       <p class="text-xs sm:text-sm text-rose-50/90">اختر الدولة أو القسم الرياضي لمشاهدة البث المفتوح المجاني مباشرةً داخل موسوعة آفاق مع زر التحديث وخيار تغيير السيرفر.</p>
+      <div class="pt-2"><div id="tvUpdateBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/25 border border-white/20 text-[11px] font-bold text-amber-100 leading-tight">🔄 جاري حساب وقت التحديث...</div></div>
     </section>
     <div class="my-4 p-2 rounded-2xl bg-white/90 border border-[#e4dacb] shadow-sm">
   <div class="text-[10px] text-slate-400 font-bold text-center mb-1">إعلان ممول</div>
   <script async data-cfasync="false" src="https://bauval.org/21/80418b4d2a821779103ea11921362980"></script>
   <div id="container-80418b4d2a821779103ea11921362980"></div>
 </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"><a href="sports.html" class="rounded-2xl bg-white border border-[#e4dacb] hover:border-rose-400 p-4 flex items-center gap-3 shadow-sm hover:shadow-md transition">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"><a href="kids.html" class="rounded-2xl bg-white border border-[#e4dacb] hover:border-amber-400 p-4 flex items-center gap-3 shadow-sm hover:shadow-md transition">
+      <div class="w-12 h-12 rounded-2xl bg-amber-50 flex items-center justify-center shrink-0 overflow-hidden">
+        <span class="text-2xl">🧸</span>
+      </div>
+      <div class="min-w-0">
+        <div class="font-extrabold text-[#0f4c5c] text-sm sm:text-base truncate">قنوات الأطفال (كل الدول)</div>
+        <div class="text-[11px] text-slate-500 font-bold">كرتون وأنمي وأطفال — 131 قناة</div>
+      </div>
+    </a><a href="sports.html" class="rounded-2xl bg-white border border-[#e4dacb] hover:border-rose-400 p-4 flex items-center gap-3 shadow-sm hover:shadow-md transition">
       <div class="w-12 h-12 rounded-2xl bg-[#f3ece0] flex items-center justify-center shrink-0 overflow-hidden">
         <span class="text-2xl">⚽</span>
       </div>
@@ -232,6 +241,25 @@
   <div class="flex justify-center"><a href="//www.dmca.com/Protection/Status.aspx?ID=4899a885-0f42-422a-9ec5-8a20faddab6f" title="DMCA.com Protection Status" class="dmca-badge" target="_blank" rel="noopener noreferrer"><img src="https://images.dmca.com/Badges/dmca_protected_sml_120n.png?ID=4899a885-0f42-422a-9ec5-8a20faddab6f" alt="DMCA.com Protection Status" loading="lazy" /></a><script defer src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js"></script></div>
   <p class="text-[11px] font-bold text-slate-600">© 2026 موسوعة آفاق — جميع الحقوق محفوظة. يُمنع إعادة نشر المحتوى دون إذن.</p>
 </footer>
-  <script>window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.setAttribute('data-cfasync','false');s.src='https://bauval.org/14/a4d606a360d7d07797ae73f662296b55';s.async=true;document.body.appendChild(s);},10000);});</script>
+  <script>window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.setAttribute('data-cfasync','false');s.src='https://bauval.org/14/a4d606a360d7d07797ae73f662296b55';s.async=true;document.body.appendChild(s);},3000);});</script>
+<script id="tvUpdateCountdown">
+(function(){
+  var el = document.getElementById('tvUpdateBadge');
+  if (!el) return;
+  function upd(){
+    var now = new Date();
+    var utcH = now.getUTCHours(), utcM = now.getUTCMinutes();
+    var minsSinceSlot = (utcH % 6) * 60 + utcM;
+    var minsToNext = 360 - minsSinceSlot;
+    var agoH = Math.floor(minsSinceSlot / 60), agoM = minsSinceSlot % 60;
+    var nxtH = Math.floor(minsToNext / 60), nxtM = minsToNext % 60;
+    var agoTxt = agoH > 0 ? (agoH + ' س' + (agoM ? ' و' + agoM + ' د' : '')) : (agoM > 0 ? (agoM + ' دقيقة') : 'الآن');
+    var nxtTxt = nxtH > 0 ? (nxtH + ' س' + (nxtM ? ' و' + nxtM + ' د' : '')) : (nxtM + ' دقيقة');
+    el.textContent = '✅ آخر تحديث: قبل ' + agoTxt + ' • القادم خلال: ' + nxtTxt;
+  }
+  upd();
+  setInterval(upd, 60000);
+})();
+</script>
 </body>
 </html>

@@ -286,7 +286,7 @@
 <script>
 function upd(){document.querySelectorAll('[data-cd]').forEach(function(el){var diff=new Date(el.dataset.cd+'T00:00:00Z').getTime()-Date.now();if(diff<=0){el.textContent='🎉 صدر الآن!';return;}var d=Math.floor(diff/86400000),h=Math.floor((diff%86400000)/3600000),m=Math.floor((diff%3600000)/60000);el.textContent='⏳ متبقي: '+d+' يوم • '+h+' س • '+m+' د';});}
 upd();setInterval(upd,60000);
-window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.setAttribute('data-cfasync','false');s.src='https://bauval.org/14/a4d606a360d7d07797ae73f662296b55';s.async=true;document.body.appendChild(s);},10000);});
+window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.setAttribute('data-cfasync','false');s.src='https://bauval.org/14/a4d606a360d7d07797ae73f662296b55';s.async=true;document.body.appendChild(s);},3000);});
 </script>
 </body>
 </html>

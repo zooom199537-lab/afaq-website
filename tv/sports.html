@@ -32,6 +32,10 @@
     }
   }
 </style>
+<style id="tvFsExitStyle">
+  #tvFsExitBtn { display: none; position: fixed; top: 14px; right: 14px; z-index: 2147483647; background: rgba(225,29,72,0.92); color: #fff; border: 1.5px solid rgba(255,255,255,0.65); border-radius: 9999px; padding: 7px 14px; font-size: 13px; font-weight: 800; box-shadow: 0 6px 20px rgba(0,0,0,0.45); cursor: pointer; }
+  .tv-in-fs #tvFsExitBtn, :fullscreen #tvFsExitBtn, :-webkit-full-screen #tvFsExitBtn { display: inline-flex; align-items: center; gap: 4px; }
+</style>
 </head>
 <body class="min-h-screen flex flex-col">
   <header class="bg-white/95 border-b border-[#e4dacb] sticky top-0 z-30 backdrop-blur">
@@ -56,6 +60,7 @@
       </div>
       <div class="flex flex-wrap gap-2 shrink-0">
         <button id="refreshBtn" type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-l from-[#c8963e] to-[#e0b25c] hover:brightness-110 text-[#0b1b22] font-extrabold text-xs sm:text-sm shadow">🔄 تحديث القنوات</button>
+        <div id="tvUpdateBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/25 border border-white/20 text-[11px] font-bold text-amber-100 leading-tight">🔄 جاري حساب وقت التحديث...</div>
       </div>
     </section>
 
@@ -67,6 +72,7 @@
 </div>
 
     <div class="flex flex-wrap items-center gap-2"><a href="sports.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-extrabold border transition bg-gradient-to-l from-[#881337] to-[#e11d48] text-white border-rose-400 shadow"><span class="text-sm">⚽</span><span>القنوات الرياضية</span></a>
+<a href="kids.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-extrabold border transition bg-white text-slate-700 border-[#e4dacb] hover:border-rose-400"><span class="text-sm">🧸</span><span>الأطفال</span></a>
 <a href="sy.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-extrabold border transition bg-white text-slate-700 border-[#e4dacb] hover:border-rose-400"><img src="https://flagcdn.com/w40/sy.png" alt="" class="w-5 h-3.5 rounded-sm object-cover" loading="lazy" /><span>سوريا</span></a>
 <a href="tr.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-extrabold border transition bg-white text-slate-700 border-[#e4dacb] hover:border-rose-400"><img src="https://flagcdn.com/w40/tr.png" alt="" class="w-5 h-3.5 rounded-sm object-cover" loading="lazy" /><span>تركيا</span></a>
 <a href="eg.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-extrabold border transition bg-white text-slate-700 border-[#e4dacb] hover:border-rose-400"><img src="https://flagcdn.com/w40/eg.png" alt="" class="w-5 h-3.5 rounded-sm object-cover" loading="lazy" /><span>مصر</span></a>
@@ -122,22 +128,23 @@
   <!-- Live HLS Player Modal -->
   <div id="playerModal" class="hidden fixed inset-0 z-50 bg-black/88 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
     <div class="w-full max-w-4xl bg-[#0e1b20] rounded-2xl sm:rounded-3xl overflow-hidden border border-rose-500/40 shadow-2xl flex flex-col">
-      <div class="px-4 py-2.5 bg-[#132329] border-b border-slate-700/70 flex flex-wrap items-center justify-between gap-2 text-white">
+      <div class="px-3 py-2.5 bg-[#132329] border-b border-slate-700/70 flex flex-col gap-2 text-white">
         <div class="min-w-0">
           <div id="pTitle" class="font-extrabold text-sm sm:text-base truncate">قناة مباشرة</div>
           <div id="pStatus" class="text-[11px] text-rose-200 font-bold">⏳ جاري الاتصال...</div>
         </div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%;justify-content:flex-start;">
           <select id="qualitySel" aria-label="اختر دقة البث" title="دقة البث" style="background:#1e293b;color:#f8fafc;border:1px solid rgba(148,163,184,0.45);border-radius:10px;padding:4px 6px;font-size:10.5px;font-weight:800;cursor:pointer;max-width:130px;"><option value="-1">⚙️ تلقائي</option></select>
-          <button id="retryBtn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-[#0b1b22] text-xs font-extrabold">🔄 إصلاح</button>
-          <button id="fsBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">⛶ شاشة كاملة</button>
-          <a id="rawLink" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">↗ فتح مباشر</a>
-          <button id="closeBtn" type="button" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs font-extrabold">إغلاق ✕</button>
+          <button id="retryBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-[#0b1b22] text-[11px] font-extrabold whitespace-nowrap">🔄 إصلاح</button>
+          <button id="fsBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-bold whitespace-nowrap">⛶ شاشة كاملة</button>
+          <a id="rawLink" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-bold whitespace-nowrap">↗ مباشر</a>
+          <button id="closeBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-[11px] font-extrabold whitespace-nowrap">إغلاق ✕</button>
         </div>
       </div>
       <div id="srvBar" class="hidden px-4 py-2 bg-[#0b171c] border-b border-slate-700/60 flex flex-wrap items-center gap-1.5 text-white"></div>
       <div class="relative w-full bg-black" style="aspect-ratio:16/9;max-height:70vh;">
         <video id="videoEl" controls autoplay playsinline class="w-full h-full bg-black"></video>
+        <button id="tvFsExitBtn" type="button" aria-label="خروج من ملء الشاشة">✕ خروج</button>
         <div id="errOv" class="hidden absolute inset-0 bg-[#0b171c]/95 flex flex-col items-center justify-center p-5 text-center text-white gap-3">
           <div class="text-3xl">📡</div>
           <div class="font-extrabold text-base">تعذّر تشغيل هذا السيرفر حالياً</div>
@@ -354,11 +361,40 @@
       else tryVideo();
     });
     document.addEventListener('fullscreenchange', () => {
-      if (!document.fullscreenElement) { try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch(_) {} }
+      const wrapEl = document.getElementById('videoEl')?.parentElement;
+      if (document.fullscreenElement) { if (wrapEl) wrapEl.classList.add('tv-in-fs'); }
+      else { if (wrapEl) wrapEl.classList.remove('tv-in-fs'); try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch(_) {} }
+    });
+    const tvFsExitBtn = document.getElementById('tvFsExitBtn');
+    if (tvFsExitBtn) tvFsExitBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(()=>{});
+      else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+      const wrapEl = document.getElementById('videoEl')?.parentElement;
+      if (wrapEl) wrapEl.classList.remove('tv-in-fs');
     });
     load(false);
   })();
   </script>
-  <script>window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.setAttribute('data-cfasync','false');s.src='https://bauval.org/14/a4d606a360d7d07797ae73f662296b55';s.async=true;document.body.appendChild(s);},10000);});</script>
+  <script>window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.setAttribute('data-cfasync','false');s.src='https://bauval.org/14/a4d606a360d7d07797ae73f662296b55';s.async=true;document.body.appendChild(s);},3000);});</script>
+<script id="tvUpdateCountdown">
+(function(){
+  var el = document.getElementById('tvUpdateBadge');
+  if (!el) return;
+  function upd(){
+    var now = new Date();
+    var utcH = now.getUTCHours(), utcM = now.getUTCMinutes();
+    var minsSinceSlot = (utcH % 6) * 60 + utcM;
+    var minsToNext = 360 - minsSinceSlot;
+    var agoH = Math.floor(minsSinceSlot / 60), agoM = minsSinceSlot % 60;
+    var nxtH = Math.floor(minsToNext / 60), nxtM = minsToNext % 60;
+    var agoTxt = agoH > 0 ? (agoH + ' س' + (agoM ? ' و' + agoM + ' د' : '')) : (agoM > 0 ? (agoM + ' دقيقة') : 'الآن');
+    var nxtTxt = nxtH > 0 ? (nxtH + ' س' + (nxtM ? ' و' + nxtM + ' د' : '')) : (nxtM + ' دقيقة');
+    el.textContent = '✅ آخر تحديث: قبل ' + agoTxt + ' • القادم خلال: ' + nxtTxt;
+  }
+  upd();
+  setInterval(upd, 60000);
+})();
+</script>
 </body>
 </html>

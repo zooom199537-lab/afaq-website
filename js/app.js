@@ -5945,8 +5945,12 @@
       const _vcc = document.getElementById('catalogControls'); if (_vcc) _vcc.classList.add('hidden');
       if (typeof renderCategoryPills === 'function') renderCategoryPills();
       if (typeof renderGrid === 'function') renderGrid();
-      const target = document.getElementById('catalogControls') || document.getElementById('articlesGrid');
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => {
+        const banner = document.getElementById('visitedIntroBanner');
+        const grid = document.getElementById('articlesGrid');
+        const target = (banner && banner.offsetParent !== null) ? banner : (grid || document.getElementById('articlesSection'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 90);
     } catch (e) {}
   }
 
@@ -6171,6 +6175,15 @@
   }
   if (fsBtn) fsBtn.addEventListener('click', () => toggleGmFs(false));
   if (gmExitFsBtn) gmExitFsBtn.addEventListener('click', () => toggleGmFs(true));
+  const gmRotateBtn = document.getElementById('gmRotateBtn');
+  if (gmRotateBtn) gmRotateBtn.addEventListener('click', () => {
+    const w = document.getElementById('gmIframeWrap');
+    if (!w) return;
+    const lockLand = () => { try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} };
+    if (w.requestFullscreen) { w.requestFullscreen().then(lockLand).catch(() => { w.classList.add('gm-pseudo-fs'); lockLand(); }); }
+    else if (w.webkitRequestFullscreen) { try { w.webkitRequestFullscreen(); lockLand(); } catch (e) { w.classList.add('gm-pseudo-fs'); } }
+    else { w.classList.add('gm-pseudo-fs'); lockLand(); }
+  });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { const w = document.getElementById('gmIframeWrap'); if (w && w.classList.contains('gm-pseudo-fs')) toggleGmFs(true); } });
 })();
 
@@ -6733,9 +6746,9 @@ window.loadSectionSocialBar = function() {
   const FEEDS_BY_LANG = {
     ar: {
       world:   [ { name:'BBC عربي', url:'https://feeds.bbci.co.uk/arabic/rss.xml' }, { name:'الجزيرة نت', url:'https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9' }, { name:'فرانس 24', url:'https://www.france24.com/ar/rss' } ],
-      sports:  [ { name:'BBC عربي — رياضة', url:'https://feeds.bbci.co.uk/arabic/sports/rss.xml' }, { name:'فرانس 24 — رياضة', url:'https://www.france24.com/ar/رياضة/rss' } ],
-      tech:    [ { name:'BBC عربي — تقنية', url:'https://feeds.bbci.co.uk/arabic/scienceandtech/rss.xml' }, { name:'AITnews', url:'https://aitnews.com/feed/' } ],
-      economy: [ { name:'BBC عربي — اقتصاد', url:'https://feeds.bbci.co.uk/arabic/business/rss.xml' }, { name:'فرانس 24 — اقتصاد', url:'https://www.france24.com/ar/اقتصاد/rss' } ],
+      sports:  [ { name:'فرانس 24 — رياضة', url:'https://www.france24.com/ar/رياضة/rss' } ],
+      tech:    [ { name:'AITnews تقنية', url:'https://aitnews.com/feed/' } ],
+      economy: [ { name:'فرانس 24 — اقتصاد', url:'https://www.france24.com/ar/اقتصاد/rss' } ],
     },
     en: {
       world:   [ { name:'BBC World', url:'https://feeds.bbci.co.uk/news/world/rss.xml' }, { name:'France 24 EN', url:'https://www.france24.com/en/rss' } ],
@@ -7303,8 +7316,31 @@ window.afaqQuickShare = function(title, url) {
             '<p style="font-size:11.5px;line-height:1.5;margin:0;" dir="ltr" class="text-slate-600 dark:text-slate-300">' + esc(it.summary) + '</p>' +
           '</div>' +
           '<div style="display:flex;align-items:center;justify-content:space-between;padding-top:8px;border-top:1px solid #f1ece2;font-size:11px;font-weight:800;">' +
-            '<button type="button" onclick="window.afaqQuickShare&&window.afaqQuickShare(' + JSON.stringify(it.title).replace(/"/g,'&quot;') + ',' + JSON.stringify(it.link).replace(/"/g,'&quot;') + ')" style="background:#f1f5f9;color:#0f4c5c;padding:4px 8px;border-radius:8px;border:none;font-size:10px;font-weight:800;cursor:pointer;">🔗 مشاركة</button>' +
-            '<a href="' + esc(it.link) + '" target="_blank" rel="noopener noreferrer" style="color:#0284c7;text-decoration:none;">اقرأ من المصدر ↗</a>' +
+            (function(){
+              const _lg = (typeof currentLang !== 'undefined' && currentLang) ? currentLang : (localStorage.getItem('afaq_lang') || 'ar');
+              const _t = {
+                ar:{sh:'🔗 مشاركة', tr:'🌐 ترجمة الخبر', rd:'المصدر ↗'},
+                en:{sh:'🔗 Share', tr:'🌐 Translate', rd:'Source ↗'},
+                tr:{sh:'🔗 Paylaş', tr:'🌐 Çevir', rd:'Kaynak ↗'},
+                fr:{sh:'🔗 Partager', tr:'🌐 Traduire', rd:'Source ↗'},
+                de:{sh:'🔗 Teilen', tr:'🌐 Übersetzen', rd:'Quelle ↗'},
+                es:{sh:'🔗 Compartir', tr:'🌐 Traducir', rd:'Fuente ↗'},
+                ru:{sh:'🔗 Поделиться', tr:'🌐 Перевести', rd:'Источник ↗'},
+                fa:{sh:'🔗 اشتراک', tr:'🌐 ترجمه خبر', rd:'منبع ↗'},
+                ur:{sh:'🔗 شیئر', tr:'🌐 ترجمہ', rd:'ماخذ ↗'},
+                id:{sh:'🔗 Bagikan', tr:'🌐 Terjemahkan', rd:'Sumber ↗'},
+                zh:{sh:'🔗 分享', tr:'🌐 翻译', rd:'来源 ↗'},
+                ja:{sh:'🔗 共有', tr:'🌐 翻訳', rd:'ソース ↗'}
+              }[_lg] || {sh:'🔗 مشاركة', tr:'🌐 ترجمة الخبر', rd:'المصدر ↗'};
+              const trUrl = 'https://translate.google.com/translate?sl=auto&tl=' + encodeURIComponent(_lg) + '&u=' + encodeURIComponent(it.link || '');
+              return '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%;justify-content:space-between;">' +
+                '<button type="button" onclick="window.afaqQuickShare&&window.afaqQuickShare(' + JSON.stringify(it.title).replace(/"/g,'&quot;') + ',' + JSON.stringify(it.link).replace(/"/g,'&quot;') + ')" style="background:#f1f5f9;color:#0f4c5c;padding:4px 8px;border-radius:8px;border:none;font-size:10px;font-weight:800;cursor:pointer;">' + _t.sh + '</button>' +
+                '<div style="display:flex;align-items:center;gap:8px;">' +
+                  '<a href="' + esc(trUrl) + '" target="_blank" rel="noopener noreferrer" style="background:#e0f2fe;color:#0369a1;padding:4px 8px;border-radius:8px;font-size:10px;font-weight:800;text-decoration:none;">' + _t.tr + '</a>' +
+                  '<a href="' + esc(it.link) + '" target="_blank" rel="noopener noreferrer" style="color:#0284c7;text-decoration:none;">' + _t.rd + '</a>' +
+                '</div>' +
+              '</div>';
+            })() +
           '</div>' +
         '</article>'
       )).join('');

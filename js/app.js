@@ -3614,7 +3614,7 @@
       return 'استمتع بـ <strong>100 لعبة فورية مجانية</strong> بأسلوب بوكي في <button type="button" onclick="switchMainMode(\'games\');el(\'aiChatModal\').classList.add(\'hidden\')" class="underline font-bold text-purple-600 dark:text-purple-300">صالة الألعاب</button>.';
     }
     if (/تواصل|تلجرام|يوتيوب|Mostafa|مصطفى|صاحب/.test(q)) {
-      return 'موسوعة آفاق أسسها <strong>مصطفى من سوريا</strong>! تواصل معه مباشرةً على <a href="https://t.me/IIIEl" target="_blank" class="underline font-bold text-sky-600 dark:text-sky-300">تلجرام (t.me/IIIEl)</a> أو تابع قناته <a href="https://youtube.com/@vip5640?si=-rM4Kon3X9TZg8kh" target="_blank" class="underline font-bold text-red-600 dark:text-red-300">يوتيوب @vip5640</a>.';
+      return 'موسوعة آفاق أسسها <strong>مصطفى من سوريا</strong>! تواصل معه مباشرةً على <a href="https://t.me/IIIEl" target="_blank" rel="noopener noreferrer" class="underline font-bold text-sky-600 dark:text-sky-300">تلجرام (t.me/IIIEl)</a> أو تابع قناته <a href="https://youtube.com/@vip5640?si=-rM4Kon3X9TZg8kh" target="_blank" rel="noopener noreferrer" class="underline font-bold text-red-600 dark:text-red-300">يوتيوب @vip5640</a>.';
     }
     // Live search across ALL articles!
     const hits = ARTICLES.filter(a => a.title.toLowerCase().includes(q) || a.summary.toLowerCase().includes(q)).slice(0, 4);
@@ -3799,7 +3799,7 @@
   aiReplyTo = function(qRaw) {
     const q = qRaw.trim().toLowerCase();
     if (/50|تحدي|تسجيل|ربح|مبلغ/.test(q)) {
-      return 'في الصفحة الرئيسية تجد <strong>تحدي الـ 50 يوم</strong>: سجّل حضورك يومياً حتى تصل إلى 50 يوماً، ثم التقط لقطة شاشة وتواصل معنا على <a href="https://t.me/IIIEl" target="_blank" class="underline font-bold text-sky-600 dark:text-sky-300">تلجرام (@IIIEL)</a> للتواصل وفرصة الربح!';
+      return 'في الصفحة الرئيسية تجد <strong>تحدي الـ 50 يوم</strong>: سجّل حضورك يومياً حتى تصل إلى 50 يوماً، ثم التقط لقطة شاشة وتواصل معنا على <a href="https://t.me/IIIEl" target="_blank" rel="noopener noreferrer" class="underline font-bold text-sky-600 dark:text-sky-300">تلجرام (@IIIEL)</a> للتواصل وفرصة الربح!';
     }
     if (/اشتراك|اشترك|نشره|نشرة/.test(q)) {
       return 'اضغط هنا لفتح <button type="button" onclick="el(\'aiChatModal\').classList.add(\'hidden\');openSubscribeModal()" class="underline font-bold text-amber-600 dark:text-amber-300">نافذة الاشتراك المجاني</button> أو تابع القناة مباشرةً على يوتيوب @vip5640.';

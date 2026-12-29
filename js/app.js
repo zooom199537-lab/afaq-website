@@ -6145,7 +6145,7 @@ window.loadSectionSocialBar = function() {
       world:   [ { name:'DW Deutsch', url:'https://rss.dw.com/xml/rss-de-all' } ],
       sports:  [ { name:'DW Sport', url:'https://rss.dw.com/xml/rss-de-sport' } ],
       tech:    [ { name:'DW Wissenschaft', url:'https://rss.dw.com/xml/rss-de-wissenschaft' } ],
-      economy: [ { name:'DW Wirtschaft', url:'https://rss.dw.com/xml/rss-de-wirtschaft' } ],
+      economy: [ { name:'DW Wirtschaft', url:'https://rss.dw.com/xml/rss-de-all' } ],
     },
     ru: {
       world:   [ { name:'BBC Русская', url:'https://feeds.bbci.co.uk/russian/rss.xml' } ],
@@ -6201,8 +6201,13 @@ window.loadSectionSocialBar = function() {
   };
 
   function getLang() {
-    const c = (document.documentElement.lang || 'ar').slice(0, 2).toLowerCase();
-    return c;
+    try {
+      const m = document.cookie.match(/googtrans=\/[^/]+\/([a-zA-Z-]+)/);
+      if (m && m[1]) return m[1].slice(0, 2).toLowerCase();
+      const s = localStorage.getItem('afaq_lang');
+      if (s && s.length >= 2) return s.slice(0, 2).toLowerCase();
+    } catch (e) {}
+    return (document.documentElement.lang || 'ar').slice(0, 2).toLowerCase();
   }
   function getUi() { return UI_BY_LANG[getLang()] || UI_BY_LANG.en; }
   function getFeedLang() { return FEEDS_BY_LANG[getLang()] ? getLang() : 'en'; }
@@ -6289,7 +6294,7 @@ window.loadSectionSocialBar = function() {
           (it.summary ? '<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">' + esc(it.summary) + '</p>' : '') +
         '</div>' +
         '<div class="pt-2 border-t border-[#f1ece2] dark:border-slate-800 flex items-center justify-between gap-2">' +
-          '<button type="button" onclick="window.afaqQuickShare&&window.afaqQuickShare(' + JSON.stringify(it.title).replace(/"/g,'&quot;') + ',' + JSON.stringify(it.link).replace(/"/g,'&quot;') + ')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-[#0f4c5c] dark:text-[#f7dca0] hover:bg-[#c8963e] hover:text-white transition">🔗 مشاركة</button>' +
+          '<button type="button" onclick="window.afaqQuickShare&&window.afaqQuickShare(' + JSON.stringify(it.title).replace(/"/g,'&quot;') + ',' + JSON.stringify(it.link).replace(/"/g,'&quot;') + ')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-[#0f4c5c] dark:text-[#f7dca0] hover:bg-[#c8963e] hover:text-white transition">' + (getLang() === 'ar' ? '🔗 مشاركة' : (getLang() === 'tr' ? '🔗 Paylaş' : '🔗 Share')) + '</button>' +
           '<a href="' + esc(it.link) + '" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold text-sky-700 dark:text-sky-300 hover:underline">' + esc(u.read) + '</a>' +
         '</div>' +
       '</article>'
@@ -6319,6 +6324,9 @@ window.loadSectionSocialBar = function() {
       } catch (e) {}
     }
 
+    loadedItems = [];
+    const trkLoading = document.getElementById('newsTickerTrack');
+    if (trkLoading) trkLoading.innerHTML = '<span class="px-5">' + esc(u.loading) + '</span>';
     if (status) status.textContent = u.loading;
     if (grid) grid.innerHTML = '<div class="col-span-full text-center py-10 text-sm font-bold opacity-75">' + esc(u.loading) + '</div>';
 
@@ -6377,7 +6385,18 @@ window.loadSectionSocialBar = function() {
       });
       if (merged.length >= 10) break;
     }
-    // If still empty, fall back to stale cache for this category if available
+    // If category feed returned 0 (rate-limit/empty), try same-language world feed before giving up
+    if (!merged.length && cat !== 'world' && FEEDS_BY_LANG[fl] && FEEDS_BY_LANG[fl].world) {
+      for (const src of FEEDS_BY_LANG[fl].world) {
+        const list = await tryFetchRss(src);
+        list.forEach(item => {
+          const k = item.title.slice(0, 45);
+          if (!seen.has(k)) { seen.add(k); merged.push(item); }
+        });
+        if (merged.length >= 6) break;
+      }
+    }
+    // If still empty, fall back to stale cache for this language+category if available
     if (!merged.length) {
       try {
         const stale = JSON.parse(localStorage.getItem(cacheKey) || 'null');
@@ -6395,6 +6414,8 @@ window.loadSectionSocialBar = function() {
       renderNews(document.getElementById('newsSearchInput')?.value || '');
       if (status) status.textContent = u.updated + ' ' + new Date().toLocaleTimeString(getLang(), { hour:'2-digit', minute:'2-digit' }) + ' • ' + loadedItems.length + ' ' + u.count;
     } else {
+      const trkErr = document.getElementById('newsTickerTrack');
+      if (trkErr) trkErr.innerHTML = '<span class="px-5">' + esc(u.err) + '</span>';
       if (status) status.textContent = u.err;
       if (grid) grid.innerHTML = '<div class="col-span-full text-center py-10 rounded-2xl bg-white dark:bg-[#132329] border border-rose-300/60 dark:border-rose-800 text-sm font-bold text-rose-600 dark:text-rose-300">' + esc(u.err) + '</div>';
     }
@@ -6987,3 +7008,33 @@ window.afaqQuickShare = function(title, url) {
     else window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
   });
 })();
+
+  // ================= ADMIN-ONLY TV SERVER REFRESH BUTTON =================
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('#tvAdminRefreshBtn');
+    if (!btn) return;
+    if (typeof ownerUnlocked === 'undefined' || !ownerUnlocked) {
+      if (typeof showToast === 'function') showToast('🔒 هذا الزر مخصص للأدمن فقط');
+      else alert('هذا الزر مخصص للأدمن فقط');
+      return;
+    }
+    btn.disabled = true;
+    const orig = btn.innerHTML;
+    btn.innerHTML = '⏳ جاري التحديث...';
+    if (typeof showToast === 'function') showToast('جاري إعادة تحميل قوائم القنوات المباشرة...');
+    const ts = Date.now();
+    Promise.all([
+      fetch('data/tv/kids.json?t=' + ts, { cache: 'no-store' }).catch(() => null),
+      fetch('data/tv/sports.json?t=' + ts, { cache: 'no-store' }).catch(() => null),
+    ]).finally(() => {
+      btn.disabled = false;
+      btn.innerHTML = orig;
+      if (typeof window.openLiveTvSection === 'function') {
+        const cur = document.querySelector('.tv-country-btn.active, [data-tv-code].bg-rose-600');
+        if (cur) cur.click();
+      }
+      if (confirm('تم تحديث الكاش المحلي للقنوات ✅\nهل تريد فتح لوحة GitHub Actions لتشغيل فحص السيرفرات الفوري الآن؟')) {
+        window.open('https://github.com/Zooom199537-lab/afaq-website/actions/workflows/update-tv.yml', '_blank', 'noopener,noreferrer');
+      }
+    });
+  });

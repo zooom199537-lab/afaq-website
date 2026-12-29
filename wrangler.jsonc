@@ -1,7 +1,16 @@
 {
   "name": "afaq-website",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-28",
   "assets": {
-    "directory": "."
-  }
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "afaq-db",
+      "database_id": "c807cb93-600e-4f3b-a371-0080b299a67d"
+    }
+  ]
 }

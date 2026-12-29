@@ -89,6 +89,46 @@
         const data = await res.json();
         if (!Array.isArray(data)) throw new Error('Invalid JSON');
         BASE_ARTICLES = data;
+        // Merge live articles published from /admin/ (Cloudflare D1)
+        try {
+          const d1Res = await fetch('/api/articles', { cache: 'no-store' });
+          if (d1Res.ok) {
+            const d1Json = await d1Res.json();
+            if (d1Json && d1Json.ok && Array.isArray(d1Json.articles) && d1Json.articles.length) {
+              const catMap = {
+                'ثقافة عامة': 'culture',
+                'تكنولوجيا وذكاء اصطناعي': 'tech',
+                'سفر وسياحة': 'travel',
+                'تاريخ وحضارات': 'history',
+                'علوم وفضاء': 'science',
+                'اقتصاد وأعمال': 'economy',
+                'أنمي ومانغا': 'anime',
+                'دول زرتها': 'visited'
+              };
+              const liveArts = d1Json.articles.map(a => {
+                const rawBody = String(a.body || '');
+                const htmlBody = rawBody.includes('<') ? rawBody : rawBody.split(/\n+/).map(p => '<p>' + p.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</p>').join('\n');
+                const words = rawBody.trim().split(/\s+/).filter(Boolean).length;
+                const mins = Math.max(1, Math.round(words / 180));
+                return {
+                  id: 100000 + Number(a.id || 0),
+                  cat: catMap[a.category] || 'culture',
+                  title: String(a.title || ''),
+                  summary: String(a.summary || rawBody.slice(0, 140)),
+                  content: htmlBody,
+                  image: String(a.image_url || ''),
+                  readTime: mins + ' دقائق',
+                  author: String(a.author || 'موسوعة آفاق'),
+                  date: String(a.created_at || '').slice(0, 10) || '2026-12-29',
+                  views: 0,
+                  featured: true,
+                  _fromD1: true
+                };
+              });
+              BASE_ARTICLES = liveArts.concat(BASE_ARTICLES);
+            }
+          }
+        } catch (e) {}
         window.__articlesLoading = false;
         window.__articlesLoadError = false;
         rebuildArticles();

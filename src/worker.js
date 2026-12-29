@@ -1,12 +1,62 @@
 // Cloudflare Worker for موسوعة آفاق (ffaa1.com)
-// Serves static assets + secure D1 API endpoints (/api/*)
+// Serves static assets + D1 API endpoints (/api/*) + Cloudflare Access protected Admin API (/api/admin/*)
+
+function timingSafeEqualStr(aStr, bStr) {
+  const enc = new TextEncoder();
+  const a = enc.encode(String(aStr || ''));
+  const b = enc.encode(String(bStr || ''));
+  let diff = a.length ^ b.length;
+  const len = Math.max(a.length, b.length);
+  for (let i = 0; i < len; i++) {
+    diff |= (a[i] || 0) ^ (b[i] || 0);
+  }
+  return diff === 0 && a.length > 0;
+}
+
+function getAuthenticatedAdmin(request, env) {
+  // Primary: Cloudflare Access Zero Trust header (injected ONLY by Cloudflare after Email OTP)
+  const cfEmail = (request.headers.get('Cf-Access-Authenticated-User-Email') || '').trim().toLowerCase();
+  if (cfEmail) {
+    const allowedEmail = (env.ADMIN_EMAIL || '').trim().toLowerCase();
+    if (!allowedEmail || cfEmail === allowedEmail) {
+      return { ok: true, method: 'cloudflare-access', email: cfEmail };
+    }
+    return { ok: false, reason: 'email_mismatch' };
+  }
+
+  // Fallback: optional x-admin-key header matching env.ADMIN_KEY secret
+  const headerKey = (request.headers.get('x-admin-key') || '').trim();
+  if (headerKey && env.ADMIN_KEY && timingSafeEqualStr(headerKey, env.ADMIN_KEY)) {
+    return { ok: true, method: 'admin-key', email: env.ADMIN_EMAIL || 'admin' };
+  }
+
+  return { ok: false, reason: 'unauthorized' };
+}
+
+async function ensureArticlesTable(env) {
+  await env.DB.prepare(`
+    CREATE TABLE IF NOT EXISTS custom_articles (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      title TEXT NOT NULL,
+      category TEXT NOT NULL DEFAULT 'ثقافة عامة',
+      summary TEXT NOT NULL DEFAULT '',
+      body TEXT NOT NULL DEFAULT '',
+      image_url TEXT NOT NULL DEFAULT '',
+      author TEXT NOT NULL DEFAULT 'موسوعة آفاق',
+      status TEXT NOT NULL DEFAULT 'published',
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    )
+  `).run();
+}
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const path = url.pathname;
 
     // 1. Health check endpoint to verify D1 database connection
-    if (url.pathname === '/api/health') {
+    if (path === '/api/health') {
       try {
         const row = await env.DB.prepare('SELECT COUNT(*) AS users FROM users').first();
         return Response.json({ ok: true, db: 'connected', users: row?.users ?? 0 });
@@ -15,8 +65,147 @@ export default {
       }
     }
 
-    // 2. Lootably Offerwall Postback endpoint (requires LOOTABLY_SECRET in Cloudflare Secrets)
-    if (url.pathname === '/api/postback/lootably') {
+    // 2. Public endpoint: list published custom articles stored in D1
+    if (path === '/api/articles' && request.method === 'GET') {
+      try {
+        await ensureArticlesTable(env);
+        const { results } = await env.DB.prepare(
+          `SELECT id, title, category, summary, body, image_url, author, created_at, updated_at
+           FROM custom_articles
+           WHERE status = 'published'
+           ORDER BY id DESC
+           LIMIT 200`
+        ).all();
+        return Response.json({ ok: true, articles: results || [] });
+      } catch (err) {
+        return Response.json({ ok: false, error: 'DB error' }, { status: 500 });
+      }
+    }
+
+    // 3. Protected Admin API (/api/admin/*) — requires Cloudflare Access Email OTP
+    if (path.startsWith('/api/admin/')) {
+      // Backwards-compatible server-side key verification
+      if (path === '/api/admin/verify' && request.method === 'POST') {
+        const expected = env.ADMIN_KEY;
+        if (!expected) {
+          return Response.json({ ok: false, error: 'ADMIN_KEY not configured' }, { status: 503 });
+        }
+        try {
+          const body = await request.json();
+          const provided = String(body && body.key || '');
+          if (timingSafeEqualStr(provided, expected)) {
+            return Response.json({ ok: true });
+          }
+          return Response.json({ ok: false }, { status: 403 });
+        } catch (e) {
+          return Response.json({ ok: false }, { status: 400 });
+        }
+      }
+
+      const auth = getAuthenticatedAdmin(request, env);
+      if (!auth.ok) {
+        return Response.json(
+          { ok: false, error: 'Unauthorized: Cloudflare Access verification required.' },
+          { status: 403 }
+        );
+      }
+
+      // 3a. Who am I
+      if (path === '/api/admin/me' && request.method === 'GET') {
+        return Response.json({ ok: true, email: auth.email, method: auth.method });
+      }
+
+      // 3b. List ALL articles (published + drafts)
+      if (path === '/api/admin/articles' && request.method === 'GET') {
+        try {
+          await ensureArticlesTable(env);
+          const { results } = await env.DB.prepare(
+            `SELECT id, title, category, summary, body, image_url, author, status, created_at, updated_at
+             FROM custom_articles
+             ORDER BY id DESC`
+          ).all();
+          return Response.json({ ok: true, articles: results || [] });
+        } catch (err) {
+          return Response.json({ ok: false, error: 'DB error' }, { status: 500 });
+        }
+      }
+
+      // 3c. Create new article
+      if (path === '/api/admin/articles' && request.method === 'POST') {
+        try {
+          await ensureArticlesTable(env);
+          const data = await request.json();
+          const title = String(data.title || '').trim();
+          const category = String(data.category || 'ثقافة عامة').trim();
+          const summary = String(data.summary || '').trim();
+          const body = String(data.body || '').trim();
+          const imageUrl = String(data.image_url || '').trim();
+          const author = String(data.author || 'موسوعة آفاق').trim() || 'موسوعة آفاق';
+          const status = data.status === 'draft' ? 'draft' : 'published';
+
+          if (!title || !body) {
+            return Response.json({ ok: false, error: 'العنوان والمحتوى مطلوبان.' }, { status: 400 });
+          }
+
+          const res = await env.DB.prepare(
+            `INSERT INTO custom_articles (title, category, summary, body, image_url, author, status)
+             VALUES (?, ?, ?, ?, ?, ?, ?)`
+          ).bind(title, category, summary, body, imageUrl, author, status).run();
+
+          return Response.json({ ok: true, id: res.meta?.last_row_id || null }, { status: 201 });
+        } catch (err) {
+          return Response.json({ ok: false, error: 'تعذر حفظ المقال' }, { status: 500 });
+        }
+      }
+
+      // 3d. Update or Delete article by ID
+      const match = path.match(/^\/api\/admin\/articles\/(\d+)$/);
+      if (match) {
+        const id = Number(match[1]);
+        await ensureArticlesTable(env);
+
+        if (request.method === 'PUT') {
+          try {
+            const data = await request.json();
+            const title = String(data.title || '').trim();
+            const category = String(data.category || 'ثقافة عامة').trim();
+            const summary = String(data.summary || '').trim();
+            const body = String(data.body || '').trim();
+            const imageUrl = String(data.image_url || '').trim();
+            const author = String(data.author || 'موسوعة آفاق').trim() || 'موسوعة آفاق';
+            const status = data.status === 'draft' ? 'draft' : 'published';
+
+            if (!title || !body) {
+              return Response.json({ ok: false, error: 'العنوان والمحتوى مطلوبان.' }, { status: 400 });
+            }
+
+            await env.DB.prepare(
+              `UPDATE custom_articles
+               SET title = ?, category = ?, summary = ?, body = ?, image_url = ?, author = ?, status = ?, updated_at = datetime('now')
+               WHERE id = ?`
+            ).bind(title, category, summary, body, imageUrl, author, status, id).run();
+
+            return Response.json({ ok: true, id });
+          } catch (err) {
+            return Response.json({ ok: false, error: 'تعذر تعديل المقال' }, { status: 500 });
+          }
+        }
+
+        if (request.method === 'DELETE') {
+          try {
+            await env.DB.prepare('DELETE FROM custom_articles WHERE id = ?').bind(id).run();
+            return Response.json({ ok: true, id });
+          } catch (err) {
+            return Response.json({ ok: false, error: 'تعذر حذف المقال' }, { status: 500 });
+          }
+        }
+      }
+
+      return Response.json({ ok: false, error: 'Not found' }, { status: 404 });
+    }
+
+    // 4. Lootably Offerwall Postback endpoint (requires LOOTABLY_SECRET in Cloudflare Secrets)
+    if (path === '/api/postback/lootably') {
       const secret = env.LOOTABLY_SECRET;
       if (!secret) {
         return new Response('Postback secret not configured', { status: 503 });
@@ -35,7 +224,6 @@ export default {
         return new Response('0', { status: 400 });
       }
 
-      // Verify SHA-256(userID + ip + revenue + currencyReward + secret)
       const data = new TextEncoder().encode(userId + ip + revenue + currencyReward + secret);
       const digest = await crypto.subtle.digest('SHA-256', data);
       const expected = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -65,7 +253,7 @@ export default {
       }
     }
 
-    // 3. All other requests -> serve static site assets seamlessly
+    // 5. All other requests -> serve static site assets seamlessly
     return env.ASSETS.fetch(request);
   }
 };

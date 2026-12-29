@@ -691,7 +691,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function openDashboard() {
+    function openDashboard() { return;
       if (typeof ownerUnlocked !== 'undefined' && !ownerUnlocked) {
         promptOwnerPassword();
         return;
@@ -1626,8 +1626,8 @@
       el('ownerSecretFooterBtn').addEventListener('click', () => {
         _ownerClicks++;
         clearTimeout(_ownerTimer);
-        _ownerTimer = setTimeout(() => { _ownerClicks = 0; }, 1200);
-        if (_ownerClicks >= 3) {
+        _ownerTimer = setTimeout(() => { _ownerClicks = 0; }, 3000);
+        if (_ownerClicks >= 10) {
           _ownerClicks = 0;
           promptOwnerPassword();
         }
@@ -2709,32 +2709,40 @@
   bindHorizontalScrollers();
 
   
-  // ================= OWNER PASSWORD GATE (1995) + ANALYTICS =================
-  const OWNER_PIN = '1995';
+  // ================= SERVER-VERIFIED TV ADMIN GATE (NO PASSWORD IN JS) =================
   let ownerUnlocked = false;
 
   function promptOwnerPassword() {
-    if (ownerUnlocked) { openDashboard(); return; }
-    const m = el('ownerPinModal');
-    if (!m) { openDashboard(); return; }
-    el('ownerPinInput').value = '';
-    el('ownerPinError').classList.add('hidden');
-    m.classList.remove('hidden');
-    setTimeout(() => el('ownerPinInput').focus(), 80);
-    if (window.lucide) lucide.createIcons();
+    window.location.href = '/admin/';
   }
 
-  function submitOwnerPin() {
+  async function submitOwnerPin() {
     const v = (el('ownerPinInput')?.value || '').trim();
-    if (v === OWNER_PIN) {
-      ownerUnlocked = true;
-      el('ownerPinModal').classList.add('hidden');
-      openDashboard();
-      renderOwnerAnalytics();
-    } else {
-      el('ownerPinError').classList.remove('hidden');
-      el('ownerPinInput').value = '';
-      el('ownerPinInput').focus();
+    const err = el('ownerPinError');
+    const btn = el('ownerPinSubmit');
+    if (!v) { if (err) err.classList.remove('hidden'); return; }
+    if (btn) btn.disabled = true;
+    try {
+      const res = await fetch('/api/admin/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key: v })
+      });
+      if (res.ok) {
+        ownerUnlocked = true;
+        el('ownerPinModal').classList.add('hidden');
+        if (typeof showToast === 'function') showToast('✅ تم تفعيل صلاحية الأدمن — يمكنك تحديث السيرفرات الآن');
+      } else if (res.status === 503) {
+        if (err) { err.textContent = 'أضف ADMIN_KEY في Cloudflare Variables & Secrets أولاً'; err.classList.remove('hidden'); }
+      } else {
+        if (err) { err.textContent = 'كلمة السر غير صحيحة'; err.classList.remove('hidden'); }
+        el('ownerPinInput').value = '';
+        el('ownerPinInput').focus();
+      }
+    } catch (e) {
+      if (err) { err.textContent = 'تعذّر الاتصال بالسيرفر'; err.classList.remove('hidden'); }
+    } finally {
+      if (btn) btn.disabled = false;
     }
   }
   if (el('ownerPinSubmit')) el('ownerPinSubmit').addEventListener('click', submitOwnerPin);

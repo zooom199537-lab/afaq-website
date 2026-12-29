@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>لوحة إدارة موسوعة آفاق</title>
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <style>
+    :root {
+      --primary: #0f4c5c;
+      --primary-dark: #0b3945;
+      --accent: #c8963e;
+      --bg: #f4efe4;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e4dacb;
+      --danger: #dc2626;
+      --ok: #059669;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 16px 20px;
+      border-bottom: 3px solid var(--accent);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 20px; }
+    .header-meta { display: flex; align-items: center; gap: 10px; font-size: 13px; flex-wrap: wrap; }
+    .pill {
+      background: rgba(255,255,255,0.14);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .btn-home {
+      background: var(--accent);
+      color: #0b171c;
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    main { max-width: 1040px; margin: 24px auto; padding: 0 16px 40px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 6px 24px rgba(15, 76, 92, 0.06);
+      margin-bottom: 20px;
+    }
+    .card h2 { margin-top: 0; font-size: 18px; color: var(--primary); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; color: var(--primary); }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font: inherit;
+      background: #fdfbf7;
+      color: var(--text);
+    }
+    textarea { min-height: 180px; resize: vertical; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #0b171c; }
+    .btn-ghost { background: #e2e8f0; color: #1e293b; }
+    .btn-danger { background: var(--danger); color: #fff; padding: 6px 12px; font-size: 12px; }
+    .btn-sm { padding: 6px 12px; font-size: 12px; }
+    .status-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .status-ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; display: block; }
+    .status-err { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; display: block; }
+    .article-row {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #fdfbf7;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+    .badge-pub { background: #d1fae5; color: #065f46; }
+    .badge-draft { background: #fef3c7; color: #92400e; }
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .lock-screen {
+      max-width: 520px;
+      margin: 48px auto;
+      text-align: center;
+      padding: 28px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>لوحة إدارة موسوعة آفاق</h1>
+    <div class="header-meta">
+      <span id="adminEmailBadge" class="pill">جاري التحقق...</span>
+      <span id="dbStatusBadge" class="pill">قاعدة البيانات: جاري الفحص</span>
+      <a class="btn-home" href="/">العودة للموقع</a>
+    </div>
+  </header>
+
+  <main>
+    <div id="lockScreen" class="card lock-screen hidden">
+      <h2>هذه الصفحة محمية للأدمن فقط</h2>
+      <p class="muted">
+        لم يتم العثور على جلسة تحقق من <strong>Cloudflare Access</strong>.
+        فعّل حماية <strong>Zero Trust → Access</strong> على المسار <code>ffaa1.com/admin/*</code>
+        ليصلك كود من 6 أرقام على بريدك الجيميل قبل الدخول.
+      </p>
+      <a class="btn btn-primary" style="display:inline-block;text-decoration:none;margin-top:10px" href="/">العودة للرئيسية</a>
+    </div>
+
+    <div id="adminApp" class="hidden">
+      <div class="tabs">
+        <button class="tab active" data-tab="articlesTab">إدارة المقالات (D1)</button>
+        <button class="tab" data-tab="tvTab">تحديث سيرفرات التلفاز</button>
+      </div>
+
+      <div id="notice" class="status-box"></div>
+
+      <!-- TAB 1: ARTICLES -->
+      <section id="articlesTab">
+        <div class="card">
+          <h2 id="formTitle">إضافة مقال جديد</h2>
+          <form id="articleForm">
+            <input type="hidden" id="editId" value="">
+            <div class="grid">
+              <div>
+                <label for="title">عنوان المقال *</label>
+                <input id="title" required placeholder="مثال: أفضل 5 وجهات سياحية لعام 2027">
+              </div>
+              <div>
+                <label for="category">التصنيف</label>
+                <select id="category">
+                  <option value="ثقافة عامة">ثقافة عامة</option>
+                  <option value="تكنولوجيا وذكاء اصطناعي">تكنولوجيا وذكاء اصطناعي</option>
+                  <option value="سفر وسياحة">سفر وسياحة</option>
+                  <option value="تاريخ وحضارات">تاريخ وحضارات</option>
+                  <option value="علوم وفضاء">علوم وفضاء</option>
+                  <option value="اقتصاد وأعمال">اقتصاد وأعمال</option>
+                  <option value="أنمي ومانغا">أنمي ومانغا</option>
+                  <option value="دول زرتها">دول زرتها</option>
+                </select>
+              </div>
+              <div>
+                <label for="author">الكاتب</label>
+                <input id="author" value="موسوعة آفاق">
+              </div>
+              <div>
+                <label for="status">حالة النشر</label>
+                <select id="status">
+                  <option value="published">منشور (يظهر للجميع)</option>
+                  <option value="draft">مسودة (مخفي حالياً)</option>
+                </select>
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label for="image_url">رابط صورة الغلاف (اختياري)</label>
+                <input id="image_url" placeholder="https://...">
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label for="summary">ملخص قصير للمقال</label>
+                <input id="summary" placeholder="سطر أو سطرين يلخصان فكرة المقال...">
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label for="body">نص المقال الكامل *</label>
+                <textarea id="body" required placeholder="اكتب محتوى المقال هنا..."></textarea>
+              </div>
+            </div>
+            <div class="actions">
+              <button type="submit" class="btn btn-primary" id="saveBtn">حفظ ونشر المقال</button>
+              <button type="button" class="btn btn-ghost hidden" id="cancelEditBtn">إلغاء التعديل</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+            <h2 style="margin:0;">المقالات المحفوظة في قاعدة البيانات (<span id="articleCount">0</span>)</h2>
+            <button class="btn btn-ghost btn-sm" type="button" id="reloadListBtn">تحديث القائمة</button>
+          </div>
+          <div id="articlesList">
+            <p class="muted">جاري تحميل المقالات...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: TV SERVERS -->
+      <section id="tvTab" class="hidden">
+        <div class="card">
+          <h2>تحديث سيرفرات التلفاز المباشر</h2>
+          <p class="muted">
+            تم نقل هذا الزر إلى هنا داخل لوحة الأدمن المحمية بـ <strong>Cloudflare Access</strong>
+            حتى لا يظهر لأي زائر على الصفحة العامة ولا يتمكن أحد من تجربة كلمات سر.
+          </p>
+          <p class="muted">
+            القنوات يتم فحصها تلقائياً كل ساعة عبر GitHub Actions. إذا أردت تشغيل فحص فوري الآن، اضغط الزر أدناه ثم اضغط <strong>Run workflow</strong>.
+          </p>
+          <div class="actions">
+            <a class="btn btn-accent" style="text-decoration:none;" target="_blank" rel="noopener noreferrer"
+               href="https://github.com/Zooom199537-lab/afaq-website/actions/workflows/update-tv.yml">
+              فتح GitHub Actions لتحديث السيرفرات الآن
+            </a>
+            <button type="button" class="btn btn-ghost" id="checkHealthBtn">فحص حالة قاعدة البيانات D1</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const notice = document.getElementById('notice');
+    function showNotice(msg, isError = false) {
+      notice.textContent = msg;
+      notice.className = 'status-box ' + (isError ? 'status-err' : 'status-ok');
+      setTimeout(() => { notice.className = 'status-box'; }, 4500);
+    }
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.tab;
+        document.getElementById('articlesTab').classList.toggle('hidden', target !== 'articlesTab');
+        document.getElementById('tvTab').classList.toggle('hidden', target !== 'tvTab');
+      });
+    });
+
+    async function checkHealth() {
+      const badge = document.getElementById('dbStatusBadge');
+      try {
+        const res = await fetch('/api/health');
+        const data = await res.json();
+        badge.textContent = data.ok ? 'قاعدة البيانات D1: متصلة' : 'قاعدة البيانات D1: غير متاحة';
+      } catch (e) {
+        badge.textContent = 'قاعدة البيانات D1: خطأ اتصال';
+      }
+    }
+
+    async function init() {
+      checkHealth();
+      try {
+        const res = await fetch('/api/admin/me');
+        if (!res.ok) {
+          document.getElementById('adminEmailBadge').textContent = 'غير مصرح';
+          document.getElementById('lockScreen').classList.remove('hidden');
+          return;
+        }
+        const data = await res.json();
+        document.getElementById('adminEmailBadge').textContent = data.email || 'الأدمن';
+        document.getElementById('adminApp').classList.remove('hidden');
+        await loadArticles();
+      } catch (e) {
+        document.getElementById('lockScreen').classList.remove('hidden');
+      }
+    }
+
+    let cachedArticles = [];
+    async function loadArticles() {
+      const list = document.getElementById('articlesList');
+      try {
+        const res = await fetch('/api/admin/articles');
+        const data = await res.json();
+        cachedArticles = data.articles || [];
+        document.getElementById('articleCount').textContent = cachedArticles.length;
+        if (!cachedArticles.length) {
+          list.innerHTML = '<p class="muted">لا توجد مقالات مضافة عبر لوحة الأدمن بعد. ابدأ بإضافة أول مقال من النموذج أعلاه.</p>';
+          return;
+        }
+        list.innerHTML = cachedArticles.map(a => `
+          <div class="article-row">
+            <div style="flex:1;min-width:220px;">
+              <div>
+                <strong>${escapeHtml(a.title)}</strong>
+                <span class="badge ${a.status === 'published' ? 'badge-pub' : 'badge-draft'}">
+                  ${a.status === 'published' ? 'منشور' : 'مسودة'}
+                </span>
+              </div>
+              <div class="muted">${escapeHtml(a.category)} • ${escapeHtml(a.author)} • ${escapeHtml((a.updated_at || a.created_at || '').slice(0, 16))}</div>
+              ${a.summary ? `<div style="font-size:13px;margin-top:4px;">${escapeHtml(a.summary)}</div>` : ''}
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-ghost btn-sm" onclick="startEdit(${a.id})">تعديل</button>
+              <button class="btn btn-danger" onclick="deleteArticle(${a.id})">حذف</button>
+            </div>
+          </div>
+        `).join('');
+      } catch (e) {
+        list.innerHTML = '<p class="muted">تعذر تحميل القائمة.</p>';
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    window.startEdit = function(id) {
+      const a = cachedArticles.find(x => x.id === id);
+      if (!a) return;
+      document.getElementById('editId').value = a.id;
+      document.getElementById('title').value = a.title || '';
+      document.getElementById('category').value = a.category || 'ثقافة عامة';
+      document.getElementById('author').value = a.author || 'موسوعة آفاق';
+      document.getElementById('status').value = a.status || 'published';
+      document.getElementById('image_url').value = a.image_url || '';
+      document.getElementById('summary').value = a.summary || '';
+      document.getElementById('body').value = a.body || '';
+      document.getElementById('formTitle').textContent = 'تعديل مقال #' + a.id;
+      document.getElementById('saveBtn').textContent = 'حفظ التعديلات';
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    function resetForm() {
+      document.getElementById('articleForm').reset();
+      document.getElementById('editId').value = '';
+      document.getElementById('author').value = 'موسوعة آفاق';
+      document.getElementById('formTitle').textContent = 'إضافة مقال جديد';
+      document.getElementById('saveBtn').textContent = 'حفظ ونشر المقال';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+    }
+
+    window.deleteArticle = async function(id) {
+      if (!confirm('هل أنت متأكد من حذف هذا المقال نهائياً؟')) return;
+      const res = await fetch('/api/admin/articles/' + id, { method: 'DELETE' });
+      const data = await res.json();
+      if (data.ok) {
+        showNotice('تم حذف المقال.');
+        await loadArticles();
+      } else {
+        showNotice(data.error || 'تعذر حذف المقال', true);
+      }
+    };
+
+    document.getElementById('cancelEditBtn').addEventListener('click', resetForm);
+    document.getElementById('reloadListBtn').addEventListener('click', loadArticles);
+    document.getElementById('checkHealthBtn').addEventListener('click', async () => {
+      await checkHealth();
+      showNotice('تم تحديث حالة قاعدة البيانات.');
+    });
+
+    document.getElementById('articleForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('editId').value;
+      const payload = {
+        title: document.getElementById('title').value.trim(),
+        category: document.getElementById('category').value,
+        author: document.getElementById('author').value.trim() || 'موسوعة آفاق',
+        status: document.getElementById('status').value,
+        image_url: document.getElementById('image_url').value.trim(),
+        summary: document.getElementById('summary').value.trim(),
+        body: document.getElementById('body').value.trim()
+      };
+      const url = editId ? '/api/admin/articles/' + editId : '/api/admin/articles';
+      const method = editId ? 'PUT' : 'POST';
+      try {
+        const res = await fetch(url, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.ok) {
+          showNotice(editId ? 'تم حفظ التعديلات بنجاح!' : 'تم نشر المقال بنجاح!');
+          resetForm();
+          await loadArticles();
+        } else {
+          showNotice(data.error || 'حدث خطأ أثناء الحفظ', true);
+        }
+      } catch (err) {
+        showNotice('تعذر الاتصال بالسيرفر', true);
+      }
+    });
+
+    init();
+  </script>
+</body>
+</html>

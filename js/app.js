@@ -6324,25 +6324,44 @@ window.loadSectionSocialBar = function() {
 
     const sources = (FEEDS_BY_LANG[fl] && FEEDS_BY_LANG[fl][cat]) || FEEDS_BY_LANG.en.world;
     async function tryFetchRss(src) {
+      const encUrl = encodeURIComponent(src.url);
       const endpoints = [
-        'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(src.url),
-        'https://rss2json.com/api.json?rss_url=' + encodeURIComponent(src.url),
+        { type: 'rss2json', url: 'https://api.rss2json.com/v1/api.json?rss_url=' + encUrl },
+        { type: 'rss2json', url: 'https://rss2json.com/api.json?rss_url=' + encUrl },
+        { type: 'jsonfeed', url: 'https://feed2json.org/convert?url=' + encUrl },
+        { type: 'jsonfeed', url: 'https://www.toptal.com/developers/feed2json/convert?url=' + encUrl },
       ];
-      for (const api of endpoints) {
-        try {
-          const res = await fetch(api, { cache: 'default' });
-          if (!res.ok) continue;
-          const json = await res.json();
-          if (json.status === 'ok' && Array.isArray(json.items) && json.items.length) {
-            return json.items.slice(0, 18).map(it => ({
-              title: stripHtml(it.title),
-              summary: shortSummary(it.description || it.content || '', 155),
-              link: it.link || '#',
-              pubDate: it.pubDate || '',
-              source: src.name,
-            })).filter(x => x.title && x.link.startsWith('http'));
-          }
-        } catch (e) {}
+      for (const ep of endpoints) {
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            const res = await fetch(ep.url, { cache: 'default' });
+            if (res.status === 429 && attempt === 0) {
+              await new Promise(r => setTimeout(r, 900));
+              continue;
+            }
+            if (!res.ok) break;
+            const json = await res.json();
+            if (ep.type === 'rss2json' && json.status === 'ok' && Array.isArray(json.items) && json.items.length) {
+              return json.items.slice(0, 18).map(it => ({
+                title: stripHtml(it.title),
+                summary: shortSummary(it.description || it.content || '', 155),
+                link: it.link || '#',
+                pubDate: it.pubDate || '',
+                source: src.name,
+              })).filter(x => x.title && x.link.startsWith('http'));
+            }
+            if (ep.type === 'jsonfeed' && Array.isArray(json.items) && json.items.length) {
+              return json.items.slice(0, 18).map(it => ({
+                title: stripHtml(it.title || ''),
+                summary: shortSummary(it.summary || it.content_html || it.content_text || '', 155),
+                link: it.url || it.id || '#',
+                pubDate: it.date_published || '',
+                source: src.name,
+              })).filter(x => x.title && String(x.link).startsWith('http'));
+            }
+            break;
+          } catch (e) { break; }
+        }
       }
       return [];
     }
@@ -6861,10 +6880,29 @@ window.afaqQuickShare = function(title, url) {
     if (Date.now() > END_SHOW) {
       banner.style.display = 'none';
     } else {
+      const NY_I18N = {
+        ar: { pre: 'باقي على 2027:', d: 'ي', h: 'س', m: 'د', s: 'ث', done: 'كل عام وأنتم بخير — أهلاً بعام 2027!' },
+        tr: { pre: "2027'ye kalan:", d: 'g', h: 's', m: 'd', s: 'sn', done: 'Mutlu Yıllar — Hoş geldin 2027!' },
+        en: { pre: '2027 in:', d: 'd', h: 'h', m: 'm', s: 's', done: 'Happy New Year — Welcome 2027!' },
+        fr: { pre: '2027 dans :', d: 'j', h: 'h', m: 'm', s: 's', done: 'Bonne année 2027 !' },
+        es: { pre: '2027 en:', d: 'd', h: 'h', m: 'm', s: 's', done: '¡Feliz Año Nuevo 2027!' },
+        de: { pre: '2027 in:', d: 'T', h: 'Std', m: 'Min', s: 'Sek', done: 'Frohes neues Jahr 2027!' },
+        it: { pre: '2027 tra:', d: 'g', h: 'h', m: 'm', s: 's', done: 'Buon Anno 2027!' },
+        pt: { pre: '2027 em:', d: 'd', h: 'h', m: 'm', s: 's', done: 'Feliz Ano Novo 2027!' },
+        ru: { pre: 'До 2027:', d: 'д', h: 'ч', m: 'м', s: 'с', done: 'С Новым 2027 годом!' },
+        id: { pre: '2027 dalam:', d: 'h', h: 'j', m: 'm', s: 'd', done: 'Selamat Tahun Baru 2027!' },
+        fa: { pre: 'تا ۲۰۲۷:', d: 'ر', h: 'س', m: 'د', s: 'ث', done: 'سال نو ۲۰۲۷ مبارک!' },
+        ur: { pre: '2027 میں:', d: 'دن', h: 'گھ', m: 'م', s: 'س', done: 'نیا سال 2027 مبارک!' },
+      };
+      txt.classList.add('notranslate');
+      txt.setAttribute('translate', 'no');
       function updNy() {
+        let lang = (typeof activeLang !== 'undefined' && activeLang) || localStorage.getItem('afaq_lang') || document.documentElement.lang || 'ar';
+        if (!NY_I18N[lang]) lang = 'ar';
+        const L = NY_I18N[lang];
         const diff = TARGET - Date.now();
         if (diff <= 0) {
-          txt.textContent = 'كل عام وأنتم بخير — أهلاً بعام 2027!';
+          txt.textContent = L.done;
           if (!sessionStorage.getItem('ny27_boom')) {
             sessionStorage.setItem('ny27_boom', '1');
             launchConfetti();
@@ -6875,7 +6913,7 @@ window.afaqQuickShare = function(title, url) {
         const h = Math.floor((diff % 86400000) / 3600000);
         const m = Math.floor((diff % 3600000) / 60000);
         const s = Math.floor((diff % 60000) / 1000);
-        txt.textContent = 'باقي على 2027: ' + d + 'ي ' + String(h).padStart(2,'0') + 'س ' + String(m).padStart(2,'0') + 'د ' + String(s).padStart(2,'0') + 'ث';
+        txt.textContent = L.pre + ' ' + d + L.d + ' ' + String(h).padStart(2,'0') + L.h + ' ' + String(m).padStart(2,'0') + L.m + ' ' + String(s).padStart(2,'0') + L.s;
       }
       updNy();
       setInterval(updNy, 1000);

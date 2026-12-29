@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إمساكية رمضان 2027 وأوقات الأذان والإفطار والسحور | موسوعة آفاق</title>
+  <meta name="description" content="إمساكية شهر رمضان المبارك 2027 ومواقيت الأذان والصلاة والإفطار والسحور يومياً لمختلف المدن العربية وتركيا والعالم." />
+  <link rel="canonical" href="https://ffaa1.com/ramadan/" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-71EG6ZXVRC"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-71EG6ZXVRC');</script>
+  <style>
+    body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:#faf7f2;color:#1c282e;line-height:1.8;}
+    .wrap{max-width:900px;margin:0 auto;padding:18px 12px 44px;}
+    .hero{background:linear-gradient(135deg,#0b2230,#0f4c5c);color:#fff;padding:24px 20px;border-radius:22px;border-bottom:4px solid #c8963e;margin-bottom:18px;}
+    .hero h1{margin:0 0 8px;font-size:26px;}
+    .card{background:#fff;border:1px solid #e8dfd1;border-radius:20px;padding:18px;box-shadow:0 8px 30px -20px rgba(15,76,92,.35);margin-bottom:16px;}
+    .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+    select,button{padding:10px 14px;border-radius:12px;border:1px solid #d6cbb8;font:inherit;font-weight:700;}
+    button.primary{background:#0f4c5c;color:#fff;border:none;cursor:pointer;}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px;}
+    .box{background:#f3ede2;border:1px solid #e3d6c1;border-radius:14px;padding:12px;text-align:center;}
+    .box .lbl{font-size:12px;color:#64748b;font-weight:700;}
+    .box .val{font-size:20px;color:#0f4c5c;font-weight:900;margin-top:4px;}
+    a.back{color:#f7dca0;font-weight:800;text-decoration:none;display:inline-block;margin-bottom:8px;}
+    table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px;}
+    th,td{padding:8px 6px;border-bottom:1px solid #eee4d3;text-align:center;}
+    th{background:#0f4c5c;color:#fff;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <a class="back" href="/">→ العودة إلى موسوعة آفاق</a>
+      <h1>🌙 إمساكية رمضان 2027 وأوقات الأذان</h1>
+      <p style="margin:0;opacity:.92;font-size:14px;">اختر مدينتك لعرض مواقيت الفجر (الإمساك)، الظهر، العصر، المغرب (الإفطار)، والعشاء مباشرة حسب توقيت مدينتك الرسمي.</p>
+    </div>
+    <div class="card">
+      <div class="controls">
+        <label for="citySel" style="font-weight:800;color:#0f4c5c;">اختر المدينة:</label>
+        <select id="citySel">
+          <option value="Konya,Turkey">قونية — تركيا</option>
+          <option value="Istanbul,Turkey">إسطنبول — تركيا</option>
+          <option value="Damascus,Syria">دمشق — سوريا</option>
+          <option value="Aleppo,Syria">حلب — سوريا</option>
+          <option value="Amman,Jordan">عمّان — الأردن</option>
+          <option value="Beirut,Lebanon">بيروت — لبنان</option>
+          <option value="Cairo,Egypt">القاهرة — مصر</option>
+          <option value="Riyadh,Saudi Arabia">الرياض — السعودية</option>
+          <option value="Makkah,Saudi Arabia">مكة المكرمة — السعودية</option>
+          <option value="Dubai,UAE">دبي — الإمارات</option>
+          <option value="Doha,Qatar">الدوحة — قطر</option>
+          <option value="Baghdad,Iraq">بغداد — العراق</option>
+          <option value="Jerusalem,Palestine">القدس — فلسطين</option>
+          <option value="Berlin,Germany">برلين — ألمانيا</option>
+        </select>
+        <button class="primary" id="loadBtn" type="button">تحديث المواقيت</button>
+      </div>
+      <div id="todayGrid" class="grid">
+        <div class="box"><div class="lbl">جاري التحميل...</div><div class="val">--:--</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 8px;color:#0f4c5c;font-size:18px;">ملاحظات رمضانية مهمة</h2>
+      <p style="margin:0;font-size:14px;color:#334155;">تُجلب المواقيت يومياً عبر خدمة Aladhan الفلكية المعتمدة (طريقة أم القرى / رابطة العالم الإسلامي). يُنصح بمراعاة فرق دقيقة أو دقيقتين للاحتياط عند الإمساك والإفطار وحسب ثبوت الهلال الرسمي في بلدك.</p>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>اليوم</th><th>الفجر (الإمساك)</th><th>الشروق</th><th>الظهر</th><th>العصر</th><th>المغرب (الإفطار)</th><th>العشاء</th></tr></thead>
+          <tbody id="monthBody"><tr><td colspan="7">اختر مدينتك أعلاه لعرض الجدول...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script>
+    async function loadTimes(){
+      const [city, country] = document.getElementById('citySel').value.split(',');
+      const grid = document.getElementById('todayGrid');
+      const tbody = document.getElementById('monthBody');
+      try {
+        const res = await fetch('https://api.aladhan.com/v1/timingsByCity?city=' + encodeURIComponent(city) + '&country=' + encodeURIComponent(country) + '&method=3');
+        const json = await res.json();
+        const t = json.data.timings;
+        const rows = [['الفجر (الإمساك)', t.Fajr], ['الشروق', t.Sunrise], ['الظهر', t.Dhuhr], ['العصر', t.Asr], ['المغرب (الإفطار)', t.Maghrib], ['العشاء', t.Isha]];
+        grid.innerHTML = rows.map(r => '<div class="box"><div class="lbl">' + r[0] + '</div><div class="val">' + r[1] + '</div></div>').join('');
+        const now = new Date();
+        const mRes = await fetch('https://api.aladhan.com/v1/calendarByCity/' + now.getFullYear() + '/' + (now.getMonth()+1) + '?city=' + encodeURIComponent(city) + '&country=' + encodeURIComponent(country) + '&method=3');
+        const mJson = await mRes.json();
+        tbody.innerHTML = (mJson.data || []).slice(0, 10).map(d => {
+          const x = d.timings;
+          const clean = s => String(s||'').split(' ')[0];
+          return '<tr><td><strong>' + d.date.gregorian.day + '</strong></td><td>' + clean(x.Fajr) + '</td><td>' + clean(x.Sunrise) + '</td><td>' + clean(x.Dhuhr) + '</td><td>' + clean(x.Asr) + '</td><td><strong>' + clean(x.Maghrib) + '</strong></td><td>' + clean(x.Isha) + '</td></tr>';
+        }).join('');
+      } catch (e) {
+        grid.innerHTML = '<div class="box"><div class="lbl">تعذر جلب المواقيت مؤقتاً</div><div class="val">--:--</div></div>';
+      }
+    }
+    document.getElementById('loadBtn').addEventListener('click', loadTimes);
+    document.getElementById('citySel').addEventListener('change', loadTimes);
+    loadTimes();
+  </script>
+  <script data-cfasync="false">setTimeout(function(){var s=document.createElement('script');s.src='https://abscloud.org/1/b2f88a5d46cbe58d28bfef5d7a13a419';s.async=true;s.setAttribute('data-cfasync','false');document.body.appendChild(s);},5000);</script>
+</body>
+</html>

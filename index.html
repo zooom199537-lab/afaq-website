@@ -2174,7 +2174,7 @@
 
 
     <!-- LIVE WORLDWIDE PRAYER TIMES SECTION -->
-    <section id="prayerSection" class="hidden space-y-6">
+    <section id="prayerSection" class="hidden space-y-6"><div style="text-align:center;margin:10px 0 4px;"><a href="/ramadan/" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:14px;background:linear-gradient(135deg,#0f4c5c,#0b2230);color:#f7dca0;font-weight:800;font-size:13px;text-decoration:none;border:1px solid #c8963e;">🌙 إمساكية رمضان 2027 وأوقات الأذان ←</a></div>
       <div class="rounded-3xl p-6 sm:p-8 bg-gradient-to-l from-[#0b2a34] via-[#0f5c4e] to-[#0f4c5c] text-white border border-[#c8963e]/45 shadow-xl flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div class="space-y-2">
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#c8963e]/25 border border-[#c8963e]/50 text-[#f7dca0] text-xs font-bold">
@@ -3440,7 +3440,7 @@
 </nav>
 
 
-<script src="js/app.js?v=18" defer></script>
+<script src="js/app.js?v=19" defer></script>
 <div id="afaqShareToast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#0f4c5c] text-white text-xs font-extrabold shadow-lg">✓ تم نسخ الرابط</div>
 <!-- New Year 2027 Greeting Card Maker Modal -->
 <div id="nyCardModal" class="hidden" style="position:fixed;inset:0;z-index:90;background:rgba(2,6,23,0.72);display:none;align-items:center;justify-content:center;padding:16px;">
@@ -3562,6 +3562,38 @@
       var grid = document.getElementById('tvEmbChannelsGrid') || document.getElementById('tvChannelsGrid') || document.getElementById('tvVideoEl');
       if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 220);
+  });
+})();
+</script>
+
+
+<script id="tvFsNavBtns">
+(function(){
+  document.addEventListener('fullscreenchange', function(){
+    var fs = document.fullscreenElement;
+    var old = document.getElementById('tvFsOverlayControls');
+    if (old) old.remove();
+    if (!fs) return;
+    var v = document.getElementById('tvVideoEl');
+    if (!v || !fs.contains(v)) return;
+    var bar = document.createElement('div');
+    bar.id = 'tvFsOverlayControls';
+    bar.style.cssText = 'position:fixed;bottom:58px;left:50%;transform:translateX(-50%);z-index:99999;display:flex;gap:10px;background:rgba(0,0,0,.62);padding:6px 12px;border-radius:999px;backdrop-filter:blur(6px);';
+    var mk = function(txt, sel){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = txt;
+      b.style.cssText = 'color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px;cursor:pointer;';
+      b.onclick = function(e){
+        e.stopPropagation();
+        var t = document.querySelector(sel);
+        if (t) t.click();
+      };
+      return b;
+    };
+    bar.appendChild(mk('⏮ السابقة', '#tvPrevChBtn, #tvYTPrevBtn'));
+    bar.appendChild(mk('التالية ⏭', '#tvNextChBtn, #tvYTNextBtn'));
+    fs.appendChild(bar);
   });
 })();
 </script>

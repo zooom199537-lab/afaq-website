@@ -605,7 +605,7 @@
       align-items: center;
       white-space: nowrap;
       width: max-content;
-      animation: tickerScrollRTL 68s linear infinite;
+      animation: tickerScrollRTL 110s linear infinite;
       will-change: transform;
     }
     /* ticker stays running on tap/hover */
@@ -750,7 +750,7 @@
     align-items: center;
     white-space: nowrap;
     width: max-content;
-    animation: tickerScrollRTL 75s linear infinite;
+    animation: tickerScrollRTL 120s linear infinite;
     will-change: transform;
   }
   /* news ticker stays running on tap/hover */
@@ -1000,7 +1000,6 @@
     #snowHintBar,
     .updates-ticker-wrap,
     .updates-ticker-dot,
-    .live-tv-blink-dot,
     #liveTvCornerBtn,
     #liveNewsCornerBtn,
     #rewardsCornerBtn,
@@ -1011,6 +1010,9 @@
     .pulse-ring {
       animation: none !important;
     }
+    /* Keep TV & News red live dot blinking smoothly via GPU-only opacity */
+    .live-tv-blink-dot { background: #ef4444 !important; animation: afaqLiveDotGpu 1.1s ease-in-out infinite !important; box-shadow: none !important; }
+    @keyframes afaqLiveDotGpu { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.18; transform: scale(0.85); } }
     /* Keep nice static borders/glows instead of heavy repainting animations */
     .updates-ticker-wrap { border-color: rgba(250, 204, 21, 0.55) !important; box-shadow: 0 2px 10px rgba(0,0,0,0.18) !important; }
     #liveTvCornerBtn { box-shadow: 0 4px 14px rgba(225,29,72,0.28) !important; }
@@ -1024,6 +1026,83 @@
 </style>
 <style id="cwvClsFix">
   #container-80418b4d2a821779103ea11921362980 { min-height: 110px; }
+</style>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet" /></noscript>
+<style id="headerPolish2027">
+  /* Solid rich colors for Snow & Music header buttons (matching Night & Link buttons) */
+  #snowToggleBtn {
+    background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%) !important;
+    border: 1.5px solid rgba(186, 230, 253, 0.85) !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(2, 132, 199, 0.35) !important;
+  }
+  #musicToggleBtn {
+    background: linear-gradient(135deg, #db2777 0%, #f43f5e 100%) !important;
+    border: 1.5px solid rgba(254, 205, 211, 0.85) !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(219, 39, 119, 0.35) !important;
+  }
+  #snowToggleBtn svg, #musicToggleBtn svg {
+    color: #ffffff !important;
+    stroke: #ffffff !important;
+  }
+  /* Artistic Arabic calligraphy font ONLY when language is Arabic (does NOT affect other languages) */
+  html[lang="ar"] #brandTitleText {
+    font-family: 'Aref Ruqaa', 'Cairo', serif !important;
+    font-size: 1.25rem !important;
+    line-height: 1.25 !important;
+    letter-spacing: 0 !important;
+    font-weight: 700 !important;
+  }
+  @media (min-width: 640px) {
+    html[lang="ar"] #brandTitleText {
+      font-size: 1.55rem !important;
+    }
+  }
+</style>
+<style id="afaqNativeAd2x2">
+  #container-80418b4d2a821779103ea11921362980 { width: 100% !important; min-height: 0 !important; overflow: hidden !important; padding: 0 !important; margin: 0 !important; }
+  #container-80418b4d2a821779103ea11921362980 > div > div[class*="stand"],
+  #container-80418b4d2a821779103ea11921362980 > div[class*="stand"],
+  #container-80418b4d2a821779103ea11921362980 [class*="bn-container"] {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px 8px !important;
+    align-items: start !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  @media (min-width: 640px) {
+    #container-80418b4d2a821779103ea11921362980 > div > div[class*="stand"],
+    #container-80418b4d2a821779103ea11921362980 > div[class*="stand"],
+    #container-80418b4d2a821779103ea11921362980 [class*="bn-container"] {
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+    }
+  }
+  #container-80418b4d2a821779103ea11921362980 [class*="bn-container"] > *,
+  #container-80418b4d2a821779103ea11921362980 [class*="stand"] > * {
+    width: 100% !important; max-width: 100% !important; min-height: 0 !important; height: auto !important;
+    margin: 0 !important; padding: 4px !important; box-sizing: border-box !important;
+    background: #ffffff !important; border: 1px solid rgba(15,76,92,0.12) !important; border-radius: 10px !important;
+  }
+  #container-80418b4d2a821779103ea11921362980 img {
+    width: 100% !important; max-width: 100% !important; height: auto !important;
+    aspect-ratio: 16 / 10 !important; max-height: 120px !important;
+    object-fit: cover !important; border-radius: 8px !important; margin: 0 !important; display: block !important;
+  }
+  #container-80418b4d2a821779103ea11921362980 a,
+  #container-80418b4d2a821779103ea11921362980 [class*="title"] {
+    font-size: 11px !important; line-height: 1.3 !important; padding: 3px 2px 0 !important; margin: 0 !important;
+    display: -webkit-box !important; -webkit-line-clamp: 2 !important; -webkit-box-orient: vertical !important;
+    overflow: hidden !important; text-align: center !important; height: auto !important;
+  }
+  #container-80418b4d2a821779103ea11921362980 [class*="img"],
+  #container-80418b4d2a821779103ea11921362980 [class*="pic"] {
+    width: 100% !important; height: auto !important; margin: 0 !important; padding: 0 !important;
+  }
 </style>
 </head>
 <body class="min-h-screen">
@@ -1143,6 +1222,8 @@
           <span>•</span>
           <span class="px-5">🔥 <strong>200 لعبة عالمية حديثة (HTML5)</strong> + 100 لعبة كلاسيكية بدون نت مع زر تصغير سهل بلمسة واحدة</span>
           <span>•</span>
+          <span class="px-5">🇮🇹 جديد 2027: يوميات <strong>إيطاليا</strong> + <strong>12 مقالاً جديداً</strong> في الألعاب والأنمي والذكاء الاصطناعي والسفر + <strong>222 قناة أطفال</strong></span>
+          <span>•</span>
           <span class="px-5">🌍 جديد في «دول زرتها»: يوميات رحلة <strong>المغرب</strong> بين مراكش وشفشاون وفاس والدار البيضاء مع 7 معالم + <strong>دليل 50 مانغا</strong></span>
           <span>•</span>
           <span class="px-5">✨ تحسينات سرعة كبيرة للموبايل + إضاءة مباشرة لـ <strong>قنوات التلفزيون</strong> و<strong>ركن المكافآت</strong> و<strong>دول زرتها</strong></span>
@@ -1152,6 +1233,8 @@
           <span class="px-5">📺 جديد: <strong>قنوات التلفزيون المباشرة</strong> لـ 18 دولة + <strong>القنوات الرياضية المفتوحة</strong> مع عدة سيرفرات وزر تحديث فوري</span>
           <span>•</span>
           <span class="px-5">🔥 <strong>200 لعبة عالمية حديثة (HTML5)</strong> + 100 لعبة كلاسيكية بدون نت مع زر تصغير سهل بلمسة واحدة</span>
+          <span>•</span>
+          <span class="px-5">🇮🇹 جديد 2027: يوميات <strong>إيطاليا</strong> + <strong>12 مقالاً جديداً</strong> في الألعاب والأنمي والذكاء الاصطناعي والسفر + <strong>222 قناة أطفال</strong></span>
           <span>•</span>
           <span class="px-5">🌍 جديد في «دول زرتها»: يوميات رحلة <strong>المغرب</strong> بين مراكش وشفشاون وفاس والدار البيضاء مع 7 معالم + <strong>دليل 50 مانغا</strong></span>
           <span>•</span>
@@ -1365,7 +1448,7 @@
             موسوعة آفاق: آلاف المقالات والقصص + قرآن + أسعار السوق
           </h1>
           <p class="text-sm sm:text-base text-slate-100/90 leading-relaxed mb-6">
-            منصة عربية عالمية شاملة تضم 1,155 مقالاً وقصة عبر 21 قسماً (منها «دول زرتها»)، قصص أنمي، مكتبة 100 كتاب، القرآن الكريم كاملاً، 500 حديث صحيح، أوقات الأذان، أسعار السوق، الطقس والأدوات الذكية، 300 لعبة (200 حديثة + 100 كلاسيكية)، و24 لغة.
+            منصة عربية عالمية شاملة تضم 1,155 مقالاً وقصة عبر 21 قسماً (منها «دول زرتها»)، قصص أنمي، مكتبة 100 كتاب، القرآن الكريم كاملاً، 700 حديث صحيح، أوقات الأذان، أسعار السوق، الطقس والأدوات الذكية، 300 لعبة (200 حديثة + 100 كلاسيكية)، و24 لغة.
           </p>
           <div class="flex flex-wrap items-center gap-3">
             <button id="heroReadFeaturedBtn" class="px-5 py-2.5 rounded-xl bg-[#c8963e] hover:bg-[#b5842e] text-white font-bold text-sm transition flex items-center gap-2 shadow-md">
@@ -1904,18 +1987,33 @@
             </button>
           </div>
         </div>
+                <!-- Quran Audio Recitation Bar (5 famous reciters, MP3Quran official HTTPS) -->
+        <div id="quranAudioBar" class="px-4 py-3 bg-[#f3ede2] dark:bg-[#0e1b20] border-b border-[#e8dfd1] dark:border-slate-800 flex flex-col sm:flex-row sm:items-center gap-2.5">
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-base">🎧</span>
+            <label for="quranReciterSel" class="text-xs font-extrabold text-[#0f4c5c] dark:text-[#f7dca0] whitespace-nowrap">استمع بصوت:</label>
+            <select id="quranReciterSel" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#132329] border border-[#d6c9b4] dark:border-slate-700 text-xs font-bold text-[#0f4c5c] dark:text-slate-100 cursor-pointer">
+              <option value="https://server8.mp3quran.net/afs/">مشاري راشد العفاسي</option>
+              <option value="https://server7.mp3quran.net/basit/">عبد الباسط عبد الصمد</option>
+              <option value="https://server12.mp3quran.net/maher/">ماهر المعيقلي</option>
+              <option value="https://server7.mp3quran.net/s_gmd/">سعد الغامدي</option>
+              <option value="https://server11.mp3quran.net/yasser/">ياسر الدوسري</option>
+            </select>
+          </div>
+          <audio id="quranAudioEl" controls preload="none" class="w-full h-9" style="min-width:180px;"></audio>
+        </div>
         <div id="quranReaderBody" class="p-6 sm:p-10 text-center max-w-4xl mx-auto"></div>
       </div>
     </section>
 
-    <!-- 500 PROPHETIC HADITHS SECTION -->
+    <!-- 700 PROPHETIC HADITHS SECTION -->
     <section id="hadithSection" class="hidden space-y-6">
       <div class="rounded-3xl p-6 sm:p-8 bg-gradient-to-l from-[#12333b] via-[#0f4c5c] to-[#1e3a5f] text-white border border-[#c8963e]/45 shadow-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#c8963e]/25 border border-[#c8963e]/50 text-[#f7dca0] text-xs font-bold mb-3">
             <i data-lucide="scroll-text" class="w-3.5 h-3.5"></i> أحاديث نبوية صحيحة وموثقة
           </span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold mb-1">500 حديث نبوي شريف</h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mb-1">700 حديث نبوي شريف</h2>
           <p class="text-sm text-white/80">عناوين مشوقة تدعوك لقراءة كلام خير الأنام ﷺ مع ذكر المصدر الصحيح لكل حديث. اضغط على أي حديث لقراءته كاملاً.</p>
         </div>
         <button id="loadMoreHadithsBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[#c8963e] hover:bg-[#b5842e] text-white text-sm font-extrabold flex items-center gap-2 shadow-md transition shrink-0">
@@ -3316,7 +3414,7 @@
 </nav>
 
 
-<script src="js/app.js?v=5" defer></script>
+<script src="js/app.js?v=7" defer></script>
 <div id="afaqShareToast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#0f4c5c] text-white text-xs font-extrabold shadow-lg">✓ تم نسخ الرابط</div>
 <!-- New Year 2027 Greeting Card Maker Modal -->
 <div id="nyCardModal" class="hidden" style="position:fixed;inset:0;z-index:90;background:rgba(2,6,23,0.72);display:none;align-items:center;justify-content:center;padding:16px;">

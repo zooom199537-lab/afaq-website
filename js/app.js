@@ -5840,7 +5840,41 @@
     document.body.style.overflow = 'hidden';
     renderServersBar();
     startHls(firstUrl);
+    if (typeof window.__afaqUpdateTvPP === 'function') window.__afaqUpdateTvPP();
   }
+  function afaqStepChannel(delta) {
+    if (!currentChannels || !currentChannels.length) return;
+    let idx = currentChannels.findIndex(c => c === activeChannel || (activeChannel && c.name === activeChannel.name));
+    if (idx < 0) idx = 0;
+    const nextIdx = (idx + delta + currentChannels.length) % currentChannels.length;
+    playChannel(currentChannels[nextIdx]);
+  }
+  (function wireTvYTControls() {
+    const prevB = document.getElementById('tvPrevChBtn');
+    const nextB = document.getElementById('tvNextChBtn');
+    const ppB = document.getElementById('tvPlayPauseBtn');
+    window.__afaqUpdateTvPP = () => {
+      if (!ppB || !video) return;
+      ppB.textContent = video.paused ? '▶ تشغيل' : '⏸ إيقاف';
+    };
+    if (prevB) prevB.addEventListener('click', () => afaqStepChannel(-1));
+    if (nextB) nextB.addEventListener('click', () => afaqStepChannel(1));
+    if (ppB && video) {
+      ppB.addEventListener('click', () => {
+        if (video.paused) video.play().catch(() => {});
+        else video.pause();
+        window.__afaqUpdateTvPP();
+      });
+      video.addEventListener('play', window.__afaqUpdateTvPP);
+      video.addEventListener('pause', window.__afaqUpdateTvPP);
+    }
+    window.addEventListener('keydown', (e) => {
+      if (!modal || modal.classList.contains('hidden')) return;
+      if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      if (e.key === 'ArrowRight') afaqStepChannel(1);
+      else if (e.key === 'ArrowLeft') afaqStepChannel(-1);
+    });
+  })();
 
   function startHls(url) {
     destroyStream();
@@ -7014,8 +7048,8 @@ window.afaqQuickShare = function(title, url) {
     const btn = e.target.closest('#tvAdminRefreshBtn');
     if (!btn) return;
     if (typeof ownerUnlocked === 'undefined' || !ownerUnlocked) {
-      if (typeof showToast === 'function') showToast('🔒 هذا الزر مخصص للأدمن فقط');
-      else alert('هذا الزر مخصص للأدمن فقط');
+      if (typeof showToast === 'function') showToast('🔒 هذا الزر مخصص للأدمن فقط — أدخل كلمة السر');
+      if (typeof promptOwnerPassword === 'function') promptOwnerPassword();
       return;
     }
     btn.disabled = true;
@@ -7046,3 +7080,11 @@ window.afaqQuickShare = function(title, url) {
       if (n) { n.classList.add('notranslate'); n.setAttribute('translate', 'no'); }
     });
   })();
+
+  // ================= v11: ANTI-COPY SHIELD (KEEP INPUTS/LINKS USABLE) =================
+  document.addEventListener('contextmenu', (e) => {
+    const t = e.target;
+    if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+    if (t && t.closest && t.closest('input, textarea, select, [contenteditable="true"]')) return;
+    e.preventDefault();
+  });

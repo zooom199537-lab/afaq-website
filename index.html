@@ -1112,6 +1112,19 @@
     overflow: hidden !important; text-align: center !important; color: #0f172a !important;
   }
 </style>
+<style id="afaqAntiCopy">
+  html, body {
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
+  }
+  input, textarea, select, [contenteditable="true"] {
+    -webkit-user-select: text !important;
+    user-select: text !important;
+    -webkit-touch-callout: default !important;
+  }
+  img { -webkit-user-drag: none; user-drag: none; }
+</style>
 </head>
 <body class="min-h-screen">
   <div id="google_translate_element" class="notranslate"></div>
@@ -3393,6 +3406,11 @@
         <div class="text-xs text-slate-200 max-w-md leading-relaxed">قد يكون رابط القناة متوقفاً أو محجوباً جغرافياً من مصدره. اضغط «تحديث / إصلاح البث» لإعادة المحاولة أو جرّب قناة أخرى.</div>
         <button id="tvOverlayRetryBtn" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#0b1b22] text-xs font-extrabold">🔄 إعادة المحاولة وإصلاح البث</button>
       </div>
+    <div id="tvYTControlsBar" class="px-3 py-2.5 bg-[#101f26] border-t border-slate-700/70 flex items-center justify-center gap-2 sm:gap-3 text-white">
+      <button id="tvPrevChBtn" type="button" class="flex-1 max-w-[140px] px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-xs font-extrabold transition whitespace-nowrap">⏮ السابقة</button>
+      <button id="tvPlayPauseBtn" type="button" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 active:scale-95 text-xs font-black shadow transition whitespace-nowrap">⏸ إيقاف</button>
+      <button id="tvNextChBtn" type="button" class="flex-1 max-w-[140px] px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-xs font-extrabold transition whitespace-nowrap">التالية ⏭</button>
+    </div>
     </div>
   </div>
 </div>
@@ -3423,7 +3441,7 @@
 </nav>
 
 
-<script src="js/app.js?v=10" defer></script>
+<script src="js/app.js?v=11" defer></script>
 <div id="afaqShareToast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#0f4c5c] text-white text-xs font-extrabold shadow-lg">✓ تم نسخ الرابط</div>
 <!-- New Year 2027 Greeting Card Maker Modal -->
 <div id="nyCardModal" class="hidden" style="position:fixed;inset:0;z-index:90;background:rgba(2,6,23,0.72);display:none;align-items:center;justify-content:center;padding:16px;">

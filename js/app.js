@@ -7038,3 +7038,11 @@ window.afaqQuickShare = function(title, url) {
       }
     });
   });
+
+  // ================= AUDIT v10: PREVENT TRANSLATION FLICKER ON LIVE TIMERS =================
+  (function() {
+    ['countdownGrid', 'ramadanCountdown', 'prayerCountdown', 'prayerCardsGrid', 'releasesGrid', 'tvEmbUpdateBadge'].forEach(id => {
+      const n = document.getElementById(id);
+      if (n) { n.classList.add('notranslate'); n.setAttribute('translate', 'no'); }
+    });
+  })();

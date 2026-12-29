@@ -65,6 +65,59 @@ export default {
       }
     }
 
+
+    // 1b. Server-side RSS News Proxy (eliminates browser CORS & rate-limit failures across all 12 languages)
+    if (path === '/api/news' && request.method === 'GET') {
+      const target = (url.searchParams.get('url') || '').trim();
+      if (!target || !/^https:\/\//i.test(target)) {
+        return Response.json({ ok: false, error: 'Invalid URL' }, { status: 400 });
+      }
+      try {
+        const parsed = new URL(target);
+        if (parsed.hostname === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(parsed.hostname)) {
+          return Response.json({ ok: false, error: 'Forbidden host' }, { status: 403 });
+        }
+        const upstream = await fetch(target, {
+          headers: {
+            'User-Agent': 'Mozilla/5.0 (compatible; AfaqNewsBot/1.0; +https://ffaa1.com)',
+            'Accept': 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*'
+          },
+          cf: { cacheTtl: 300, cacheEverything: true }
+        });
+        if (!upstream.ok) {
+          return Response.json({ ok: false, status: upstream.status, items: [] }, { status: 502 });
+        }
+        const xml = await upstream.text();
+        const items = [];
+        const entryRegex = /<(?:item|entry)\b[^>]*>([\s\S]*?)<\/(?:item|entry)>/gi;
+        let m;
+        while ((m = entryRegex.exec(xml)) !== null && items.length < 25) {
+          const block = m[1];
+          const pick = (tag) => {
+            const r = new RegExp('<' + tag + '\b[^>]*>([\s\S]*?)<\/' + tag + '>', 'i');
+            const hit = r.exec(block);
+            if (!hit) return '';
+            return hit[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, '').trim();
+          };
+          const title = pick('title');
+          let link = pick('link');
+          if (!link) {
+            const hm = /<link[^>]+href=["']([^"']+)["']/i.exec(block);
+            if (hm) link = hm[1];
+          }
+          const pubDate = pick('pubDate') || pick('published') || pick('updated') || '';
+          const desc = (pick('description') || pick('summary') || '').slice(0, 220);
+          if (title) items.push({ title, link, pubDate, description: desc });
+        }
+        return Response.json(
+          { status: 'ok', ok: true, items },
+          { headers: { 'Cache-Control': 'public, max-age=300', 'Access-Control-Allow-Origin': '*' } }
+        );
+      } catch (err) {
+        return Response.json({ ok: false, items: [] }, { status: 502 });
+      }
+    }
+
     // 2. Public endpoint: list published custom articles stored in D1
     if (path === '/api/articles' && request.method === 'GET') {
       try {

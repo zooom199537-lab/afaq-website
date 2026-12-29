@@ -89,46 +89,56 @@
         const data = await res.json();
         if (!Array.isArray(data)) throw new Error('Invalid JSON');
         BASE_ARTICLES = data;
-        // Merge live articles published from /admin/ (Cloudflare D1)
-        try {
-          const d1Res = await fetch('/api/articles', { cache: 'no-store' });
-          if (d1Res.ok) {
-            const d1Json = await d1Res.json();
-            if (d1Json && d1Json.ok && Array.isArray(d1Json.articles) && d1Json.articles.length) {
-              const catMap = {
-                'ثقافة عامة': 'culture',
-                'تكنولوجيا وذكاء اصطناعي': 'tech',
-                'سفر وسياحة': 'travel',
-                'تاريخ وحضارات': 'history',
-                'علوم وفضاء': 'science',
-                'اقتصاد وأعمال': 'economy',
-                'أنمي ومانغا': 'anime',
-                'دول زرتها': 'visited'
-              };
-              const liveArts = d1Json.articles.map(a => {
-                const rawBody = String(a.body || '');
-                const htmlBody = rawBody.includes('<') ? rawBody : rawBody.split(/\n+/).map(p => '<p>' + p.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</p>').join('\n');
-                const words = rawBody.trim().split(/\s+/).filter(Boolean).length;
-                const mins = Math.max(1, Math.round(words / 180));
-                return {
-                  id: 100000 + Number(a.id || 0),
-                  cat: catMap[a.category] || 'culture',
-                  title: String(a.title || ''),
-                  summary: String(a.summary || rawBody.slice(0, 140)),
-                  content: htmlBody,
-                  image: String(a.image_url || ''),
-                  readTime: mins + ' دقائق',
-                  author: String(a.author || 'موسوعة آفاق'),
-                  date: String(a.created_at || '').slice(0, 10) || '2026-12-29',
-                  views: 0,
-                  featured: true,
-                  _fromD1: true
+        // Render instantly first, then merge live D1 articles in background (zero loading delay)
+        setTimeout(async () => {
+          try {
+            const ctrl = new AbortController();
+            const tid = setTimeout(() => ctrl.abort(), 3500);
+            const d1Res = await fetch('/api/articles', { cache: 'no-store', signal: ctrl.signal });
+            clearTimeout(tid);
+            if (d1Res.ok) {
+              const d1Json = await d1Res.json();
+              if (d1Json && d1Json.ok && Array.isArray(d1Json.articles) && d1Json.articles.length) {
+                const catMap = {
+                  'ثقافة عامة': 'culture',
+                  'تكنولوجيا وذكاء اصطناعي': 'tech',
+                  'سفر وسياحة': 'travel',
+                  'تاريخ وحضارات': 'history',
+                  'علوم وفضاء': 'science',
+                  'اقتصاد وأعمال': 'economy',
+                  'أنمي ومانغا': 'anime',
+                  'دول زرتها': 'visited'
                 };
-              });
-              BASE_ARTICLES = liveArts.concat(BASE_ARTICLES);
+                const liveArts = d1Json.articles.map(a => {
+                  const rawBody = String(a.body || '');
+                  const htmlBody = rawBody.includes('<') ? rawBody : rawBody.split(/\n+/).map(p => '<p>' + p.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</p>').join('\n');
+                  const words = rawBody.trim().split(/\s+/).filter(Boolean).length;
+                  const mins = Math.max(1, Math.round(words / 180));
+                  return {
+                    id: 100000 + Number(a.id || 0),
+                    cat: catMap[a.category] || 'culture',
+                    title: String(a.title || ''),
+                    summary: String(a.summary || rawBody.slice(0, 140)),
+                    content: htmlBody,
+                    image: String(a.image_url || ''),
+                    readTime: mins + ' دقائق',
+                    author: String(a.author || 'موسوعة آفاق'),
+                    date: String(a.created_at || '').slice(0, 10) || '2026-12-29',
+                    views: 0,
+                    featured: true,
+                    _fromD1: true
+                  };
+                });
+                const existing = new Set(BASE_ARTICLES.map(x => x.id));
+                const fresh = liveArts.filter(x => !existing.has(x.id));
+                if (fresh.length) {
+                  BASE_ARTICLES = fresh.concat(BASE_ARTICLES);
+                  if (typeof renderAll === 'function') renderAll();
+                }
+              }
             }
-          }
-        } catch (e) {}
+          } catch (e) {}
+        }, 50);
         window.__articlesLoading = false;
         window.__articlesLoadError = false;
         rebuildArticles();
@@ -1123,6 +1133,9 @@
       if (el('quranSection')) el('quranSection').classList.toggle('hidden', mode !== 'quran');
       if (el('hadithSection')) el('hadithSection').classList.toggle('hidden', mode !== 'hadith');
       if (el('aboutSection')) el('aboutSection').classList.toggle('hidden', mode !== 'about');
+      if (el('tvSection')) el('tvSection').classList.toggle('hidden', mode !== 'tv');
+      if (el('newsSection')) el('newsSection').classList.toggle('hidden', mode !== 'news');
+      if (el('releases2027Section')) el('releases2027Section').classList.toggle('hidden', mode !== 'releases2027');
       if (el('prayerSection')) el('prayerSection').classList.toggle('hidden', mode !== 'prayer');
       if (el('animeSection')) el('animeSection').classList.toggle('hidden', mode !== 'anime');
       if (el('booksSection')) { el('booksSection').classList.toggle('hidden', mode !== 'books'); if (mode === 'books' && typeof window.initBooksSection === 'function') window.initBooksSection(); }
@@ -6416,6 +6429,7 @@ window.loadSectionSocialBar = function() {
     async function tryFetchRss(src) {
       const encUrl = encodeURIComponent(src.url);
       const endpoints = [
+        { type: 'rss2json', url: '/api/news?url=' + encUrl },
         { type: 'rss2json', url: 'https://api.rss2json.com/v1/api.json?rss_url=' + encUrl },
         { type: 'rss2json', url: 'https://rss2json.com/api.json?rss_url=' + encUrl },
         { type: 'jsonfeed', url: 'https://feed2json.org/convert?url=' + encUrl },
@@ -6834,7 +6848,7 @@ window.afaqQuickShare = function(title, url) {
         '</article>'
       )).join('');
     } catch (e) {
-      grid.innerHTML = '<div class="col-span-full text-center py-8 rounded-2xl bg-white dark:bg-[#132329] border border-[#e8dfd1] text-sm font-bold text-slate-600">التحديث التلقائي المباشر (IGN • Eurogamer • Anime News Network) يشتغل أونلاين بعد رفع الموقع على استضافتك.</div>';
+      grid.innerHTML = '<div class="col-span-full text-center py-8 rounded-2xl bg-white dark:bg-[#132329] border border-[#e8dfd1] text-sm font-bold text-slate-600">يمكنك تصفح قائمة إصدارات 2027 المحدثة أدناه — يتم تحديث المصادر المباشرة تلقائياً عند توفرها.</div>';
     }
   }
 

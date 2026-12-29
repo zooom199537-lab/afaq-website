@@ -1469,7 +1469,7 @@
             موسوعة آفاق: آلاف المقالات والقصص + قرآن + أسعار السوق
           </h1>
           <p class="text-sm sm:text-base text-slate-100/90 leading-relaxed mb-6">
-            منصة عربية عالمية شاملة تضم 1,155 مقالاً وقصة عبر 21 قسماً (منها «دول زرتها»)، قصص أنمي، مكتبة 100 كتاب، القرآن الكريم كاملاً، 700 حديث صحيح، أوقات الأذان، أسعار السوق، الطقس والأدوات الذكية، 300 لعبة (200 حديثة + 100 كلاسيكية)، و24 لغة.
+            منصة عربية عالمية شاملة تضم 1,178 مقالاً وقصة عبر 21 قسماً (منها «دول زرتها»)، قصص أنمي، مكتبة 100 كتاب، القرآن الكريم كاملاً، 700 حديث صحيح، أوقات الأذان، أسعار السوق، الطقس والأدوات الذكية، 300 لعبة (200 حديثة + 100 كلاسيكية)، و24 لغة.
           </p>
           <div class="flex flex-wrap items-center gap-3">
             <button id="heroReadFeaturedBtn" class="px-5 py-2.5 rounded-xl bg-[#c8963e] hover:bg-[#b5842e] text-white font-bold text-sm transition flex items-center gap-2 shadow-md">
@@ -1499,7 +1499,7 @@
           <div class="space-y-1.5">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-[#f7dca0]/35 text-[#f7dca0] text-[11px] font-extrabold">
               <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
-              <span>1,155 مقال وقصة • 21 قسماً</span>
+              <span>1,178 مقال وقصة • 21 قسماً</span>
             </span>
             <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">المقالات والقصص</h2>
             <p class="text-xs sm:text-sm text-slate-200/95 leading-relaxed">اختر أي تصنيف من الفهرس أو ابحث مباشرةً — كل مقال وقصة بصفحة مستقلّة سريعة القراءة.</p>
@@ -3440,7 +3440,7 @@
 </nav>
 
 
-<script src="js/app.js?v=17" defer></script>
+<script src="js/app.js?v=18" defer></script>
 <div id="afaqShareToast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#0f4c5c] text-white text-xs font-extrabold shadow-lg">✓ تم نسخ الرابط</div>
 <!-- New Year 2027 Greeting Card Maker Modal -->
 <div id="nyCardModal" class="hidden" style="position:fixed;inset:0;z-index:90;background:rgba(2,6,23,0.72);display:none;align-items:center;justify-content:center;padding:16px;">
@@ -3473,8 +3473,8 @@
   function upd(){
     if (!el) return;
     var now = new Date();
-    var minsSince = now.getUTCMinutes();
-    var minsNext = 60 - minsSince;
+    var minsSince = (now.getUTCHours() % 6) * 60 + now.getUTCMinutes();
+    var minsNext = 360 - minsSince;
     var aH = Math.floor(minsSince / 60), aM = minsSince % 60;
     var nH = Math.floor(minsNext / 60), nM = minsNext % 60;
     var agoTxt = aH > 0 ? (aH + 'h ' + (aM ? aM + 'm' : '')) : (aM > 0 ? (aM + 'm') : 'now');
@@ -3499,5 +3499,72 @@
   });
 })();
 </script>
+
+<style id="afaqV18Fixes">
+  /* Fix game iframe sizing so no giant black dead area appears */
+  #gmPlayerModal iframe, #gamePlayerFrame, #gameModal iframe {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 70vh !important;
+    border: 0 !important;
+    display: block !important;
+  }
+  @media (min-width: 768px) {
+    #gmPlayerModal iframe, #gamePlayerFrame, #gameModal iframe {
+      min-height: 76vh !important;
+    }
+  }
+  /* Always keep TV channel controls easy to tap */
+  #tvYTControlsBar button {
+    min-height: 40px !important;
+    font-weight: 800 !important;
+  }
+  /* Smooth hero collapse */
+  #homeHero.afaq-hero-collapsed {
+    display: none !important;
+  }
+</style>
+<script id="afaqV18Runtime">
+(function(){
+  // 1. Live New Year 2027 countdown (fixes stuck "جاري الحساب...")
+  function updNY(){
+    var el = document.getElementById('ny2027Text');
+    if (!el) return;
+    var target = new Date('2027-01-01T00:00:00+03:00').getTime();
+    var diff = target - Date.now();
+    if (diff <= 0) { el.textContent = 'كل عام وأنتم بخير! 🎉 أهلاً بعام 2027'; return; }
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor((diff % 86400000) / 3600000);
+    var m = Math.floor((diff % 3600000) / 60000);
+    var s = Math.floor((diff % 60000) / 1000);
+    el.textContent = 'رأس السنة 2027: ' + d + ' ي ' + h + ' س ' + m + ' د ' + s + ' ث';
+  }
+  updNY();
+  setInterval(updNY, 1000);
+
+  // 2. Auto-hide hero welcome banner after 20s so it doesn't clutter returning visitors
+  var hero = document.getElementById('homeHero');
+  if (hero) {
+    setTimeout(function(){
+      if (!hero.classList.contains('hidden')) {
+        hero.style.transition = 'opacity 0.5s ease';
+        hero.style.opacity = '0';
+        setTimeout(function(){ hero.classList.add('afaq-hero-collapsed'); }, 520);
+      }
+    }, 20000);
+  }
+
+  // 3. Auto-scroll smoothly to channels list when picking a TV country button
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-tv-code], .tv-country-btn, #tvCountryBar button');
+    if (!btn) return;
+    setTimeout(function(){
+      var grid = document.getElementById('tvEmbChannelsGrid') || document.getElementById('tvChannelsGrid') || document.getElementById('tvVideoEl');
+      if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 220);
+  });
+})();
+</script>
+
 </body>
 </html>

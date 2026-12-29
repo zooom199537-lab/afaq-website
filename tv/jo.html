@@ -435,8 +435,8 @@
   function upd(){
     var now = new Date();
     var utcH = now.getUTCHours(), utcM = now.getUTCMinutes();
-    var minsSinceSlot = utcM;
-    var minsToNext = 60 - minsSinceSlot;
+    var minsSinceSlot = (utcH % 6) * 60 + utcM;
+    var minsToNext = 360 - minsSinceSlot;
     var agoH = Math.floor(minsSinceSlot / 60), agoM = minsSinceSlot % 60;
     var nxtH = Math.floor(minsToNext / 60), nxtM = minsToNext % 60;
     var agoTxt = agoH > 0 ? (agoH + ' س' + (agoM ? ' و' + agoM + ' د' : '')) : (agoM > 0 ? (agoM + ' دقيقة') : 'الآن');

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'afaq-pwa-v44';
+const CACHE_NAME = 'afaq-pwa-v45';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -8,6 +8,7 @@ const STATIC_ASSETS = [
   '/data/anime-guide.json',
   '/data/manga-guide.json',
   '/images/logo.webp',
+  '/manifest.json',
   '/manifest.webmanifest',
   '/favicon.png',
   '/apple-touch-icon.png',

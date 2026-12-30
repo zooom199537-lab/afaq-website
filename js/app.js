@@ -7272,7 +7272,9 @@ window.afaqQuickShare = function(title, url) {
       if (active) {
         btn.className = 'flex-1 min-w-[170px] px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition shadow ' + activeCls;
       } else {
-        btn.className = 'flex-1 min-w-[170px] px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-amber-600 hover:text-white';
+        btn.className = 'flex-1 min-w-[170px] px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700';
+        btn.style.background = '';
+        btn.style.color = '';
       }
     }
 
@@ -7280,7 +7282,11 @@ window.afaqQuickShare = function(title, url) {
       if (gmWrap) gmWrap.classList.add('hidden');
       if (localWrap) localWrap.classList.add('hidden');
       pgWrap.classList.remove('hidden');
-      setBtnStyle(pgBtn, true, 'bg-gradient-to-l from-amber-600 to-orange-500 text-white');
+      setBtnStyle(pgBtn, true, 'bg-amber-600 text-white');
+      if (pgBtn) {
+        pgBtn.style.background = 'linear-gradient(to left, #d97706, #f97316)';
+        pgBtn.style.color = '#ffffff';
+      }
       setBtnStyle(gmBtn, false, '');
       setBtnStyle(localBtn, false, '');
       if (!loaded && !loading) loadData();
@@ -7326,8 +7332,10 @@ window.afaqQuickShare = function(title, url) {
       if (!pgPills) return;
       pgPills.innerHTML = CATS.map(([id, label]) => {
         const active = id === activeCat;
-        return '<button type="button" data-pgcat="' + esc(id) + '" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold border transition ' +
-          (active ? 'bg-amber-600 text-white border-amber-600 shadow-sm' : 'bg-white dark:bg-[#132329] text-slate-700 dark:text-slate-200 border-[#e4dacb] dark:border-slate-700 hover:border-amber-500') +
+        return '<button type="button" data-pgcat="' + esc(id) + '" ' +
+          (active ? 'style="background-color:#d97706;border-color:#d97706;color:#ffffff;" ' : '') +
+          'class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold border transition ' +
+          (active ? 'bg-amber-600 text-white shadow-sm' : 'bg-white dark:bg-[#132329] text-slate-700 dark:text-slate-200 border-[#e4dacb] dark:border-slate-700 hover:border-amber-500') +
           '">' + esc(label) + '</button>';
       }).join('');
       pgPills.querySelectorAll('[data-pgcat]').forEach(b => {

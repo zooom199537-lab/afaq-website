@@ -207,7 +207,7 @@
     </section>
 
     <section class="card">
-      <h2 style="margin:0 0 6px;color:#064e3b;font-size:20px;">📅 جدول الإمساكية (أقرب 14 يوماً)</h2>
+      <h2 style="margin:0 0 6px;color:#064e3b;font-size:20px;">📅 جدول الإمساكية (أقرب 7 أيام — تتجدد تلقائياً يومياً)</h2>
       <p style="margin:0;font-size:13px;color:#64748b;">ملاحظة: عمود <strong>الفجر</strong> مميّز باللون البنفسجي، وعمود <strong>المغرب (الإفطار)</strong> باللون الوردي الدافئ لسهولة القراءة.</p>
       <div class="table-wrap">
         <table>
@@ -286,7 +286,7 @@
         const mRes = await fetch('https://api.aladhan.com/v1/calendarByCity/' + now.getFullYear() + '/' + (now.getMonth() + 1) + '?city=' + encodeURIComponent(city) + '&country=' + encodeURIComponent(country) + '&method=3');
         const mJson = await mRes.json();
         const startIdx = Math.max(0, now.getDate() - 1);
-        tbody.innerHTML = (mJson.data || []).slice(startIdx, startIdx + 14).map(d => {
+        tbody.innerHTML = (mJson.data || []).slice(startIdx, startIdx + 7).map(d => {
           const x = d.timings;
           return '<tr><td><strong>' + d.date.gregorian.day + '/' + d.date.gregorian.month.number + '</strong></td>' +
                  '<td class="col-fajr">' + clean(x.Fajr) + '</td>' +

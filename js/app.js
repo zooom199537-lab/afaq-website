@@ -600,7 +600,7 @@
     function openArticleDirect(id) {
       const a = ARTICLES.find(x => x.id === id);
       if (!a) return;
-      if (a._stub && !__loadedArticleCats.has(a.cat)) {
+      if (a._stub && !a.content && !__loadedArticleCats.has(a.cat)) {
         const rb = el('readerBody');
         if (rb) rb.innerHTML = '<div class="py-10 text-center text-sm font-bold opacity-75">جاري تحميل المقال...</div>';
         ensureCategoryLoaded(a.cat).then(() => openArticleDirect(id));
@@ -645,8 +645,12 @@
         <div class="flex flex-wrap items-center gap-4 text-xs text-white/90">
           <span class="inline-flex items-center gap-1.5"><i data-lucide="user" class="w-3.5 h-3.5"></i> ${a.author}</span>
           <span class="inline-flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${a.date}</span>
-          <span class="inline-flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5"></i> وقت القراءة: ${a.readTime} دقائق</span>
+          <span class="inline-flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5"></i> وقت القراءة: ${String(a.readTime || '4 دقائق').includes('دق') ? a.readTime : a.readTime + ' دقائق'}</span>
           <span class="inline-flex items-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5"></i> ${a.views.toLocaleString('en-US')} قراءة</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 mt-4">
+          <button type="button" onclick="window.__afaqSpeakReader && window.__afaqSpeakReader(this)" class="px-3.5 py-1.5 rounded-xl bg-amber-400 text-slate-900 font-extrabold text-xs hover:bg-amber-300 transition cursor-pointer">🔊 استمع للمقال</button>
+          <a target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent(a.title + '\nhttps://ffaa1.com/articles/' + a.id + '.html')}" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white font-extrabold text-xs hover:bg-emerald-500 transition">📲 مشاركة واتساب</a>
         </div>
       `;
 
@@ -7151,3 +7155,24 @@ window.afaqQuickShare = function(title, url) {
     if (t && t.closest && t.closest('input, textarea, select, [contenteditable="true"]')) return;
     e.preventDefault();
   });
+
+
+window.__afaqSpeakReader = function(btn) {
+  if (!('speechSynthesis' in window)) { alert('المتصفح لا يدعم القراءة الصوتية.'); return; }
+  if (window.speechSynthesis.speaking) {
+    window.speechSynthesis.cancel();
+    if (btn) btn.textContent = '🔊 استمع للمقال';
+    return;
+  }
+  var b = document.getElementById('readerBody');
+  var h = document.querySelector('#readerHero h1');
+  var txt = ((h && h.innerText) || '') + '. ' + ((b && b.innerText) || '');
+  var u = new SpeechSynthesisUtterance(txt.slice(0, 6000));
+  u.lang = 'ar-SA';
+  u.rate = 0.98;
+  u.onend = function(){ if (btn) btn.textContent = '🔊 استمع للمقال'; };
+  u.onerror = function(){ if (btn) btn.textContent = '🔊 استمع للمقال'; };
+  if (btn) btn.textContent = '⏹ إيقاف القراءة';
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+};

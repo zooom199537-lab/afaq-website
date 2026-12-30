@@ -1724,6 +1724,9 @@
 
       <div>
         <h3 class="text-lg sm:text-xl font-extrabold text-[#0f4c5c] dark:text-white mb-4">العد التنازلي للأعياد والمناسبات القادمة</h3>
+      <div class="mt-5 text-center" id="ramadanSectionCta">
+        <a href="/ramadan/" style="display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:14px;background:linear-gradient(135deg,#059669,#0f4c5c);color:#fff;border:1.5px solid #f59e0b;font-weight:800;font-size:14.5px;text-decoration:none;box-shadow:0 8px 22px rgba(5,150,105,0.28);">🌙 افتح إمساكية رمضان (7 أيام) + دعاء اليوم والمسبحة ←</a>
+      </div>
         <div id="holidaysGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
 
@@ -3440,7 +3443,7 @@
 </nav>
 
 
-<script src="js/app.js?v=26" defer></script>
+<script src="js/app.js?v=27" defer></script>
 <div id="afaqShareToast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#0f4c5c] text-white text-xs font-extrabold shadow-lg">✓ تم نسخ الرابط</div>
 <!-- New Year 2027 Greeting Card Maker Modal -->
 <div id="nyCardModal" class="hidden" style="position:fixed;inset:0;z-index:90;background:rgba(2,6,23,0.72);display:none;align-items:center;justify-content:center;padding:16px;">
@@ -3714,6 +3717,30 @@
     }
     window.addEventListener('appinstalled', function(){ bar.style.display = 'none'; });
   } catch(e){}
+})();
+</script>
+
+
+<script id="tvAlwaysVisibleNav">
+(function(){
+  function attachTvBar(){
+    var v = document.getElementById('tvVideoEl');
+    if (!v || document.getElementById('tvInlineNavBar')) return;
+    var bar = document.createElement('div');
+    bar.id = 'tvInlineNavBar';
+    bar.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:10px;padding:10px;background:#071b24;border-top:1px solid rgba(250,204,21,0.35);';
+    var btnStyle = 'padding:8px 16px;border-radius:10px;border:1px solid rgba(250,204,21,0.55);background:rgba(15,76,92,0.9);color:#fff;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;';
+    var prev = document.createElement('button');
+    prev.type = 'button'; prev.textContent = '⏮ القناة السابقة'; prev.style.cssText = btnStyle;
+    var next = document.createElement('button');
+    next.type = 'button'; next.textContent = 'القناة التالية ⏭'; next.style.cssText = btnStyle;
+    prev.onclick = function(){ var b = document.getElementById('tvPrevBtn'); if (b) b.click(); };
+    next.onclick = function(){ var b = document.getElementById('tvNextBtn'); if (b) b.click(); };
+    bar.appendChild(prev); bar.appendChild(next);
+    if (v.parentNode) v.parentNode.appendChild(bar);
+  }
+  setTimeout(attachTvBar, 700);
+  document.addEventListener('DOMContentLoaded', attachTvBar);
 })();
 </script>
 

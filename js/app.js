@@ -600,7 +600,7 @@
     function openArticleDirect(id) {
       const a = ARTICLES.find(x => x.id === id);
       if (!a) return;
-      if (a._stub && !a.content && !__loadedArticleCats.has(a.cat)) {
+      if (a._stub && !a.content && !(a.sections && a.sections.length) && !__loadedArticleCats.has(a.cat)) {
         const rb = el('readerBody');
         if (rb) rb.innerHTML = '<div class="py-10 text-center text-sm font-bold opacity-75">جاري تحميل المقال...</div>';
         ensureCategoryLoaded(a.cat).then(() => openArticleDirect(id));
@@ -649,6 +649,12 @@
           <span class="inline-flex items-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5"></i> ${a.views.toLocaleString('en-US')} قراءة</span>
         </div>
         <div class="flex flex-wrap items-center gap-2 mt-4">
+          <select id="afaqVoiceSel" class="px-2.5 py-1.5 rounded-xl bg-slate-900/75 text-white border border-amber-400/50 font-bold text-xs cursor-pointer">
+            <option value="salma">👩 سلمى (ناعمة)</option>
+            <option value="layla">👩 ليلى (واضحة)</option>
+            <option value="karim">👨 كريم (هادئ)</option>
+            <option value="omar">👨 عمر (عميق)</option>
+          </select>
           <button type="button" onclick="window.__afaqSpeakReader && window.__afaqSpeakReader(this)" class="px-3.5 py-1.5 rounded-xl bg-amber-400 text-slate-900 font-extrabold text-xs hover:bg-amber-300 transition cursor-pointer">🔊 استمع للمقال</button>
           <a target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent(a.title + '\nhttps://ffaa1.com/articles/' + a.id + '.html')}" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white font-extrabold text-xs hover:bg-emerald-500 transition">📲 مشاركة واتساب</a>
         </div>
@@ -5908,7 +5914,8 @@
     startHls(firstUrl);
     if (typeof window.__afaqUpdateTvPP === 'function') window.__afaqUpdateTvPP();
   }
-  function afaqStepChannel(delta) {
+  window.afaqStepChannel = afaqStepChannel;
+function afaqStepChannel(delta) {
     if (!currentChannels || !currentChannels.length) return;
     let idx = currentChannels.findIndex(c => c === activeChannel || (activeChannel && c.name === activeChannel.name));
     if (idx < 0) idx = 0;
@@ -7164,12 +7171,37 @@ window.__afaqSpeakReader = function(btn) {
     if (btn) btn.textContent = '🔊 استمع للمقال';
     return;
   }
+  var sel = document.getElementById('afaqVoiceSel');
+  var preset = (sel && sel.value) || 'salma';
+  var presets = {
+    salma: { gender: 'f', pitch: 1.12, rate: 0.96 },
+    layla: { gender: 'f', pitch: 1.02, rate: 1.03 },
+    karim: { gender: 'm', pitch: 0.92, rate: 0.95 },
+    omar:  { gender: 'm', pitch: 0.78, rate: 0.90 }
+  };
+  var cfg = presets[preset] || presets.salma;
+  var voices = (window.speechSynthesis.getVoices && window.speechSynthesis.getVoices()) || [];
+  var arVoices = voices.filter(function(v){ return (v.lang || '').toLowerCase().indexOf('ar') === 0; });
+  var pool = arVoices.length ? arVoices : voices;
+  function score(v){
+    var n = (v.name || '').toLowerCase();
+    var s = 0;
+    if (/natural|neural|online|google|microsoft/.test(n)) s += 10;
+    if (cfg.gender === 'f' && /salma|zariyah|layla|hoda|naayf|fatima|amira|laila|female|woman|zira|aria|samantha/.test(n)) s += 6;
+    if (cfg.gender === 'm' && /shakir|hamed|tariq|omar|karim|maged|male|man|david|guy|mark/.test(n)) s += 6;
+    return s;
+  }
+  pool.sort(function(a, b){ return score(b) - score(a); });
+  var chosen = pool[0] || null;
+
   var b = document.getElementById('readerBody');
   var h = document.querySelector('#readerHero h1');
   var txt = ((h && h.innerText) || '') + '. ' + ((b && b.innerText) || '');
   var u = new SpeechSynthesisUtterance(txt.slice(0, 6000));
-  u.lang = 'ar-SA';
-  u.rate = 0.98;
+  if (chosen) u.voice = chosen;
+  u.lang = (chosen && chosen.lang) || 'ar-SA';
+  u.pitch = cfg.pitch;
+  u.rate = cfg.rate;
   u.onend = function(){ if (btn) btn.textContent = '🔊 استمع للمقال'; };
   u.onerror = function(){ if (btn) btn.textContent = '🔊 استمع للمقال'; };
   if (btn) btn.textContent = '⏹ إيقاف القراءة';

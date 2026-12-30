@@ -283,10 +283,22 @@
         updateNextPill(t);
 
         const now = new Date();
-        const mRes = await fetch('https://api.aladhan.com/v1/calendarByCity/' + now.getFullYear() + '/' + (now.getMonth() + 1) + '?city=' + encodeURIComponent(city) + '&country=' + encodeURIComponent(country) + '&method=3');
+        const y1 = now.getFullYear();
+        const mo1 = now.getMonth() + 1;
+        const mRes = await fetch('https://api.aladhan.com/v1/calendarByCity/' + y1 + '/' + mo1 + '?city=' + encodeURIComponent(city) + '&country=' + encodeURIComponent(country) + '&method=3');
         const mJson = await mRes.json();
         const startIdx = Math.max(0, now.getDate() - 1);
-        tbody.innerHTML = (mJson.data || []).slice(startIdx, startIdx + 7).map(d => {
+        let rows7 = (mJson.data || []).slice(startIdx, startIdx + 7);
+        if (rows7.length < 7) {
+          const y2 = mo1 === 12 ? y1 + 1 : y1;
+          const mo2 = mo1 === 12 ? 1 : mo1 + 1;
+          try {
+            const mRes2 = await fetch('https://api.aladhan.com/v1/calendarByCity/' + y2 + '/' + mo2 + '?city=' + encodeURIComponent(city) + '&country=' + encodeURIComponent(country) + '&method=3');
+            const mJson2 = await mRes2.json();
+            rows7 = rows7.concat((mJson2.data || []).slice(0, 7 - rows7.length));
+          } catch (e2) {}
+        }
+        tbody.innerHTML = rows7.map(d => {
           const x = d.timings;
           return '<tr><td><strong>' + d.date.gregorian.day + '/' + d.date.gregorian.month.number + '</strong></td>' +
                  '<td class="col-fajr">' + clean(x.Fajr) + '</td>' +

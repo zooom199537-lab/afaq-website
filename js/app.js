@@ -5392,10 +5392,7 @@
 
 ;/* === script === */
 
-  function openRewardsSoonModal() {
-    const m = document.getElementById('rewardsSoonModal');
-    if (m) m.classList.remove('hidden');
-  }
+  function openRewardsSoonModal() { location.href = '/rewards/'; }
   function closeRewardsSoonModal() {
     const m = document.getElementById('rewardsSoonModal');
     if (m) m.classList.add('hidden');

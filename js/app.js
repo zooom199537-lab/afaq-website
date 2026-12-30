@@ -69,7 +69,7 @@
     async function ensureCategoryLoaded(cat) {
       if (!cat || __loadedArticleCats.has(cat)) return;
       try {
-        const res = await fetch(`data/cats/${encodeURIComponent(cat)}.json`, { cache: 'default' });
+        const res = await fetch(`data/cats/${encodeURIComponent(cat)}.json?v=40`, { cache: 'no-cache' });
         if (!res.ok) return;
         const items = await res.json();
         if (!Array.isArray(items)) return;
@@ -83,7 +83,7 @@
       window.__articlesLoading = true;
       window.__articlesLoadError = false;
       try {
-        let res = await fetch('data/articles-index.json', { cache: 'default' });
+        let res = await fetch('data/articles-index.json?v=40', { cache: 'no-cache' });
         if (!res.ok) res = await fetch('data/articles.json', { cache: 'default' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
@@ -343,7 +343,7 @@
                 <span class="text-[11px] bg-black/20 px-2 py-0.5 rounded-md font-semibold">#${a.id}</span>
               </div>
               <div class="relative z-10 flex items-center gap-2 text-[11px] text-white/90">
-                <span class="inline-flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> ${a.readTime} د</span>
+                <span class="inline-flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> ${String(a.readTime || '').includes('د') ? a.readTime : a.readTime + ' د'}</span>
                 <span>•</span>
                 <span class="inline-flex items-center gap-1"><i data-lucide="eye" class="w-3 h-3"></i> ${a.views.toLocaleString('en-US')}</span>
               </div>
@@ -3333,6 +3333,7 @@
     const m = el('dailyCheckinModal');
     if (m) m.classList.add('hidden');
   }
+  window.openCheckinModal = openCheckinModal;
   if (el('openCheckinModalBtn')) el('openCheckinModalBtn').addEventListener('click', openCheckinModal);
   if (el('closeCheckinModalBtn')) el('closeCheckinModalBtn').addEventListener('click', closeCheckinModal);
   if (el('skipCheckinModalBtn')) el('skipCheckinModalBtn').addEventListener('click', closeCheckinModal);
@@ -6027,7 +6028,28 @@ function afaqStepChannel(delta) {
 ;/* === script === */
 
 window.loadSectionSocialBar = function() {
-  // Social Bar kept on standalone sub-pages (tv/, anime/, manga/, releases-2027/) only
+
+  // Smart Lazy Adsterra Social Bar: stays OFF homepage main menu, loads once inside any article or inner section
+  window.__afaqSocialBarLoaded = false;
+  window.__afaqLoadSocialBarInner = function() {
+    if (window.__afaqSocialBarLoaded) return;
+    window.__afaqSocialBarLoaded = true;
+    try {
+      var s = document.createElement('script');
+      s.src = 'https://bauval.org/14/a4d606a360d7d07797ae73f662296b55';
+      s.async = true;
+      s.setAttribute('data-cfasync', 'false');
+      document.body.appendChild(s);
+    } catch (e) {}
+  };
+  document.addEventListener('click', function(ev) {
+    if (window.__afaqSocialBarLoaded) return;
+    var trigger = ev.target && ev.target.closest && ev.target.closest('[data-open], [data-mode]:not([data-mode="home"]), #bentoGamesBtn, #bentoLoveBtn, #bentoCountdownBtn, #bentoReleasesBtn, #gamesModeBtn, #booksModeBtn, #animeModeBtn, #quranModeBtn, #hadithModeBtn, #newsModeBtn, #tvModeBtn');
+    if (trigger) {
+      setTimeout(function(){ window.__afaqLoadSocialBarInner(); }, 1800);
+    }
+  });
+
   // so floating popups never bleed onto the main homepage/header.
   return;
 };

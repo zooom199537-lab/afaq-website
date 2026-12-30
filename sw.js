@@ -1,4 +1,4 @@
-const CACHE_NAME = 'afaq-pwa-v39';
+const CACHE_NAME = 'afaq-pwa-v40';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -41,7 +41,6 @@ self.addEventListener('fetch', (event) => {
     url.pathname.startsWith('/css/') ||
     url.pathname.startsWith('/js/') ||
     url.pathname.startsWith('/images/') ||
-    url.pathname.startsWith('/data/') ||
     url.pathname.endsWith('.webp') ||
     url.pathname.endsWith('.png') ||
     url.pathname.endsWith('.jpg');

@@ -133,6 +133,7 @@
                 const fresh = liveArts.filter(x => !existing.has(x.id));
                 if (fresh.length) {
                   BASE_ARTICLES = fresh.concat(BASE_ARTICLES);
+                  if (typeof rebuildArticles === 'function') rebuildArticles();
                   if (typeof renderAll === 'function') renderAll();
                 }
               }
@@ -151,7 +152,7 @@
         if (typeof renderAll === 'function') renderAll();
       }
     }
-    setTimeout(loadExternalArticles, 0);
+    try { loadExternalArticles(); } catch (e) { setTimeout(loadExternalArticles, 50); }
 
     // Ephemeral UI state
     let activeCategory = 'all';

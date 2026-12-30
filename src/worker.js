@@ -50,6 +50,22 @@ async function ensureArticlesTable(env) {
   `).run();
 }
 
+
+async function ensureViewsTable(env) {
+  await env.DB.prepare(
+    `CREATE TABLE IF NOT EXISTS page_views (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      path TEXT NOT NULL,
+      country TEXT DEFAULT 'XX',
+      referrer TEXT DEFAULT 'direct',
+      visitor_hash TEXT NOT NULL,
+      day TEXT NOT NULL,
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    )`
+  ).run();
+  await env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_pv_day ON page_views(day)`).run();
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -94,7 +110,7 @@ export default {
         while ((m = entryRegex.exec(xml)) !== null && items.length < 25) {
           const block = m[1];
           const pick = (tag) => {
-            const r = new RegExp('<' + tag + '\b[^>]*>([\s\S]*?)<\/' + tag + '>', 'i');
+            const r = new RegExp('<' + tag + '\\b[^>]*>([\\s\\S]*?)<\\/' + tag + '>', 'i');
             const hit = r.exec(block);
             if (!hit) return '';
             return hit[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, '').trim();
@@ -167,6 +183,42 @@ export default {
       if (path === '/api/admin/me' && request.method === 'GET') {
         return Response.json({ ok: true, email: auth.email, method: auth.method });
       }
+
+      // 3a-2. Visitor analytics stats (D1 page_views, protected by Cloudflare Access)
+      if (path === '/api/admin/stats' && request.method === 'GET') {
+        try {
+          await ensureViewsTable(env);
+          const today = new Date().toISOString().slice(0, 10);
+          const d7 = new Date(Date.now() - 6 * 86400000).toISOString().slice(0, 10);
+
+          const [tRow, wRow, aRow, topPages, topCountries, topRefs, daily] = await Promise.all([
+            env.DB.prepare('SELECT COUNT(*) AS views, COUNT(DISTINCT visitor_hash) AS visitors FROM page_views WHERE day = ?').bind(today).first(),
+            env.DB.prepare('SELECT COUNT(*) AS views, COUNT(DISTINCT visitor_hash) AS visitors FROM page_views WHERE day >= ?').bind(d7).first(),
+            env.DB.prepare('SELECT COUNT(*) AS views FROM page_views').first(),
+            env.DB.prepare('SELECT path, COUNT(*) AS views FROM page_views WHERE day >= ? GROUP BY path ORDER BY views DESC LIMIT 10').bind(d7).all(),
+            env.DB.prepare('SELECT country, COUNT(*) AS views FROM page_views WHERE day >= ? GROUP BY country ORDER BY views DESC LIMIT 10').bind(d7).all(),
+            env.DB.prepare('SELECT referrer, COUNT(*) AS views FROM page_views WHERE day >= ? GROUP BY referrer ORDER BY views DESC LIMIT 10').bind(d7).all(),
+            env.DB.prepare('SELECT day, COUNT(*) AS views, COUNT(DISTINCT visitor_hash) AS visitors FROM page_views WHERE day >= ? GROUP BY day ORDER BY day DESC').bind(d7).all(),
+          ]);
+
+          return Response.json({
+            ok: true,
+            today,
+            today_views: (tRow && tRow.views) || 0,
+            today_visitors: (tRow && tRow.visitors) || 0,
+            week_views: (wRow && wRow.views) || 0,
+            week_visitors: (wRow && wRow.visitors) || 0,
+            total_views: (aRow && aRow.views) || 0,
+            top_pages: (topPages && topPages.results) || [],
+            top_countries: (topCountries && topCountries.results) || [],
+            top_referrers: (topRefs && topRefs.results) || [],
+            daily_7d: (daily && daily.results) || [],
+          });
+        } catch (err) {
+          return Response.json({ ok: false, error: 'Stats DB error' }, { status: 500 });
+        }
+      }
+
 
       // 3b. List ALL articles (published + drafts)
       if (path === '/api/admin/articles' && request.method === 'GET') {
@@ -303,6 +355,45 @@ export default {
         return new Response('1', { status: 200 });
       } catch (e) {
         return new Response('0', { status: 500 });
+      }
+    }
+
+
+    // 4b. Lightweight privacy-friendly D1 page view tracker (no raw IPs, bot-filtered)
+    if (path === '/api/track' && request.method === 'POST') {
+      try {
+        const ua = (request.headers.get('User-Agent') || '').toLowerCase();
+        if (/bot|spider|crawl|headless|slurp|lighthouse|pingdom|uptime/i.test(ua)) {
+          return new Response(null, { status: 204 });
+        }
+        let payload = {};
+        try { payload = await request.json(); } catch (e) {}
+        let p = String(payload.path || '/').slice(0, 120);
+        if (!p.startsWith('/')) p = '/' + p;
+        if (p.startsWith('/admin') || p.startsWith('/api')) {
+          return new Response(null, { status: 204 });
+        }
+        const rawRef = String(payload.ref || '').trim();
+        let ref = 'direct';
+        if (rawRef) {
+          try {
+            const h = new URL(rawRef).hostname.replace(/^www\./, '').toLowerCase();
+            ref = (h && h !== 'ffaa1.com') ? h.slice(0, 60) : 'internal';
+          } catch (e) { ref = 'direct'; }
+        }
+        const country = ((request.cf && request.cf.country) || 'XX').toUpperCase().slice(0, 4);
+        const day = new Date().toISOString().slice(0, 10);
+        const ip = request.headers.get('CF-Connecting-IP') || '0.0.0.0';
+        const hashBuf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip + '|' + ua.slice(0, 80) + '|' + day));
+        const vHash = [...new Uint8Array(hashBuf)].slice(0, 8).map(b => b.toString(16).padStart(2, '0')).join('');
+
+        await ensureViewsTable(env);
+        await env.DB.prepare(
+          'INSERT INTO page_views (path, country, referrer, visitor_hash, day) VALUES (?, ?, ?, ?, ?)'
+        ).bind(p, country, ref, vHash, day).run();
+        return new Response(null, { status: 204 });
+      } catch (e) {
+        return new Response(null, { status: 204 });
       }
     }
 

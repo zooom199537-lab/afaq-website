@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل المبتدئين لفهم HTML وCSS وJavaScript في 5 دقائق | موسوعة آفاق</title>
+  <meta name="description" content="كيف تعمل صفحات الويب معاً؟ تشبيه بسيط يجعل دخول عالم البرمجة ممتعاً وواضحاً." />
+  <meta name="dmca-site-verification" content="Zzl4YThYT0dvL1NJbVR2NUNxL1BpZjJQdzFXNzNWOElWanNrOXlmZHpkYUFGemxPcmpZUTlJbm8vZzl6OEdXZQ2" />
+  <link rel="canonical" href="https://ffaa1.com/articles/1198.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="دليل المبتدئين لفهم HTML وCSS وJavaScript في 5 دقائق" />
+  <meta property="og:description" content="كيف تعمل صفحات الويب معاً؟ تشبيه بسيط يجعل دخول عالم البرمجة ممتعاً وواضحاً." />
+  <meta property="og:url" content="https://ffaa1.com/articles/1198.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#475569; --accent:#0f4c5c; --gold:#d97706; --border:#e2e8f0; }
+    body.dark-mode { --bg:#07131a; --card:#0d212c; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --gold:#facc15; --border:#1e3a4a; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Cairo',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.9; transition:background .25s,color .25s; }
+    #readProg { position:fixed; top:0; right:0; height:4px; width:0; background:linear-gradient(90deg,#f59e0b,#10b981); z-index:999; transition:width .1s; }
+    .wrap { max-width:800px; margin:0 auto; padding:20px 16px 60px; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px; flex-wrap:wrap; }
+    .back-link { text-decoration:none; color:var(--accent); font-weight:800; font-size:14px; }
+    .badge { background:rgba(15,76,92,0.12); color:var(--accent); padding:4px 12px; border-radius:999px; font-size:12px; font-weight:800; }
+    body.dark-mode .badge { background:rgba(56,189,248,0.18); }
+    article { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:26px 22px; box-shadow:0 10px 30px rgba(15,23,42,0.06); }
+    h1 { margin:0 0 10px; font-size:clamp(22px,4vw,30px); line-height:1.45; color:var(--text); }
+    .meta { color:var(--muted); font-size:13px; margin-bottom:16px; display:flex; flex-wrap:wrap; gap:12px; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 22px; padding:12px; background:rgba(15,76,92,0.06); border:1px solid var(--border); border-radius:14px; }
+    .tb-btn { border:1px solid var(--border); background:var(--card); color:var(--text); font-family:inherit; font-weight:700; font-size:12.5px; padding:7px 12px; border-radius:10px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:5px; }
+    .tb-btn.wa { background:#16a34a; color:#fff; border-color:#15803d; }
+    .summary { background:rgba(245,158,11,0.12); border-right:4px solid var(--gold); padding:12px 14px; border-radius:10px; font-weight:600; margin-bottom:20px; color:var(--text); }
+    h2 { color:var(--accent); font-size:20px; margin-top:24px; }
+    p { margin:0 0 14px; font-size:16px; }
+    .cta-box { margin-top:28px; padding:18px; border-radius:16px; background:linear-gradient(135deg,#0f4c5c,#092c38); color:#fff; text-align:center; }
+    .cta-links { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:12px; }
+    .cta-links a { background:#facc15; color:#0f172a; text-decoration:none; font-weight:800; font-size:13.5px; padding:8px 16px; border-radius:10px; }
+    .cta-links a.alt { background:rgba(255,255,255,0.16); color:#fff; }
+  </style>
+</head>
+<body>
+  <div id="readProg"></div>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back-link" href="/">← العودة إلى موسوعة آفاق</a>
+      <span class="badge">programming</span>
+    </div>
+    <article>
+      <h1>دليل المبتدئين لفهم HTML وCSS وJavaScript في 5 دقائق</h1>
+      <div class="meta">
+        <span>✍️ موسوعة آفاق</span>
+        <span>📅 2026-12-30</span>
+        <span>⏱️ وقت القراءة: 5 دقائق</span>
+      </div>
+      <div class="toolbar">
+        <button type="button" class="tb-btn" id="ttsBtn">🔊 استمع للمقال</button>
+        <button type="button" class="tb-btn" id="saveBtn">🔖 حفظ المقال</button>
+        <button type="button" class="tb-btn" id="darkBtn">🌙 وضع ليلي</button>
+        <a class="tb-btn wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%A8%D8%AA%D8%AF%D8%A6%D9%8A%D9%86%20%D9%84%D9%81%D9%87%D9%85%20HTML%20%D9%88CSS%20%D9%88JavaScript%20%D9%81%D9%8A%205%20%D8%AF%D9%82%D8%A7%D8%A6%D9%82%0Ahttps%3A//ffaa1.com/articles/1198.html">📲 مشاركة واتساب</a>
+      </div>
+      <div class="summary">كيف تعمل صفحات الويب معاً؟ تشبيه بسيط يجعل دخول عالم البرمجة ممتعاً وواضحاً.</div>
+      <div id="artBody"><h2>الأدوار الثلاثة الأساسية</h2><p>تُشكّل <strong>HTML</strong> هيكل الصفحة والنصوص، وتضيف <strong>CSS</strong> الألوان والخطوط والتنسيق، بينما تمنح <strong>JavaScript</strong> التفاعل والحركة والمنطق.</p><h2>من أين تبدأ؟</h2><p>ابدأ ببناء صفحة تعريفية شخصية صغيرة، ثم جرّب إضافة زر يغيّر اللون أو عدّاد بسيط لتفهم التفاعل عملياً.</p></div>
+      <div class="cta-box">
+        <div style="font-weight:900;font-size:16px;">اكتشف المزيد في موسوعة آفاق</div>
+        <div class="cta-links">
+          <a href="/">الصفحة الرئيسية</a>
+          <a class="alt" href="/tv/">قنوات التلفزيون المباشر</a>
+          <a class="alt" href="/ramadan/">رمضان والأوقات</a>
+          <a href="/rewards/">مركز المكافآت</a>
+        </div>
+      </div>
+    </article>
+  </div>
+  <script>
+    (function(){
+      var bar = document.getElementById('readProg');
+      window.addEventListener('scroll', function(){
+        var h = document.documentElement;
+        var pct = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
+        if (bar) bar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+      });
+      var darkBtn = document.getElementById('darkBtn');
+      if (localStorage.getItem('afaq_art_dark') === '1') document.body.classList.add('dark-mode');
+      if (darkBtn) darkBtn.onclick = function(){
+        document.body.classList.toggle('dark-mode');
+        localStorage.setItem('afaq_art_dark', document.body.classList.contains('dark-mode') ? '1' : '0');
+      };
+      var aid = '1198';
+      var saveKey = 'afaq_saved_articles';
+      var saveBtn = document.getElementById('saveBtn');
+      function isSaved(){
+        try { return JSON.parse(localStorage.getItem(saveKey) || '[]').indexOf(aid) >= 0; } catch(e) { return false; }
+      }
+      function updSave(){ if (saveBtn) saveBtn.textContent = isSaved() ? '✅ محفوظ' : '🔖 حفظ المقال'; }
+      updSave();
+      if (saveBtn) saveBtn.onclick = function(){
+        var arr = [];
+        try { arr = JSON.parse(localStorage.getItem(saveKey) || '[]'); } catch(e) {}
+        var i = arr.indexOf(aid);
+        if (i >= 0) arr.splice(i, 1); else arr.push(aid);
+        try { localStorage.setItem(saveKey, JSON.stringify(arr)); } catch(e) {}
+        updSave();
+      };
+      var ttsBtn = document.getElementById('ttsBtn');
+      var speaking = false;
+      if (ttsBtn) ttsBtn.onclick = function(){
+        if (!('speechSynthesis' in window)) { alert('المتصفح لا يدعم القراءة الصوتية.'); return; }
+        if (speaking) { window.speechSynthesis.cancel(); speaking = false; ttsBtn.textContent = '🔊 استمع للمقال'; return; }
+        var bodyTxt = (document.getElementById('artBody') || {}).innerText || '';
+        var u = new SpeechSynthesisUtterance(document.querySelector('h1').innerText + '. ' + bodyTxt);
+        u.lang = 'ar-SA';
+        u.rate = 0.98;
+        u.onend = function(){ speaking = false; ttsBtn.textContent = '🔊 استمع للمقال'; };
+        u.onerror = function(){ speaking = false; ttsBtn.textContent = '🔊 استمع للمقال'; };
+        speaking = true;
+        ttsBtn.textContent = '⏹ إيقاف القراءة';
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(u);
+      };
+    })();
+  </script>
+  <script data-cfasync="false">setTimeout(function(){var s=document.createElement('script');s.src='https://abscloud.org/1/b2f88a5d46cbe58d28bfef5d7a13a419';s.async=true;s.setAttribute('data-cfasync','false');document.body.appendChild(s);},5000);</script>
+</body>
+</html>

@@ -616,7 +616,7 @@
       el('pagination').classList.add('hidden');
       if (el('homeAdSlot')) el('homeAdSlot').classList.add('hidden');
       el('readerView').classList.remove('hidden');
-      window.scrollTo(0, 0);
+      setTimeout(() => { const rh = el('readerHero') || el('readerView'); if (rh) rh.scrollIntoView({ behavior: 'auto', block: 'start' }); }, 30);
       mountAdSlot('article');
 
       el('readerHero').className = `p-6 sm:p-10 text-white relative bg-gradient-to-br ${c.grad}`;
@@ -735,7 +735,7 @@
         btn.addEventListener('click', () => requestOpenArticle(Number(btn.dataset.rel)));
       });
 
-      window.scrollTo(0, 0);
+      (el('readerView') && !el('readerView').classList.contains('hidden') ? el('readerView').scrollIntoView({ behavior: 'auto', block: 'start' }) : window.scrollTo(0, 0));
       if (window.lucide) lucide.createIcons();
     }
 
@@ -750,7 +750,7 @@
       mountAdSlot('home');
       el('readingProgress').style.width = '0%';
       renderAll();
-      window.scrollTo(0, 0);
+      (el('readerView') && !el('readerView').classList.contains('hidden') ? el('readerView').scrollIntoView({ behavior: 'auto', block: 'start' }) : window.scrollTo(0, 0));
     }
 
     function openDashboard() { return;
@@ -1680,9 +1680,9 @@
     }
     el('quickIncomeTab').addEventListener('click', () => runWithAdGate('قسم الربح من الإنترنت (20 مقالاً)', jumpToOnlineIncome));
     el('bentoIncomeBtn').addEventListener('click', () => runWithAdGate('قسم الربح من الإنترنت (20 مقالاً)', jumpToOnlineIncome));
-    el('bentoGamesBtn').addEventListener('click', () => runWithAdGate('صالة الألعاب الفورية (100 لعبة)', () => { switchMainMode('games'); window.scrollTo(0, 0); }));
-    el('bentoLoveBtn').addEventListener('click', () => runWithAdGate('مقياس نسبة الحب بين شخصين', () => { switchMainMode('love'); window.scrollTo(0, 0); }));
-    el('bentoCountdownBtn').addEventListener('click', () => runWithAdGate('العد التنازلي لرمضان والأعياد 2027', () => { switchMainMode('countdown'); window.scrollTo(0, 0); }));
+    el('bentoGamesBtn').addEventListener('click', () => runWithAdGate('صالة الألعاب الفورية (100 لعبة)', () => { switchMainMode('games'); setTimeout(() => { const _s = el('gamesSection'); if (_s) _s.scrollIntoView({ behavior: 'auto', block: 'start' }); }, 40); }));
+    el('bentoLoveBtn').addEventListener('click', () => runWithAdGate('مقياس نسبة الحب بين شخصين', () => { switchMainMode('love'); setTimeout(() => { const _s = el('loveSection'); if (_s) _s.scrollIntoView({ behavior: 'auto', block: 'start' }); }, 40); }));
+    el('bentoCountdownBtn').addEventListener('click', () => runWithAdGate('العد التنازلي لرمضان والأعياد 2027', () => { switchMainMode('countdown'); setTimeout(() => { const _s = el('countdownSection'); if (_s) _s.scrollIntoView({ behavior: 'auto', block: 'start' }); }, 40); }));
 
 
     // Discreet owner-only access (3 clicks on footer copyright OR Ctrl+Shift+A)
@@ -5640,7 +5640,7 @@
       if (typeof currentArticleId !== 'undefined' && currentArticleId && typeof showHome === 'function') showHome();
       if (typeof switchMainMode === 'function') switchMainMode('articles');
     } catch (_) {}
-    window.scrollTo(0, 0);
+    (el('readerView') && !el('readerView').classList.contains('hidden') ? el('readerView').scrollIntoView({ behavior: 'auto', block: 'start' }) : window.scrollTo(0, 0));
   });
   window.addEventListener('scroll', updateVis, { passive: true });
   document.addEventListener('click', () => setTimeout(updateVis, 80));
@@ -6016,7 +6016,7 @@ function afaqStepChannel(delta) {
     if (typeof switchMainMode === 'function') switchMainMode('articles');
     const cc = document.getElementById('catalogControls');
     if (cc) cc.classList.remove('hidden');
-    window.scrollTo(0, 0);
+    (el('readerView') && !el('readerView').classList.contains('hidden') ? el('readerView').scrollIntoView({ behavior: 'auto', block: 'start' }) : window.scrollTo(0, 0));
   });
   if (refreshListBtn) refreshListBtn.addEventListener('click', () => loadCountryChannels(activeCountry, true));
   if (searchInp) searchInp.addEventListener('input', renderChannels);
@@ -6088,11 +6088,11 @@ window.loadSectionSocialBar = function() {
   if (bnHome) bnHome.addEventListener('click', () => {
     setBnActive('bnHomeBtn');
     collapseHomeContent();
-    window.scrollTo(0, 0);
+    (el('readerView') && !el('readerView').classList.contains('hidden') ? el('readerView').scrollIntoView({ behavior: 'auto', block: 'start' }) : window.scrollTo(0, 0));
   });
   if (bnSearch) bnSearch.addEventListener('click', () => {
     setBnActive('bnSearchBtn');
-    window.scrollTo(0, 0);
+    (el('readerView') && !el('readerView').classList.contains('hidden') ? el('readerView').scrollIntoView({ behavior: 'auto', block: 'start' }) : window.scrollTo(0, 0));
     setTimeout(() => {
       const inp = (window.innerWidth < 768 ? document.getElementById('searchInputMobile') : document.getElementById('searchInput')) || document.getElementById('searchInputMobile') || document.getElementById('searchInput');
       if (inp) { inp.focus(); inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
@@ -6938,7 +6938,7 @@ window.afaqQuickShare = function(title, url) {
   if (btnBack) btnBack.addEventListener('click', () => {
     sec.classList.add('hidden');
     if (timer) { clearInterval(timer); timer = null; }
-    window.scrollTo(0, 0);
+    (el('readerView') && !el('readerView').classList.contains('hidden') ? el('readerView').scrollIntoView({ behavior: 'auto', block: 'start' }) : window.scrollTo(0, 0));
   });
   sec.querySelectorAll('.rel-tab-btn').forEach(b => {
     b.addEventListener('click', () => {

@@ -1862,7 +1862,7 @@
           </div>
           <div class="flex items-center gap-3 shrink-0">
             <div class="px-4 py-2.5 rounded-2xl bg-white/10 text-center">
-              <div class="text-2xl font-extrabold text-[#f7dca0]">300</div>
+              <div class="text-2xl font-extrabold text-[#f7dca0]">3,628</div>
               <div class="text-[11px] text-slate-200">لعبة جاهزة</div>
             </div>
             <div class="px-4 py-2.5 rounded-2xl bg-white/10 text-center">
@@ -1877,6 +1877,9 @@
       <div class="flex flex-wrap items-center gap-2 bg-white/85 dark:bg-[#132329]/85 p-2 rounded-2xl border border-[#e4dacb] dark:border-slate-800 shadow-sm">
         <button id="gmGamesTabBtn" type="button" class="flex-1 min-w-[170px] px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition bg-gradient-to-l from-purple-700 to-indigo-600 text-white shadow">
           🔥 ألعاب حديثة (200 لعبة عالمية)
+        </button>
+        <button id="pgGamesTabBtn" type="button" class="flex-1 min-w-[170px] px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-amber-600 hover:text-white">
+          ⭐ أشهر الألعاب (3,328 لعبة)
         </button>
         <button id="localGamesTabBtn" type="button" class="flex-1 min-w-[170px] px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-[#0f4c5c] hover:text-white">
           📁 ألعاب كلاسيكية (100 بدون نت)
@@ -1905,6 +1908,28 @@
         <div id="gmStatusBox" class="hidden text-center py-8 px-4 rounded-2xl bg-white dark:bg-[#132329] border border-[#e4dacb] dark:border-slate-800 text-sm font-bold text-slate-600 dark:text-slate-300"></div>
         <div id="gmGamesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3"></div>
       </div>
+      <div id="pgGamesWrap" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 rounded-2xl px-4 py-2.5">
+          <div class="text-xs sm:text-sm font-bold text-amber-900 dark:text-amber-200">
+            ⭐ قسم <strong>أشهر الألعاب</strong> (3,328 لعبة Playgama مجانية بدون تحميل)
+          </div>
+          <a href="popular-games/" class="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white transition">فهرس جوجل (100 لعبة مميزة) ↗</a>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div id="pgFilterPills" class="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-1"></div>
+          <div class="relative w-full sm:w-64">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="pgSearchInput" type="search" placeholder="ابحث في 3,328 لعبة..." class="w-full pr-9 pl-3 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-[#132329] border border-[#e4dacb] dark:border-slate-700" />
+          </div>
+        </div>
+        <div id="pgStatusBox" class="hidden text-center py-8 px-4 rounded-2xl bg-white dark:bg-[#132329] border border-[#e4dacb] dark:border-slate-800 text-sm font-bold text-slate-600 dark:text-slate-300"></div>
+        <div id="pgCountLine" class="text-xs font-bold text-slate-500 dark:text-slate-400"></div>
+        <div id="pgGamesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3"></div>
+        <div class="text-center pt-2">
+          <button id="pgLoadMoreBtn" type="button" class="hidden px-6 py-2.5 rounded-xl bg-gradient-to-l from-amber-600 to-orange-500 hover:opacity-95 text-white font-extrabold text-sm shadow transition">عرض المزيد من الألعاب</button>
+        </div>
+      </div>
+
     </section>
 
     <!-- LIVE MARKETS & PRICES SECTION -->
@@ -2477,7 +2502,7 @@
         <button id="ownerSecretFooterBtn" type="button" class="hover:text-[#c8963e] transition">© <span class="afaq-year">2027</span> موسوعة آفاق — جميع الحقوق محفوظة. يُمنع إعادة نشر المحتوى دون إذن.</button>
       </div>
     </div>
-    <div class="text-center pb-4 text-xs"><a href="articles/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">فهرس المقالات (1,202)</a> • <a href="books/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">مكتبة الكتب (100)</a> • <a href="games/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">فهرس الألعاب (200)</a> • <a href="anime/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">دليل الأنمي (50)</a> • <a href="manga/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">دليل المانغا (50)</a> • <a href="releases-2027/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">إصدارات 2027</a> • <a href="tv/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">قنوات التلفزيون (19)</a></div>
+    <div class="text-center pb-4 text-xs"><a href="articles/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">فهرس المقالات (1,202)</a> • <a href="books/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">مكتبة الكتب (100)</a> • <a href="games/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">فهرس الألعاب (200)</a> • <a href="popular-games/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">أشهر الألعاب</a> • <a href="anime/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">دليل الأنمي (50)</a> • <a href="manga/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">دليل المانغا (50)</a> • <a href="releases-2027/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">إصدارات 2027</a> • <a href="tv/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">قنوات التلفزيون (19)</a></div>
     <div class="flex justify-center pb-5">
       <a href="//www.dmca.com/Protection/Status.aspx?ID=4899a885-0f42-422a-9ec5-8a20faddab6f" title="DMCA.com Protection Status" class="dmca-badge" target="_blank" rel="noopener noreferrer"><img src="https://images.dmca.com/Badges/dmca_protected_sml_120n.png?ID=4899a885-0f42-422a-9ec5-8a20faddab6f" width="121" height="24" loading="lazy" decoding="async" alt="DMCA.com Protection Status" style="height:24px;width:auto;border-radius:4px;" /></a>
       <script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js" defer></script>

@@ -7210,3 +7210,212 @@ window.afaqQuickShare = function(title, url) {
   });
 
 
+
+
+/* ===== Afaq v44: Playgama "أشهر الألعاب" Section (3,328 Games) ===== */
+(function initAfaqPopularGames() {
+  function setup() {
+    const pgBtn = document.getElementById('pgGamesTabBtn');
+    const gmBtn = document.getElementById('gmGamesTabBtn');
+    const localBtn = document.getElementById('localGamesTabBtn');
+    const pgWrap = document.getElementById('pgGamesWrap');
+    const gmWrap = document.getElementById('gmGamesWrap');
+    const localWrap = document.getElementById('localGamesWrap');
+    const pgGrid = document.getElementById('pgGamesGrid');
+    const pgPills = document.getElementById('pgFilterPills');
+    const pgStatus = document.getElementById('pgStatusBox');
+    const pgSearch = document.getElementById('pgSearchInput');
+    const pgCount = document.getElementById('pgCountLine');
+    const pgMore = document.getElementById('pgLoadMoreBtn');
+
+    const modal = document.getElementById('gmPlayerModal');
+    const iframe = document.getElementById('gmGameIframe');
+    const pTitle = document.getElementById('gmPlayerTitle');
+    const pCat = document.getElementById('gmPlayerCat');
+    const pExt = document.getElementById('gmOpenExternalLink');
+
+    if (!pgBtn || !pgWrap || !pgGrid) return;
+
+    let allGames = [];
+    let filtered = [];
+    let loaded = false;
+    let loading = false;
+    let activeCat = 'ALL';
+    let query = '';
+    let shown = 0;
+    const PAGE = 48;
+
+    const CATS = [
+      ['ALL', 'الكل'],
+      ['AR', '🇸🇦 عربي'],
+      ['TR', '🇹🇷 تركي'],
+      ['3d', '3D'],
+      ['action', 'أكشن'],
+      ['arcade', 'أركيد'],
+      ['puzzle', 'ألغاز'],
+      ['adventure', 'مغامرة'],
+      ['simulation', 'محاكاة'],
+      ['shooting', 'تصويب'],
+      ['driving', 'قيادة'],
+      ['obby', 'أوبي'],
+      ['matching', 'مطابقة'],
+      ['skill', 'مهارة'],
+      ['brain', 'ذكاء'],
+    ];
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function setBtnStyle(btn, active, activeCls) {
+      if (!btn) return;
+      if (active) {
+        btn.className = 'flex-1 min-w-[170px] px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition shadow ' + activeCls;
+      } else {
+        btn.className = 'flex-1 min-w-[170px] px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-amber-600 hover:text-white';
+      }
+    }
+
+    function showPg() {
+      if (gmWrap) gmWrap.classList.add('hidden');
+      if (localWrap) localWrap.classList.add('hidden');
+      pgWrap.classList.remove('hidden');
+      setBtnStyle(pgBtn, true, 'bg-gradient-to-l from-amber-600 to-orange-500 text-white');
+      setBtnStyle(gmBtn, false, '');
+      setBtnStyle(localBtn, false, '');
+      if (!loaded && !loading) loadData();
+    }
+
+    function hidePg() {
+      pgWrap.classList.add('hidden');
+      setBtnStyle(pgBtn, false, '');
+    }
+
+    pgBtn.addEventListener('click', showPg);
+    if (gmBtn) gmBtn.addEventListener('click', hidePg);
+    if (localBtn) localBtn.addEventListener('click', hidePg);
+
+    function setStatus(msg, show) {
+      if (!pgStatus) return;
+      pgStatus.innerHTML = msg;
+      pgStatus.classList.toggle('hidden', !show);
+    }
+
+    function loadData() {
+      loading = true;
+      setStatus('⏳ جاري تحميل أشهر الألعاب (3,328 لعبة)...', true);
+      fetch('data/pg-games.json')
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(data => {
+          allGames = Array.isArray(data) ? data : [];
+          loaded = true;
+          loading = false;
+          setStatus('', false);
+          renderPills();
+          applyFilter();
+        })
+        .catch(() => {
+          loading = false;
+          setStatus('تعذّر تحميل ملف أشهر الألعاب. <button id="pgRetryBtn" type="button" class="mt-2 inline-block px-4 py-1.5 rounded-xl bg-amber-600 text-white text-xs font-extrabold">إعادة المحاولة</button>', true);
+          const rb = document.getElementById('pgRetryBtn');
+          if (rb) rb.addEventListener('click', loadData);
+        });
+    }
+
+    function renderPills() {
+      if (!pgPills) return;
+      pgPills.innerHTML = CATS.map(([id, label]) => {
+        const active = id === activeCat;
+        return '<button type="button" data-pgcat="' + esc(id) + '" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold border transition ' +
+          (active ? 'bg-amber-600 text-white border-amber-600 shadow-sm' : 'bg-white dark:bg-[#132329] text-slate-700 dark:text-slate-200 border-[#e4dacb] dark:border-slate-700 hover:border-amber-500') +
+          '">' + esc(label) + '</button>';
+      }).join('');
+      pgPills.querySelectorAll('[data-pgcat]').forEach(b => {
+        b.addEventListener('click', () => {
+          activeCat = b.getAttribute('data-pgcat') || 'ALL';
+          renderPills();
+          applyFilter();
+        });
+      });
+    }
+
+    function applyFilter() {
+      const q = query.trim().toLowerCase();
+      filtered = allGames.filter(g => {
+        let catOk = true;
+        if (activeCat === 'AR') catOk = Array.isArray(g.l) && g.l.includes('ar');
+        else if (activeCat === 'TR') catOk = Array.isArray(g.l) && g.l.includes('tr');
+        else if (activeCat !== 'ALL') catOk = Array.isArray(g.g) && g.g.includes(activeCat);
+        const qOk = !q || String(g.t || '').toLowerCase().includes(q) || String(g.d || '').toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+      shown = 0;
+      pgGrid.innerHTML = '';
+      if (pgCount) pgCount.textContent = 'عدد النتائج: ' + filtered.length.toLocaleString('en-US') + ' لعبة';
+      if (!filtered.length) {
+        pgGrid.innerHTML = '<div class="col-span-full text-center py-8 text-sm font-bold text-slate-500">لا توجد ألعاب مطابقة لبحثك.</div>';
+        if (pgMore) pgMore.classList.add('hidden');
+        return;
+      }
+      renderMore();
+    }
+
+    function renderMore() {
+      const slice = filtered.slice(shown, shown + PAGE);
+      const frag = document.createElement('div');
+      frag.innerHTML = slice.map((g, k) => {
+        const idx = shown + k;
+        const badge = (g.l && g.l.includes('ar')) ? '🇸🇦 عربي' : ((g.g && g.g[0]) ? g.g[0] : 'Playgama');
+        const seoLink = g.p ? ('<a href="popular-games/' + esc(g.s) + '.html" class="text-[10px] font-bold text-amber-600 dark:text-amber-400 hover:underline mt-1 inline-block" onclick="event.stopPropagation()">صفحة مستقلة ↗</a>') : '';
+        return '<div class="group rounded-2xl overflow-hidden bg-white dark:bg-[#132329] border border-[#e4dacb] dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition flex flex-col">' +
+          '<button type="button" data-pg-idx="' + idx + '" class="text-right flex-1 flex flex-col">' +
+            '<div class="relative w-full aspect-[4/3] bg-slate-200 dark:bg-slate-800 overflow-hidden">' +
+              '<img src="' + esc(g.m) + '" alt="' + esc(g.t) + '" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.style.opacity=0.2" />' +
+              '<span class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full bg-black/65 text-[#f7dca0] text-[10px] font-bold">' + esc(badge) + '</span>' +
+            '</div>' +
+            '<div class="p-2.5 flex-1 flex flex-col justify-between">' +
+              '<div class="text-xs font-extrabold text-[#0f4c5c] dark:text-slate-100 line-clamp-2 leading-snug">' + esc(g.t) + '</div>' +
+              seoLink +
+            '</div>' +
+          '</button>' +
+        '</div>';
+      }).join('');
+      while (frag.firstChild) pgGrid.appendChild(frag.firstChild);
+
+      pgGrid.querySelectorAll('[data-pg-idx]').forEach(btn => {
+        if (btn.dataset.bound) return;
+        btn.dataset.bound = '1';
+        btn.addEventListener('click', () => {
+          const g = filtered[Number(btn.getAttribute('data-pg-idx'))];
+          if (!g || !modal || !iframe) return;
+          if (pTitle) pTitle.textContent = g.t || 'لعبة';
+          if (pCat) pCat.textContent = 'أشهر الألعاب • ' + ((g.g && g.g[0]) ? g.g[0] : 'Playgama');
+          if (pExt) pExt.href = g.u;
+          iframe.src = g.u;
+          modal.classList.remove('hidden');
+        });
+      });
+
+      shown += slice.length;
+      if (pgMore) pgMore.classList.toggle('hidden', shown >= filtered.length);
+    }
+
+    if (pgMore) pgMore.addEventListener('click', renderMore);
+    if (pgSearch) {
+      let timer = null;
+      pgSearch.addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          query = pgSearch.value || '';
+          if (loaded) applyFilter();
+        }, 180);
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setup);
+  } else {
+    setup();
+  }
+})();

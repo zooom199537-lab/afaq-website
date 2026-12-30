@@ -69,7 +69,7 @@
     async function ensureCategoryLoaded(cat) {
       if (!cat || __loadedArticleCats.has(cat)) return;
       try {
-        const res = await fetch(`data/cats/${encodeURIComponent(cat)}.json?v=42`, { cache: 'no-cache' });
+        const res = await fetch(`data/cats/${encodeURIComponent(cat)}.json?v=43`, { cache: 'no-cache' });
         if (!res.ok) return;
         const items = await res.json();
         if (!Array.isArray(items)) return;
@@ -83,7 +83,7 @@
       window.__articlesLoading = true;
       window.__articlesLoadError = false;
       try {
-        let res = await fetch('data/articles-index.json?v=42', { cache: 'no-cache' });
+        let res = await fetch('data/articles-index.json?v=43', { cache: 'no-cache' });
         if (!res.ok) res = await fetch('data/articles.json', { cache: 'default' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
@@ -3812,7 +3812,7 @@
           }
         } catch (_) {}
         if (msg) {
-          msg.textContent = 'شكراً لاشتراكك في موسوعة آفاق! ❤️ تم تسجيل بريدك بنجاح. تابع القنوات الرسمية بالأسفل ليصلك كل جديد فوراً.';
+          msg.textContent = 'شكراً لاشتراكك في موسوعة آفاق! ❤️ تم تسجيل بريدك بنجاح. تابع صفحتنا على فيسبوك وقناة اليوتيوب بالأسفل ليصلك كل جديد.';
           msg.className = 'p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300/70 text-emerald-800 dark:text-emerald-200 text-xs font-bold text-center';
           msg.classList.remove('hidden');
         }
@@ -5597,13 +5597,51 @@
   if (fsBtn) fsBtn.addEventListener('click', () => toggleGmFs(false));
   if (gmExitFsBtn) gmExitFsBtn.addEventListener('click', () => toggleGmFs(true));
   const gmRotateBtn = document.getElementById('gmRotateBtn');
+  function showGmRotateHint() {
+    let tip = document.getElementById('gmRotateHintOverlay');
+    if (!tip) {
+      tip = document.createElement('div');
+      tip.id = 'gmRotateHintOverlay';
+      tip.setAttribute('dir', 'rtl');
+      tip.style.cssText = 'position:fixed;inset:0;z-index:120;background:rgba(6,19,24,0.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:#fff;';
+      tip.innerHTML = '<div style="font-size:46px;line-height:1;animation:spin 2.2s ease-in-out infinite alternate;">📱↻</div>'
+        + '<div style="font-size:18px;font-weight:900;color:#f7dca0;">اقلب هاتفك بالعرض لتجربة لعب أفضل!</div>'
+        + '<div style="font-size:13px;color:#dbeafe;max-width:300px;line-height:1.6;">إذا لم ينقلب المتصفح تلقائياً، فعّل التدوير التلقائي من شريط الهاتف ثم أدر الشاشة أفقياً.</div>'
+        + '<button type="button" id="gmRotateHintClose" style="margin-top:6px;padding:10px 24px;border-radius:14px;border:none;background:#c8963e;color:#0b1b22;font-weight:900;font-size:14px;cursor:pointer;">فهمت ✓</button>';
+      document.body.appendChild(tip);
+      document.getElementById('gmRotateHintClose').addEventListener('click', () => { tip.style.display = 'none'; });
+      const autoHideOnLand = () => {
+        if (window.innerWidth > window.innerHeight && tip) tip.style.display = 'none';
+      };
+      window.addEventListener('orientationchange', () => setTimeout(autoHideOnLand, 250));
+      window.addEventListener('resize', autoHideOnLand);
+    } else {
+      tip.style.display = 'flex';
+    }
+  }
   if (gmRotateBtn) gmRotateBtn.addEventListener('click', () => {
     const w = document.getElementById('gmIframeWrap');
     if (!w) return;
-    const lockLand = () => { try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} };
-    if (w.requestFullscreen) { w.requestFullscreen().then(lockLand).catch(() => { w.classList.add('gm-pseudo-fs'); lockLand(); }); }
-    else if (w.webkitRequestFullscreen) { try { w.webkitRequestFullscreen(); lockLand(); } catch (e) { w.classList.add('gm-pseudo-fs'); } }
-    else { w.classList.add('gm-pseudo-fs'); lockLand(); }
+    const isPortrait = window.innerHeight >= window.innerWidth;
+    const lockLand = () => {
+      try {
+        if (screen.orientation && screen.orientation.lock) {
+          screen.orientation.lock('landscape').catch(() => { if (isPortrait) showGmRotateHint(); });
+        } else if (isPortrait) {
+          showGmRotateHint();
+        }
+      } catch (e) {
+        if (isPortrait) showGmRotateHint();
+      }
+    };
+    if (w.requestFullscreen) {
+      w.requestFullscreen().then(() => { lockLand(); setTimeout(() => { if (window.innerHeight >= window.innerWidth) showGmRotateHint(); }, 400); }).catch(() => { w.classList.add('gm-pseudo-fs'); showGmRotateHint(); });
+    } else if (w.webkitRequestFullscreen) {
+      try { w.webkitRequestFullscreen(); lockLand(); setTimeout(() => { if (window.innerHeight >= window.innerWidth) showGmRotateHint(); }, 400); } catch (e) { w.classList.add('gm-pseudo-fs'); showGmRotateHint(); }
+    } else {
+      w.classList.add('gm-pseudo-fs');
+      showGmRotateHint();
+    }
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { const w = document.getElementById('gmIframeWrap'); if (w && w.classList.contains('gm-pseudo-fs')) toggleGmFs(true); } });
 })();

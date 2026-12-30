@@ -1,4 +1,4 @@
-const CACHE_NAME = 'afaq-pwa-v42';
+const CACHE_NAME = 'afaq-pwa-v43';
 const STATIC_ASSETS = [
   '/',
   '/index.html',

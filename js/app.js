@@ -650,13 +650,6 @@
           <span class="inline-flex items-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5"></i> ${a.views.toLocaleString('en-US')} قراءة</span>
         </div>
         <div class="flex flex-wrap items-center gap-2 mt-4">
-          <select id="afaqVoiceSel" style="background:#0f2734;color:#fde047;border:1.5px solid #f59e0b;border-radius:10px;padding:6px 10px;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer;outline:none;">
-            <option value="salma" style="background:#0f2734;color:#ffffff;">👩 سلمى (ناعمة)</option>
-            <option value="layla" style="background:#0f2734;color:#ffffff;">👩 ليلى (واضحة)</option>
-            <option value="karim" style="background:#0f2734;color:#ffffff;">👨 كريم (هادئ)</option>
-            <option value="omar" style="background:#0f2734;color:#ffffff;">👨 عمر (عميق)</option>
-          </select>
-          <button type="button" onclick="window.__afaqSpeakReader && window.__afaqSpeakReader(this)" class="px-3.5 py-1.5 rounded-xl bg-amber-400 text-slate-900 font-extrabold text-xs hover:bg-amber-300 transition cursor-pointer">🔊 استمع للمقال</button>
           <a target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent(a.title + '\nhttps://ffaa1.com/articles/' + a.id + '.html')}" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white font-extrabold text-xs hover:bg-emerald-500 transition">📲 مشاركة واتساب</a>
         </div>
       `;
@@ -7162,47 +7155,3 @@ window.afaqQuickShare = function(title, url) {
   });
 
 
-window.__afaqSpeakReader = function(btn) {
-  if (!('speechSynthesis' in window)) { alert('المتصفح لا يدعم القراءة الصوتية.'); return; }
-  if (window.speechSynthesis.speaking) {
-    window.speechSynthesis.cancel();
-    if (btn) btn.textContent = '🔊 استمع للمقال';
-    return;
-  }
-  var sel = document.getElementById('afaqVoiceSel');
-  var preset = (sel && sel.value) || 'salma';
-  var presets = {
-    salma: { gender: 'f', pitch: 1.25, rate: 1.02 },
-    layla: { gender: 'f', pitch: 1.08, rate: 1.12 },
-    karim: { gender: 'm', pitch: 0.84, rate: 0.94 },
-    omar:  { gender: 'm', pitch: 0.65, rate: 0.86 }
-  };
-  var cfg = presets[preset] || presets.salma;
-  var voices = (window.speechSynthesis.getVoices && window.speechSynthesis.getVoices()) || [];
-  var arVoices = voices.filter(function(v){ return (v.lang || '').toLowerCase().indexOf('ar') === 0; });
-  var pool = arVoices.length ? arVoices : voices;
-  function score(v){
-    var n = (v.name || '').toLowerCase();
-    var s = 0;
-    if (/natural|neural|online|google|microsoft/.test(n)) s += 10;
-    if (cfg.gender === 'f' && /salma|zariyah|layla|hoda|naayf|fatima|amira|laila|female|woman|zira|aria|samantha/.test(n)) s += 6;
-    if (cfg.gender === 'm' && /shakir|hamed|tariq|omar|karim|maged|male|man|david|guy|mark/.test(n)) s += 6;
-    return s;
-  }
-  pool.sort(function(a, b){ return score(b) - score(a); });
-  var chosen = pool[0] || null;
-
-  var b = document.getElementById('readerBody');
-  var h = document.querySelector('#readerHero h1');
-  var txt = ((h && h.innerText) || '') + '. ' + ((b && b.innerText) || '');
-  var u = new SpeechSynthesisUtterance(txt.slice(0, 6000));
-  if (chosen) u.voice = chosen;
-  u.lang = (chosen && chosen.lang) || 'ar-SA';
-  u.pitch = cfg.pitch;
-  u.rate = cfg.rate;
-  u.onend = function(){ if (btn) btn.textContent = '🔊 استمع للمقال'; };
-  u.onerror = function(){ if (btn) btn.textContent = '🔊 استمع للمقال'; };
-  if (btn) btn.textContent = '⏹ إيقاف القراءة';
-  window.speechSynthesis.cancel();
-  window.speechSynthesis.speak(u);
-};

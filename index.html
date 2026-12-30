@@ -1302,7 +1302,7 @@
 
       <!-- 4. Two Side-by-Side 3-Color LED Cards (Right: Rewards & Tasks, Left: Visited Countries) -->
       <div class="grid grid-cols-2 gap-2.5 mb-3">
-        <button id="rewardsCornerBtn" type="button" onclick="openRewardsSoonModal()" aria-label="ركن المهام والمكافآت — قريباً">
+        <button id="rewardsCornerBtn" type="button" onclick="location.href='/rewards/'" aria-label="ركن المهام والمكافآت">
           <span class="text-lg sm:text-xl leading-none">🔒 🎁</span>
           <span class="text-xs sm:text-sm font-extrabold leading-tight">ركن المكافآت والمهام</span>
           <span class="text-[10px] font-bold text-amber-200">قريباً</span>
@@ -1724,8 +1724,12 @@
 
       <div>
         <h3 class="text-lg sm:text-xl font-extrabold text-[#0f4c5c] dark:text-white mb-4">العد التنازلي للأعياد والمناسبات القادمة</h3>
-      <div class="mt-5 text-center" id="ramadanSectionCta">
-        <a href="/ramadan/" style="display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:14px;background:linear-gradient(135deg,#059669,#0f4c5c);color:#fff;border:1.5px solid #f59e0b;font-weight:800;font-size:14.5px;text-decoration:none;box-shadow:0 8px 22px rgba(5,150,105,0.28);">🌙 افتح إمساكية رمضان (7 أيام) + دعاء اليوم والمسبحة ←</a>
+      <div id="ramadanSectionCta" class="my-5 p-4 rounded-2xl border border-[#c8963e]/45 bg-gradient-to-l from-[#0f4c5c] to-[#0b313c] text-white flex flex-wrap items-center justify-between gap-3 shadow-md">
+        <div class="text-right">
+          <div class="font-extrabold text-sm sm:text-base text-[#f7dca0]">🌙 إمساكية رمضان وأوقات الصلاة (7 أيام متجددة)</div>
+          <div class="text-xs text-white/80">تحديث تلقائي يومياً + دعاء اليوم والمسبحة التفاعلية</div>
+        </div>
+        <a href="/ramadan/" class="px-4 py-2 rounded-xl bg-[#f59e0b] text-[#0f172a] font-extrabold text-xs sm:text-sm hover:bg-[#fbbf24] transition whitespace-nowrap">افتح الإمساكية ←</a>
       </div>
         <div id="holidaysGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
@@ -2177,7 +2181,7 @@
 
 
     <!-- LIVE WORLDWIDE PRAYER TIMES SECTION -->
-    <section id="prayerSection" class="hidden space-y-6"><div style="text-align:center;margin:10px 0 4px;"><a href="/ramadan/" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:14px;background:linear-gradient(135deg,#0f4c5c,#0b2230);color:#f7dca0;font-weight:800;font-size:13px;text-decoration:none;border:1px solid #c8963e;">🌙 إمساكية رمضان 2027 وأوقات الأذان ←</a></div>
+    <section id="prayerSection" class="hidden space-y-6">
       <div class="rounded-3xl p-6 sm:p-8 bg-gradient-to-l from-[#0b2a34] via-[#0f5c4e] to-[#0f4c5c] text-white border border-[#c8963e]/45 shadow-xl flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div class="space-y-2">
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#c8963e]/25 border border-[#c8963e]/50 text-[#f7dca0] text-xs font-bold">
@@ -3443,7 +3447,7 @@
 </nav>
 
 
-<script src="js/app.js?v=28" defer></script>
+<script src="js/app.js?v=29" defer></script>
 <div id="afaqShareToast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#0f4c5c] text-white text-xs font-extrabold shadow-lg">✓ تم نسخ الرابط</div>
 <!-- New Year 2027 Greeting Card Maker Modal -->
 <div id="nyCardModal" class="hidden" style="position:fixed;inset:0;z-index:90;background:rgba(2,6,23,0.72);display:none;align-items:center;justify-content:center;padding:16px;">

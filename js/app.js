@@ -600,7 +600,7 @@
     function openArticleDirect(id) {
       const a = ARTICLES.find(x => x.id === id);
       if (!a) return;
-      if (a._stub && !a.content && !(a.sections && a.sections.length) && !__loadedArticleCats.has(a.cat)) {
+      if (a._stub && !(Array.isArray(a.body) && a.body.length) && !a.content && !__loadedArticleCats.has(a.cat)) {
         const rb = el('readerBody');
         if (rb) rb.innerHTML = '<div class="py-10 text-center text-sm font-bold opacity-75">جاري تحميل المقال...</div>';
         ensureCategoryLoaded(a.cat).then(() => openArticleDirect(id));
@@ -616,6 +616,7 @@
       el('pagination').classList.add('hidden');
       if (el('homeAdSlot')) el('homeAdSlot').classList.add('hidden');
       el('readerView').classList.remove('hidden');
+      window.scrollTo(0, 0);
       mountAdSlot('article');
 
       el('readerHero').className = `p-6 sm:p-10 text-white relative bg-gradient-to-br ${c.grad}`;
@@ -649,11 +650,11 @@
           <span class="inline-flex items-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5"></i> ${a.views.toLocaleString('en-US')} قراءة</span>
         </div>
         <div class="flex flex-wrap items-center gap-2 mt-4">
-          <select id="afaqVoiceSel" class="px-2.5 py-1.5 rounded-xl bg-slate-900/75 text-white border border-amber-400/50 font-bold text-xs cursor-pointer">
-            <option value="salma">👩 سلمى (ناعمة)</option>
-            <option value="layla">👩 ليلى (واضحة)</option>
-            <option value="karim">👨 كريم (هادئ)</option>
-            <option value="omar">👨 عمر (عميق)</option>
+          <select id="afaqVoiceSel" style="background:#0f2734;color:#fde047;border:1.5px solid #f59e0b;border-radius:10px;padding:6px 10px;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer;outline:none;">
+            <option value="salma" style="background:#0f2734;color:#ffffff;">👩 سلمى (ناعمة)</option>
+            <option value="layla" style="background:#0f2734;color:#ffffff;">👩 ليلى (واضحة)</option>
+            <option value="karim" style="background:#0f2734;color:#ffffff;">👨 كريم (هادئ)</option>
+            <option value="omar" style="background:#0f2734;color:#ffffff;">👨 عمر (عميق)</option>
           </select>
           <button type="button" onclick="window.__afaqSpeakReader && window.__afaqSpeakReader(this)" class="px-3.5 py-1.5 rounded-xl bg-amber-400 text-slate-900 font-extrabold text-xs hover:bg-amber-300 transition cursor-pointer">🔊 استمع للمقال</button>
           <a target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent(a.title + '\nhttps://ffaa1.com/articles/' + a.id + '.html')}" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white font-extrabold text-xs hover:bg-emerald-500 transition">📲 مشاركة واتساب</a>
@@ -690,7 +691,7 @@
           </div>
         </div>`;
       }
-      el('readerBody').innerHTML = extraVisitedTop + a.body.map(p => `<p>${p}</p>`).join('') + extraVisitedPlaces;
+      el('readerBody').innerHTML = extraVisitedTop + (Array.isArray(a.body) && a.body.length ? a.body.map(p => `<p>${p}</p>`).join('') : (a.content || '')) + extraVisitedPlaces;
       // Load authentic landmark photos from Wikipedia REST Summary API
       el('readerBody').querySelectorAll('img[data-wiki-img]').forEach(img => {
         const key = img.getAttribute('data-wiki-img');
@@ -734,7 +735,7 @@
         btn.addEventListener('click', () => requestOpenArticle(Number(btn.dataset.rel)));
       });
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo(0, 0);
       if (window.lucide) lucide.createIcons();
     }
 
@@ -749,7 +750,7 @@
       mountAdSlot('home');
       el('readingProgress').style.width = '0%';
       renderAll();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo(0, 0);
     }
 
     function openDashboard() { return;
@@ -1679,9 +1680,9 @@
     }
     el('quickIncomeTab').addEventListener('click', () => runWithAdGate('قسم الربح من الإنترنت (20 مقالاً)', jumpToOnlineIncome));
     el('bentoIncomeBtn').addEventListener('click', () => runWithAdGate('قسم الربح من الإنترنت (20 مقالاً)', jumpToOnlineIncome));
-    el('bentoGamesBtn').addEventListener('click', () => runWithAdGate('صالة الألعاب الفورية (100 لعبة)', () => { switchMainMode('games'); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
-    el('bentoLoveBtn').addEventListener('click', () => runWithAdGate('مقياس نسبة الحب بين شخصين', () => { switchMainMode('love'); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
-    el('bentoCountdownBtn').addEventListener('click', () => runWithAdGate('العد التنازلي لرمضان والأعياد 2027', () => { switchMainMode('countdown'); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+    el('bentoGamesBtn').addEventListener('click', () => runWithAdGate('صالة الألعاب الفورية (100 لعبة)', () => { switchMainMode('games'); window.scrollTo(0, 0); }));
+    el('bentoLoveBtn').addEventListener('click', () => runWithAdGate('مقياس نسبة الحب بين شخصين', () => { switchMainMode('love'); window.scrollTo(0, 0); }));
+    el('bentoCountdownBtn').addEventListener('click', () => runWithAdGate('العد التنازلي لرمضان والأعياد 2027', () => { switchMainMode('countdown'); window.scrollTo(0, 0); }));
 
 
     // Discreet owner-only access (3 clicks on footer copyright OR Ctrl+Shift+A)
@@ -5642,7 +5643,7 @@
       if (typeof currentArticleId !== 'undefined' && currentArticleId && typeof showHome === 'function') showHome();
       if (typeof switchMainMode === 'function') switchMainMode('articles');
     } catch (_) {}
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
   });
   window.addEventListener('scroll', updateVis, { passive: true });
   document.addEventListener('click', () => setTimeout(updateVis, 80));
@@ -6018,7 +6019,7 @@ function afaqStepChannel(delta) {
     if (typeof switchMainMode === 'function') switchMainMode('articles');
     const cc = document.getElementById('catalogControls');
     if (cc) cc.classList.remove('hidden');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
   });
   if (refreshListBtn) refreshListBtn.addEventListener('click', () => loadCountryChannels(activeCountry, true));
   if (searchInp) searchInp.addEventListener('input', renderChannels);
@@ -6090,11 +6091,11 @@ window.loadSectionSocialBar = function() {
   if (bnHome) bnHome.addEventListener('click', () => {
     setBnActive('bnHomeBtn');
     collapseHomeContent();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
   });
   if (bnSearch) bnSearch.addEventListener('click', () => {
     setBnActive('bnSearchBtn');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
     setTimeout(() => {
       const inp = (window.innerWidth < 768 ? document.getElementById('searchInputMobile') : document.getElementById('searchInput')) || document.getElementById('searchInputMobile') || document.getElementById('searchInput');
       if (inp) { inp.focus(); inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
@@ -6940,7 +6941,7 @@ window.afaqQuickShare = function(title, url) {
   if (btnBack) btnBack.addEventListener('click', () => {
     sec.classList.add('hidden');
     if (timer) { clearInterval(timer); timer = null; }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
   });
   sec.querySelectorAll('.rel-tab-btn').forEach(b => {
     b.addEventListener('click', () => {
@@ -7174,10 +7175,10 @@ window.__afaqSpeakReader = function(btn) {
   var sel = document.getElementById('afaqVoiceSel');
   var preset = (sel && sel.value) || 'salma';
   var presets = {
-    salma: { gender: 'f', pitch: 1.12, rate: 0.96 },
-    layla: { gender: 'f', pitch: 1.02, rate: 1.03 },
-    karim: { gender: 'm', pitch: 0.92, rate: 0.95 },
-    omar:  { gender: 'm', pitch: 0.78, rate: 0.90 }
+    salma: { gender: 'f', pitch: 1.25, rate: 1.02 },
+    layla: { gender: 'f', pitch: 1.08, rate: 1.12 },
+    karim: { gender: 'm', pitch: 0.84, rate: 0.94 },
+    omar:  { gender: 'm', pitch: 0.65, rate: 0.86 }
   };
   var cfg = presets[preset] || presets.salma;
   var voices = (window.speechSynthesis.getVoices && window.speechSynthesis.getVoices()) || [];

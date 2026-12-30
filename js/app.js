@@ -6066,6 +6066,11 @@ window.loadSectionSocialBar = function() {
   window.__afaqSocialBarLoaded = false;
   window.__afaqLoadSocialBarInner = function() {
     if (window.__afaqSocialBarLoaded) return;
+    // Never load Adsterra Social Bar inside Games section or game player modal (avoid double ads)
+    var gs = document.getElementById('gamesSection');
+    var pm = document.getElementById('gmPlayerModal');
+    var lm = document.getElementById('gameModal');
+    if ((gs && !gs.classList.contains('hidden')) || (pm && !pm.classList.contains('hidden')) || (lm && !lm.classList.contains('hidden'))) return;
     window.__afaqSocialBarLoaded = true;
     try {
       var s = document.createElement('script');
@@ -6077,7 +6082,7 @@ window.loadSectionSocialBar = function() {
   };
   document.addEventListener('click', function(ev) {
     if (window.__afaqSocialBarLoaded) return;
-    var trigger = ev.target && ev.target.closest && ev.target.closest('[data-open], [data-mode]:not([data-mode="home"]), #bentoGamesBtn, #bentoLoveBtn, #bentoCountdownBtn, #bentoReleasesBtn, #gamesModeBtn, #booksModeBtn, #animeModeBtn, #quranModeBtn, #hadithModeBtn, #newsModeBtn, #tvModeBtn');
+    var trigger = ev.target && ev.target.closest && ev.target.closest('[data-open], [data-mode]:not([data-mode="home"]), #bentoLoveBtn, #bentoCountdownBtn, #bentoReleasesBtn, #booksModeBtn, #animeModeBtn, #quranModeBtn, #hadithModeBtn, #newsModeBtn, #tvModeBtn');
     if (trigger) {
       setTimeout(function(){ window.__afaqLoadSocialBarInner(); }, 1800);
     }

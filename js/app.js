@@ -69,7 +69,7 @@
     async function ensureCategoryLoaded(cat) {
       if (!cat || __loadedArticleCats.has(cat)) return;
       try {
-        const res = await fetch(`data/cats/${encodeURIComponent(cat)}.json?v=40`, { cache: 'no-cache' });
+        const res = await fetch(`data/cats/${encodeURIComponent(cat)}.json?v=42`, { cache: 'no-cache' });
         if (!res.ok) return;
         const items = await res.json();
         if (!Array.isArray(items)) return;
@@ -83,7 +83,7 @@
       window.__articlesLoading = true;
       window.__articlesLoadError = false;
       try {
-        let res = await fetch('data/articles-index.json?v=40', { cache: 'no-cache' });
+        let res = await fetch('data/articles-index.json?v=42', { cache: 'no-cache' });
         if (!res.ok) res = await fetch('data/articles.json', { cache: 'default' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
@@ -3791,21 +3791,16 @@
     if (btn) { btn.disabled = true; btn.textContent = 'جاري التسجيل...'; }
     if (msg) msg.classList.add('hidden');
 
-    const SB_URL = 'https://nadjoktfksyifgmersom.supabase.co';
-    const SB_KEY = 'sb_publishable_x65ktikc3aM0lzOan7x92Q_mxznCcxJ';
     let lang = 'ar';
     try { lang = localStorage.getItem('afaq_lang') || 'ar'; } catch (_) {}
 
     try {
-      const res = await fetch(`${SB_URL}/rest/v1/blog_subscribers`, {
+      const res = await fetch('/api/subscribe', {
         method: 'POST',
         headers: {
-          'apikey': SB_KEY,
-          'Authorization': `Bearer ${SB_KEY}`,
-          'Content-Type': 'application/json',
-          'Prefer': 'return=minimal'
+          'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ name: name || null, email, lang })
+        body: JSON.stringify({ name: name || '', email, lang })
       });
 
       if (res.ok || res.status === 201) {

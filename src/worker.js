@@ -66,6 +66,18 @@ async function ensureViewsTable(env) {
   await env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_pv_day ON page_views(day)`).run();
 }
 
+async function ensureSubscribersTable(env) {
+  await env.DB.prepare(
+    `CREATE TABLE IF NOT EXISTS subscribers (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT DEFAULT '',
+      email TEXT NOT NULL UNIQUE,
+      lang TEXT DEFAULT 'ar',
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    )`
+  ).run();
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -131,6 +143,30 @@ export default {
         );
       } catch (err) {
         return Response.json({ ok: false, items: [] }, { status: 502 });
+      }
+    }
+
+
+    // 1c. Public Newsletter Subscribe endpoint (stored safely in Cloudflare D1)
+    if (path === '/api/subscribe' && request.method === 'POST') {
+      try {
+        const data = await request.json();
+        const email = String((data && data.email) || '').trim().toLowerCase().slice(0, 180);
+        const name = String((data && data.name) || '').trim().slice(0, 100);
+        const lang = String((data && data.lang) || 'ar').trim().toLowerCase().slice(0, 10) || 'ar';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          return Response.json({ ok: false, error: 'invalid_email' }, { status: 400 });
+        }
+        await ensureSubscribersTable(env);
+        const res = await env.DB.prepare(
+          'INSERT OR IGNORE INTO subscribers (name, email, lang) VALUES (?, ?, ?)'
+        ).bind(name, email, lang).run();
+        if (!res.meta || res.meta.changes === 0) {
+          return Response.json({ ok: false, status: 'exists' }, { status: 409 });
+        }
+        return Response.json({ ok: true, status: 'subscribed' }, { status: 201 });
+      } catch (err) {
+        return Response.json({ ok: false, error: 'db_error' }, { status: 500 });
       }
     }
 
@@ -219,6 +255,20 @@ export default {
         }
       }
 
+
+
+      // 3a-3. List newsletter subscribers (protected by Cloudflare Access)
+      if (path === '/api/admin/subscribers' && request.method === 'GET') {
+        try {
+          await ensureSubscribersTable(env);
+          const { results } = await env.DB.prepare(
+            'SELECT id, name, email, lang, created_at FROM subscribers ORDER BY id DESC LIMIT 500'
+          ).all();
+          return Response.json({ ok: true, subscribers: results || [], count: (results || []).length });
+        } catch (err) {
+          return Response.json({ ok: false, error: 'Subscribers DB error' }, { status: 500 });
+        }
+      }
 
       // 3b. List ALL articles (published + drafts)
       if (path === '/api/admin/articles' && request.method === 'GET') {

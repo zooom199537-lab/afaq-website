@@ -5976,7 +5976,23 @@
     const goEl = document.getElementById('afaqTvAdGo');
     const clEl = document.getElementById('afaqTvAdClose');
     const slot = document.getElementById('afaqTvAdSlot');
-    if (slot && !slot.dataset.loaded) {
+    const adNode = document.getElementById('container-80418b4d2a821779103ea11921362980');
+    let adHomePlaceholder = document.getElementById('afaqAdHomePlaceholder');
+    function restoreAdNode() {
+      if (adNode && adHomePlaceholder && adHomePlaceholder.parentNode) {
+        adHomePlaceholder.parentNode.insertBefore(adNode, adHomePlaceholder);
+      }
+    }
+    if (slot && adNode) {
+      if (!adHomePlaceholder && adNode.parentNode) {
+        adHomePlaceholder = document.createElement('span');
+        adHomePlaceholder.id = 'afaqAdHomePlaceholder';
+        adHomePlaceholder.style.display = 'none';
+        adNode.parentNode.insertBefore(adHomePlaceholder, adNode.nextSibling);
+      }
+      slot.innerHTML = '';
+      slot.appendChild(adNode);
+    } else if (slot && !slot.dataset.loaded) {
       slot.dataset.loaded = '1';
       const box = document.createElement('div');
       box.id = 'container-80418b4d2a821779103ea11921362980';
@@ -6002,8 +6018,8 @@
         if (goEl) goEl.textContent = 'انتظر (' + left + ')...';
       }
     }, 1000);
-    if (goEl) goEl.onclick = () => { clearInterval(window.__afaqTvAdTimer); ov.style.display = 'none'; cb(); };
-    if (clEl) clEl.onclick = () => { clearInterval(window.__afaqTvAdTimer); ov.style.display = 'none'; };
+    if (goEl) goEl.onclick = () => { clearInterval(window.__afaqTvAdTimer); restoreAdNode(); ov.style.display = 'none'; cb(); };
+    if (clEl) clEl.onclick = () => { clearInterval(window.__afaqTvAdTimer); restoreAdNode(); ov.style.display = 'none'; };
   }
 
   function playChannel(ch) {

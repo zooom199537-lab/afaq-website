@@ -211,20 +211,23 @@
 </head>
 <body>
   <div class="wrap">
-    <header class="topbar">
-      <div class="brand">
-        <span style="font-size:28px;">🌍</span>
+    <header class="topbar" style="background:linear-gradient(135deg,#0f766e 0%,#0d9488 48%,#0369a1 100%);border:1.5px solid rgba(94,234,212,.45);border-radius:20px;padding:16px 18px;box-shadow:0 12px 32px rgba(13,148,136,.28);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+      <div class="brand" style="max-width:560px;">
+        <span style="font-size:32px;line-height:1;">🌍</span>
         <div>
-          <h1>كاميرات العالم المباشرة <span class="live-dot" aria-hidden="true"></span></h1>
-          <p>44 دولة ببثوث حية حقيقية لحظة بلحظة (صفر تسجيلات قديمة)</p>
+          <h1 style="margin:0;font-size:20px;font-weight:900;color:#fff;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span>كاميرات العالم المباشرة</span>
+            <span style="font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.35);color:#fde047;">● بث حي حقيقي</span>
+          </h1>
+          <p style="margin:5px 0 0;font-size:12.5px;line-height:1.65;color:#ecfeff;">شاهد شوارع وساحات ومعالم <strong>44 دولة</strong> + <strong>احتفالات العالم</strong> مباشرة لحظة بلحظة عبر YouTube Live. يتم تحديث الروابط تلقائياً بدون تسجيلات قديمة.</p>
         </div>
       </div>
-      <div class="hdr-actions">
+      <div class="hdr-actions" style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
         <button id="topRefreshBtn" class="btn btn-gold" type="button">🔄 تحديث البثوث</button>
-        <button id="camThemeToggleBtn" class="btn theme-toggle-btn" type="button" title="الوضع الليلي / النهاري" aria-label="تبديل الوضع الليلي والنهاري">☀️</button>
+        <button id="camThemeToggleBtn" class="btn theme-toggle-btn" type="button" title="الوضع الليلي / النهاري" aria-label="تبديل الوضع الليلي والنهاري" style="background:rgba(15,23,42,.38);border:1px solid rgba(255,255,255,.4);color:#fde047;">☀️</button>
         <button id="eventsLiveBtn" class="btn btn-events" type="button">🎉 احتفالات العالم</button>
-        <a class="btn btn-teal" href="/#tvSection">📺 التلفزيون المباشر</a>
-        <a class="btn" href="/">← الرئيسية</a>
+        <a class="btn btn-teal" href="/#tvSection" style="background:rgba(15,23,42,.35);border:1px solid rgba(255,255,255,.38);">📺 التلفزيون المباشر</a>
+        <a class="btn" href="/" style="background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.38);">← الرئيسية</a>
       </div>
     </header>
 

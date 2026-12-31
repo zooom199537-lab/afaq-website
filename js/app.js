@@ -83,7 +83,7 @@
       window.__articlesLoading = true;
       window.__articlesLoadError = false;
       try {
-        let res = await fetch('data/articles-index.json?v=43', { cache: 'no-cache' });
+        let res = await fetch('data/articles-index.json?v=59', { cache: 'no-cache' });
         if (!res.ok) res = await fetch('data/articles.json', { cache: 'default' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();

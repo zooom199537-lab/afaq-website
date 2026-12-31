@@ -7481,4 +7481,19 @@ window.afaqQuickShare = function(title, url) {
   } else {
     setup();
   }
+
+  // Deep-link: open Live TV automatically when coming from /cams/ (/#tvSection or ?open=tv)
+  setTimeout(() => {
+    try {
+      const h = (location.hash || '').toLowerCase();
+      const q = new URLSearchParams(location.search || '');
+      if (h === '#tvsection' || q.get('open') === 'tv') {
+        if (typeof window.openLiveTvSection === 'function') {
+          window.openLiveTvSection();
+        } else if (typeof openLiveTvSection === 'function') {
+          openLiveTvSection();
+        }
+      }
+    } catch (e) {}
+  }, 450);
 })();

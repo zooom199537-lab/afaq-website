@@ -141,6 +141,72 @@
       .modal-card { max-width: 94vw; padding: 12px; }
       #adGateBannerSlot { max-height: 190px; }
     }
+
+    body.light-mode {
+      background: linear-gradient(165deg, #f8fafc 0%, #e0f2fe 52%, #f1f5f9 100%);
+      color: #0f172a;
+    }
+    body.light-mode .topbar,
+    body.light-mode .country-card,
+    body.light-mode .player-box,
+    body.light-mode .note-box {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(15, 23, 42, 0.14);
+      color: #0f172a;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+    body.light-mode .brand p,
+    body.light-mode .country-sub,
+    body.light-mode .note-box {
+      color: #334155;
+    }
+    body.light-mode .btn:not(.btn-gold):not(.btn-teal):not(.btn-events) {
+      background: rgba(15, 23, 42, 0.06);
+      border-color: rgba(15, 23, 42, 0.16);
+      color: #0f172a;
+    }
+    body.light-mode .search-input {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: rgba(15, 23, 42, 0.18);
+    }
+    body.light-mode .tab-btn:not(.active) {
+      background: rgba(15, 23, 42, 0.05);
+      border-color: rgba(15, 23, 42, 0.14);
+      color: #0f172a;
+    }
+    body.light-mode .modal-card {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: rgba(202, 138, 4, 0.45);
+    }
+    body.light-mode #adGateSub { color: #475569 !important; }
+    .btn-events {
+      background: linear-gradient(135deg, #be123c, #9333ea);
+      color: #fff;
+      border: 1px solid rgba(251, 113, 133, 0.65);
+      box-shadow: 0 6px 18px rgba(190, 18, 60, 0.28);
+    }
+    .theme-toggle-btn {
+      padding: 8px 11px !important;
+      min-width: 40px;
+      font-size: 16px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hdr-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    @media (max-width: 600px) {
+      .hdr-actions { gap: 5px; width: 100%; }
+      .hdr-actions .btn { padding: 7px 10px; font-size: 12px; }
+      .theme-toggle-btn { padding: 7px 9px !important; font-size: 15px; }
+    }
   </style>
 </head>
 <body>
@@ -153,8 +219,10 @@
           <p>44 دولة ببثوث حية حقيقية لحظة بلحظة (صفر تسجيلات قديمة)</p>
         </div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <div class="hdr-actions">
         <button id="topRefreshBtn" class="btn btn-gold" type="button">🔄 تحديث البثوث</button>
+        <button id="camThemeToggleBtn" class="btn theme-toggle-btn" type="button" title="الوضع الليلي / النهاري" aria-label="تبديل الوضع الليلي والنهاري">☀️</button>
+        <button id="eventsLiveBtn" class="btn btn-events" type="button">🎉 احتفالات العالم</button>
         <a class="btn btn-teal" href="/#tvSection">📺 التلفزيون المباشر</a>
         <a class="btn" href="/">← الرئيسية</a>
       </div>
@@ -222,6 +290,7 @@
   <script>
     (function () {
       const COUNTRIES = [
+        { id: 'events', r: 'arab', name: (Date.now() < Date.parse('2027-01-01T03:00:00Z') ? 'احتفالات رأس السنة' : 'احتفالات العالم'), en: 'events festivals fireworks celebration new year' },
         // Arab + Turkey (19 + TR = 20)
         { id: 'sa', r: 'arab', name: 'السعودية', en: 'Saudi Arabia Makkah Madinah' },
         { id: 'tr', r: 'arab', name: 'تركيا', en: 'Turkey Istanbul Izmir Antalya' },
@@ -310,12 +379,18 @@
 
           const fl = document.createElement('div');
           fl.className = 'c-flag';
-          const img = document.createElement('img');
-          img.src = 'https://flagcdn.com/w80/' + c.id + '.png';
-          img.alt = c.name;
-          img.loading = 'lazy';
-          img.decoding = 'async';
-          fl.appendChild(img);
+          if (c.id === 'events') {
+            fl.textContent = Date.now() < Date.parse('2027-01-01T03:00:00Z') ? '🎆' : '🎉';
+            fl.style.fontSize = '28px';
+            fl.style.lineHeight = '1';
+          } else {
+            const img = document.createElement('img');
+            img.src = 'https://flagcdn.com/w80/' + c.id + '.png';
+            img.alt = c.name;
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            fl.appendChild(img);
+          }
 
           const nm = document.createElement('div');
           nm.className = 'c-name';
@@ -418,6 +493,7 @@
         }
       }
 
+      window.openCamByCode = function (id) { loadCountry(id, false, true); };
       async function loadCountry(countryId, forceRefresh, scroll) {
         const c = COUNTRIES.find(x => x.id === countryId);
         if (!c) return;
@@ -428,13 +504,20 @@
 
         panel.classList.add('show');
         panelTitle.textContent = '';
-        const pImg = document.createElement('img');
-        pImg.className = 'panel-flag';
-        pImg.src = 'https://flagcdn.com/w80/' + c.id + '.png';
-        pImg.alt = c.name;
         const pTxt = document.createElement('span');
-        pTxt.textContent = c.name + ' — كاميرات مباشرة الآن';
-        panelTitle.appendChild(pImg);
+        pTxt.textContent = c.name + ' — بثوث مباشرة الآن';
+        if (c.id === 'events') {
+          const pE = document.createElement('span');
+          pE.textContent = Date.now() < Date.parse('2027-01-01T03:00:00Z') ? '🎆' : '🎉';
+          pE.style.fontSize = '24px';
+          panelTitle.appendChild(pE);
+        } else {
+          const pImg = document.createElement('img');
+          pImg.className = 'panel-flag';
+          pImg.src = 'https://flagcdn.com/w80/' + c.id + '.png';
+          pImg.alt = c.name;
+          panelTitle.appendChild(pImg);
+        }
         panelTitle.appendChild(pTxt);
 
         statusBar.textContent = '⏳ جاري جلب أحدث البثوث الحية الحقيقية من YouTube API...';
@@ -579,6 +662,47 @@
       }
     } catch(e) {}
   })();
+  </script>
+
+  <script>
+    (function () {
+      const themeBtn = document.getElementById('camThemeToggleBtn');
+      const KEY = 'afaq_cams_theme';
+      function applyTheme(mode) {
+        const isLight = mode === 'light';
+        document.body.classList.toggle('light-mode', isLight);
+        if (themeBtn) themeBtn.textContent = isLight ? '🌙' : '☀️';
+      }
+      let saved = 'dark';
+      try { saved = localStorage.getItem(KEY) || 'dark'; } catch (e) {}
+      applyTheme(saved);
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          const next = document.body.classList.contains('light-mode') ? 'dark' : 'light';
+          try { localStorage.setItem(KEY, next); } catch (e) {}
+          applyTheme(next);
+        });
+      }
+
+      const evBtn = document.getElementById('eventsLiveBtn');
+      if (evBtn) {
+        const isNy = Date.now() < Date.parse('2027-01-01T03:00:00Z');
+        evBtn.textContent = isNy ? '🎆 احتفالات رأس السنة مباشر' : '🎉 احتفالات وفعاليات العالم';
+        evBtn.addEventListener('click', function () {
+          if (typeof window.openCamByCode === 'function') {
+            window.openCamByCode('events', isNy ? 'احتفالات رأس السنة المباشرة' : 'احتفالات وفعاليات العالم');
+          } else {
+            fetch('/api/cams?country=events')
+              .then(r => r.json())
+              .then(j => {
+                if (j && j.cams && j.cams.length) {
+                  window.open('https://www.youtube.com/watch?v=' + encodeURIComponent(j.cams[0].id), '_blank', 'noopener');
+                }
+              }).catch(() => {});
+          }
+        });
+      }
+    })();
   </script>
 </body>
 </html>

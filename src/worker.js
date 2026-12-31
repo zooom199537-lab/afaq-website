@@ -172,7 +172,7 @@ export default {
 
     // 1d. Live World Webcams API powered by YouTube Data API v3 (eventType=live ONLY, smart fallback, 30-min cache)
     if (path === '/api/cams' && request.method === 'GET') {
-      const code = (url.searchParams.get('country') || '').trim().toLowerCase().replace(/[^a-z]/g, '').slice(0, 4);
+      const code = (url.searchParams.get('country') || '').trim().toLowerCase().replace(/[^a-z]/g, '').slice(0, 8);
       const refresh = url.searchParams.get('refresh') === '1';
       const CAM_QUERIES = {
         sa: ['Makkah live', 'Saudi Arabia live'],
@@ -220,6 +220,10 @@ export default {
         ca: ['Toronto live', 'Niagara Falls live'],
         br: ['Rio de Janeiro live', 'Brazil live cam']
       };
+      const isNyWindow = Date.now() < Date.parse('2027-01-01T03:00:00Z');
+      CAM_QUERIES.events = isNyWindow
+        ? ['New Year 2027 fireworks live', 'New Year live stream', 'fireworks live']
+        : ['festival live stream', 'fireworks live', 'street festival live'];
       if (!code || !CAM_QUERIES[code]) {
         return Response.json({ ok: false, error: 'Unsupported country', cams: [] }, { status: 400 });
       }
@@ -249,7 +253,7 @@ export default {
 
       try {
         const cache = caches.default;
-        const cacheKey = new Request(url.origin + '/__cache/cams_v2/' + code, { method: 'GET' });
+        const cacheKey = new Request(url.origin + '/__cache/cams_v3/' + code + (code === 'events' ? (isNyWindow ? '_ny' : '_gen') : ''), { method: 'GET' });
         if (!refresh) {
           const cached = await cache.match(cacheKey);
           if (cached) return cached;
@@ -285,7 +289,7 @@ export default {
             { status: 502, headers: { 'Cache-Control': 'no-store' } }
           );
         }
-        const ttl = cams.length > 0 ? (refresh ? 60 : 1800) : 30;
+        const ttl = cams.length > 0 ? (refresh ? 120 : 1800) : 30;
         const resp = Response.json(
           { ok: true, country: code, updated_at: new Date().toISOString(), count: cams.length, cams },
           { headers: { 'Cache-Control': 'public, max-age=' + ttl } }

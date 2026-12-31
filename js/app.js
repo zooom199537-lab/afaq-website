@@ -6250,10 +6250,12 @@ window.loadSectionSocialBar = function() {
 
   window.__afaqBnReady = true;
   if (bnHome) bnHome.addEventListener('click', () => {
+    if (typeof window.afaqCloseAllAndGoHome === 'function') {
+      window.afaqCloseAllAndGoHome();
+      return;
+    }
     setBnActive('bnHomeBtn');
     try { collapseHomeContent(); } catch (e) {}
-    const rv = document.getElementById('readerView');
-    if (rv && !rv.classList.contains('hidden')) rv.classList.add('hidden');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
   if (bnSearch) bnSearch.addEventListener('click', () => {

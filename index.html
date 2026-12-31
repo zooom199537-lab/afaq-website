@@ -3536,11 +3536,37 @@
       fn();
     });
   }
-  bind('bnHomeBtn', function(){
-    var rv = document.getElementById('readerView');
-    if (rv && !rv.classList.contains('hidden')) rv.classList.add('hidden');
+  window.afaqCloseAllAndGoHome = function(){
+    var modalIds = ['gmPlayerModal','gameModal','tvPlayerModal','adGateModal','animeModal','hadithModal','weatherModal','toolsModal','quizModal','azkarModal','qrModal','dailyCheckinModal','aiChatModal','subscribeModal','legalModal','rewardsSoonModal','nyCardModal'];
+    modalIds.forEach(function(id){
+      var m = document.getElementById(id);
+      if (m) { m.classList.add('hidden'); if (id === 'nyCardModal') m.style.display = 'none'; }
+    });
+    ['gmGameIframe','gameIframe'].forEach(function(id){
+      var fr = document.getElementById(id);
+      if (fr) { try { fr.src = 'about:blank'; } catch(e){} }
+    });
+    document.querySelectorAll('video, audio').forEach(function(med){
+      try { med.pause(); } catch(e){}
+    });
+    var sectionIds = ['homeHero','catalogControls','resultsHeader','articlesGrid','pagination','paginationWrap','gamesSection','booksSection','animeSection','quranSection','hadithSection','prayerSection','countdownSection','loveSection','marketsSection','aboutSection','tvSection','newsSection','releases2027Section','visitedIntroBanner','readerView','homeAdSlot'];
+    sectionIds.forEach(function(id){
+      var s = document.getElementById(id);
+      if (s) s.classList.add('hidden');
+    });
+    document.querySelectorAll('#mainModeTabs > button.mode-tile-active').forEach(function(b){
+      b.classList.remove('mode-tile-active');
+      b.classList.add('mode-tile-idle');
+    });
+    var navEl = document.getElementById('afaqBottomNav');
+    if (navEl) navEl.classList.remove('bn-modal-hidden');
+    setActive('bnHomeBtn');
+    try { history.replaceState(null, '', location.pathname + location.search); } catch(e){}
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
+  };
+  bind('bnHomeBtn', window.afaqCloseAllAndGoHome);
+  var fhb = document.getElementById('floatingHomeBtn');
+  if (fhb) fhb.addEventListener('click', function(){ window.afaqCloseAllAndGoHome(); });
   bind('bnSearchBtn', function(){
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setTimeout(function(){
@@ -3579,7 +3605,7 @@
   }
 })();
 </script>
-<script src="js/app.js?v=70" defer></script>
+<script src="js/app.js?v=71" defer></script>
 <div id="afaqShareToast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#0f4c5c] text-white text-xs font-extrabold shadow-lg">✓ تم نسخ الرابط</div>
 <!-- New Year 2027 Greeting Card Maker Modal -->
 <div id="nyCardModal" class="hidden" style="position:fixed;inset:0;z-index:90;background:rgba(2,6,23,0.72);display:none;align-items:center;justify-content:center;padding:16px;">
@@ -3885,7 +3911,7 @@
 
 
 <!-- Welcome Message Banner (ONE-TIME per device via localStorage + 12 languages + auto-hides after 15s) -->
-<div id="afaqWelcomePopup" role="status" dir="rtl" style="display:none;position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:85;width:calc(100% - 24px);max-width:460px;background:linear-gradient(135deg,#0f4c5c 0%,#092c38 100%);color:#ffffff;border:1.5px solid #f59e0b;border-radius:16px;padding:12px 14px;box-shadow:0 14px 36px rgba(0,0,0,0.32);align-items:flex-start;justify-content:space-between;gap:10px;transition:opacity 0.45s ease,transform 0.45s ease;">
+<div id="afaqWelcomePopup" role="status" dir="rtl" style="display:none !important;position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:85;width:calc(100% - 24px);max-width:460px;background:linear-gradient(135deg,#0f4c5c 0%,#092c38 100%);color:#ffffff;border:1.5px solid #f59e0b;border-radius:16px;padding:12px 14px;box-shadow:0 14px 36px rgba(0,0,0,0.32);align-items:flex-start;justify-content:space-between;gap:10px;transition:opacity 0.45s ease,transform 0.45s ease;">
   <div style="min-width:0;">
     <div id="afaqWelcomeTitle" style="font-size:13px;font-weight:900;color:#f7dca0;margin-bottom:2px;">أهلاً بك في موسوعة آفاق ✨</div>
     <div id="afaqWelcomeBody" style="font-size:11.5px;line-height:1.5;color:#e2f1f5;">تصفّح 1,208 مقالاً وقصة، قنوات بث مباشر، ألعاب، قرآن، وأدوات ذكية — نتمنى لك قراءة ممتعة!</div>
@@ -3918,7 +3944,7 @@
   var alreadySeen = false;
   try { alreadySeen = localStorage.getItem(WELCOME_KEY) === '1'; } catch (e) {}
 
-  if (wp && !alreadySeen) {
+  if (false && wp && !alreadySeen) {
     // Mark seen immediately so returning visitors (tomorrow or later) never see it again
     try { localStorage.setItem(WELCOME_KEY, '1'); } catch (e) {}
 

@@ -74,7 +74,7 @@
       transition: transform .12s ease, border-color .15s ease;
     }
     body.light-mode .cc-btn { background: rgba(255,255,255,.92); color: #0f172a; border-color: rgba(15,23,42,.14); }
-    .cc-btn.active { background: linear-gradient(135deg, #be123c, #e11d48); color: #fff; border-color: #fda4af; box-shadow: 0 6px 18px rgba(225,29,72,.35); }
+    .cc-btn.active { background: linear-gradient(135deg, #9f1239, #e11d48) !important; color: #ffffff !important; border-color: #fb7185 !important; box-shadow: 0 6px 16px rgba(225,29,72,.35) !important; }
     .cc-btn img { width: 22px; height: 15px; border-radius: 3px; object-fit: cover; }
     .player-panel {
       display: none; margin-bottom: 16px; border-radius: 20px; padding: 14px;
@@ -212,7 +212,14 @@
       text-align: center; overflow: hidden; max-height: 220px; overflow-y: auto;
     }
     #tvPassiveAdBelow img { max-width: 100% !important; max-height: 150px !important; object-fit: contain !important; }
+  
+    html, body { overflow-x: hidden !important; max-width: 100% !important; }
+    .wrap, .hero, .player-panel, .countries, .grid, .pills, .tabs { max-width: 100% !important; min-width: 0 !important; }
+    .hero-actions { flex-wrap: wrap; max-width: 100%; }
   </style>
+  <link rel="icon" type="image/png" href="https://ffaa1.com/favicon.png" />
+  <link rel="apple-touch-icon" href="https://ffaa1.com/apple-touch-icon.png" />
+  <meta property="og:image" content="https://ffaa1.com/favicon.png" />
 </head>
 <body>
   <div class="wrap">
@@ -446,25 +453,46 @@
               }
             }
           } catch (e) {}
-          pTitle.textContent = '📺 ' + ch.name;
+          pTitle.textContent = ch.name;
           pStatus.textContent = '⏳ جاري الاتصال بالبث المباشر...';
           rawLink.href = ch.url;
           panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (window.__tvWaitTimer) clearTimeout(window.__tvWaitTimer);
+          window.__tvWaitTimer = setTimeout(function () {
+            if (video.readyState < 2) {
+              pStatus.textContent = '⚠️ هذه القناة بطيئة أو متوقفة من المصدر — اضغط «فتح خارجي» أو جرّب قناة أخرى.';
+            }
+          }, 10000);
+          video.onplaying = function () {
+            if (window.__tvWaitTimer) clearTimeout(window.__tvWaitTimer);
+            pStatus.textContent = '● يبث الآن';
+          };
           if (hls) { try { hls.destroy(); } catch (e) {} hls = null; }
           if (video.canPlayType('application/vnd.apple.mpegurl')) {
             video.src = ch.url;
             video.play().catch(function () {});
-            pStatus.textContent = '● يبث الآن';
           } else if (window.Hls && window.Hls.isSupported()) {
-            hls = new window.Hls({ enableWorker: true, lowLatencyMode: true });
+            hls = new window.Hls({
+              enableWorker: true,
+              lowLatencyMode: false,
+              startLevel: 0,
+              capLevelToPlayerSize: true,
+              maxBufferLength: 10,
+              maxMaxBufferLength: 20,
+              manifestLoadingTimeOut: 9000,
+              levelLoadingTimeOut: 9000,
+              fragLoadingTimeOut: 10000
+            });
             hls.loadSource(ch.url);
             hls.attachMedia(video);
             hls.on(window.Hls.Events.MANIFEST_PARSED, function () {
               video.play().catch(function () {});
-              pStatus.textContent = '● يبث الآن';
             });
             hls.on(window.Hls.Events.ERROR, function (_, d) {
-              if (d && d.fatal) pStatus.textContent = '⚠️ البث غير متاح الآن من المصدر — جرّب قناة أخرى أو زر فتح خارجي.';
+              if (d && d.fatal) {
+                if (window.__tvWaitTimer) clearTimeout(window.__tvWaitTimer);
+                pStatus.textContent = '⚠️ البث غير متاح الآن من المصدر — جرّب قناة أخرى أو زر فتح خارجي.';
+              }
             });
           } else {
             video.src = ch.url;

@@ -5726,7 +5726,7 @@
     { code: 'sd', name: 'السودان', flag: '🇸🇩' },
     { code: 'de', name: 'ألمانيا', flag: '🇩🇪' },
     { code: 'fr', name: 'فرنسا', flag: '🇫🇷' },
-    { code: 'gb', name: 'بريطانيا', flag: '🇬🇧' },
+    { code: 'gb', name: 'بريطانيا', flag: '🇬🇧', url: 'https://iptv-org.github.io/iptv/countries/uk.m3u' },
     { code: 'us', name: 'أمريكا', flag: '🇺🇸' },
     { code: 'ca', name: 'كندا', flag: '🇨🇦' },
     { code: 'es', name: 'إسبانيا', flag: '🇪🇸' },
@@ -7615,4 +7615,23 @@ window.afaqQuickShare = function(title, url) {
       }
     } catch (e) {}
   }, 550);
+
+  // Fix browser Back button / pageshow scroll restoration so homepage always opens cleanly at the top
+  try {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  } catch (e) {}
+  window.addEventListener('pageshow', function (ev) {
+    try {
+      if (!location.hash || location.hash === '#') {
+        window.scrollTo(0, 0);
+      }
+    } catch (e) {}
+  });
+  window.addEventListener('popstate', function () {
+    try {
+      if (!location.hash || location.hash === '#') {
+        window.scrollTo(0, 0);
+      }
+    } catch (e) {}
+  });
 })();

@@ -81,6 +81,48 @@
       box-shadow: 0 12px 32px rgba(0,0,0,.55); backdrop-filter: blur(8px);
     }
     .dock.show { display: flex; }
+
+    body:not(.light-mode) .hero,
+    body:not(.light-mode) .topbar {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.86), rgba(9, 14, 26, 0.90)) !important;
+      border: 1.5px solid rgba(16, 185, 129, 0.50) !important;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 28px rgba(16, 185, 129, 0.16) !important;
+      backdrop-filter: blur(14px) !important;
+      -webkit-backdrop-filter: blur(14px) !important;
+    }
+    body:not(.light-mode) .hero h1,
+    body:not(.light-mode) .topbar h1 {
+      color: #f8fafc !important;
+    }
+    body:not(.light-mode) .hero p,
+    body:not(.light-mode) .topbar p {
+      color: #cbd5e1 !important;
+    }
+    body.light-mode .hero,
+    body.light-mode .topbar {
+      background: rgba(255, 255, 255, 0.94) !important;
+      border: 1.5px solid rgba(16, 185, 129, 0.45) !important;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08) !important;
+    }
+    body.light-mode .hero h1,
+    body.light-mode .topbar h1 {
+      color: #0f172a !important;
+    }
+    body.light-mode .hero p,
+    body.light-mode .topbar p {
+      color: #334155 !important;
+    }
+    body.light-mode .live-pill {
+      background: rgba(16, 185, 129, 0.12) !important;
+      color: #059669 !important;
+      border-color: rgba(16, 185, 129, 0.35) !important;
+    }
+    body.light-mode .hero .btn:not(.btn-gold):not(.btn-theme),
+    body.light-mode .topbar .btn:not(.btn-gold):not(.theme-toggle-btn) {
+      background: rgba(15, 23, 42, 0.06) !important;
+      color: #0f172a !important;
+      border-color: rgba(15, 23, 42, 0.18) !important;
+    }
   </style>
 </head>
 <body>
@@ -94,10 +136,8 @@
         </div>
       </div>
       <div class="actions">
+        <button id="refreshBtn" class="btn" type="button" style="background:linear-gradient(135deg,#f59e0b,#eab308);color:#0f172a;border:0;">🔄 تحديث</button>
         <button id="themeBtn" class="btn btn-theme" type="button" aria-label="تبديل الوضع">☀️</button>
-        <a class="btn" href="/tv/">📺 التلفزيون</a>
-        <a class="btn" href="/cams/">🌍 الكاميرات</a>
-        <a class="btn" href="/news/">📰 الأخبار</a>
         <a class="btn" href="/">← الرئيسية</a>
       </div>
     </header>
@@ -270,6 +310,7 @@
           });
       }
 
+      const rfBtn = document.getElementById('refreshBtn'); if (rfBtn) rfBtn.onclick = function () { delete cache[activeCode]; selectTab(activeCode, activeCode); };
       searchEl.addEventListener('input', renderGrid);
       renderTabs();
       renderGrid();

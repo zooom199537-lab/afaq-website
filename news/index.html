@@ -70,6 +70,48 @@
       margin: 16px 0 8px; padding: 8px; border-radius: 14px; text-align: center;
       background: rgba(255,255,255,.04); border: 1px dashed rgba(125,211,252,.28); overflow: hidden;
     }
+
+    body:not(.light-mode) .hero,
+    body:not(.light-mode) .topbar {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.86), rgba(9, 14, 26, 0.90)) !important;
+      border: 1.5px solid rgba(56, 189, 248, 0.50) !important;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 28px rgba(56, 189, 248, 0.16) !important;
+      backdrop-filter: blur(14px) !important;
+      -webkit-backdrop-filter: blur(14px) !important;
+    }
+    body:not(.light-mode) .hero h1,
+    body:not(.light-mode) .topbar h1 {
+      color: #f8fafc !important;
+    }
+    body:not(.light-mode) .hero p,
+    body:not(.light-mode) .topbar p {
+      color: #cbd5e1 !important;
+    }
+    body.light-mode .hero,
+    body.light-mode .topbar {
+      background: rgba(255, 255, 255, 0.94) !important;
+      border: 1.5px solid rgba(56, 189, 248, 0.45) !important;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08) !important;
+    }
+    body.light-mode .hero h1,
+    body.light-mode .topbar h1 {
+      color: #0f172a !important;
+    }
+    body.light-mode .hero p,
+    body.light-mode .topbar p {
+      color: #334155 !important;
+    }
+    body.light-mode .live-pill {
+      background: rgba(56, 189, 248, 0.12) !important;
+      color: #0284c7 !important;
+      border-color: rgba(56, 189, 248, 0.35) !important;
+    }
+    body.light-mode .hero .btn:not(.btn-gold):not(.btn-theme),
+    body.light-mode .topbar .btn:not(.btn-gold):not(.theme-toggle-btn) {
+      background: rgba(15, 23, 42, 0.06) !important;
+      color: #0f172a !important;
+      border-color: rgba(15, 23, 42, 0.18) !important;
+    }
   </style>
 </head>
 <body>
@@ -85,9 +127,6 @@
       <div class="actions">
         <button id="refreshBtn" class="btn btn-gold" type="button">🔄 تحديث الأخبار</button>
         <button id="themeBtn" class="btn btn-theme" type="button" aria-label="تبديل الوضع">☀️</button>
-        <a class="btn" href="/tv/">📺 التلفزيون</a>
-        <a class="btn" href="/cams/">🌍 الكاميرات</a>
-        <a class="btn" href="/radio/">📻 الراديو</a>
         <a class="btn" href="/">← الرئيسية</a>
       </div>
     </header>
@@ -138,6 +177,12 @@
         applyTheme(n);
       };
 
+      function decHtml(s) {
+        if (!s) return '';
+        const d = document.createElement('textarea');
+        d.innerHTML = String(s);
+        return d.value;
+      }
       function fmtDate(s) {
         if (!s) return '';
         try { return new Date(s).toLocaleString('ar', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; }
@@ -160,10 +205,10 @@
               if (it.link && /^https?:\/\//i.test(it.link)) { a.href = it.link; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
               const tl = document.createElement('div');
               tl.className = 'n-title';
-              tl.textContent = it.title || '';
+              tl.textContent = decHtml(it.title || '');
               const ds = document.createElement('div');
               ds.className = 'n-desc';
-              ds.textContent = (it.description || '').slice(0, 160);
+              ds.textContent = decHtml(it.description || '').slice(0, 160);
               const mt = document.createElement('div');
               mt.className = 'n-meta';
               const s1 = document.createElement('span'); s1.textContent = f.label;

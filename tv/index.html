@@ -131,6 +131,48 @@
       .countries { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .ch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+
+    body:not(.light-mode) .hero,
+    body:not(.light-mode) .topbar {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.86), rgba(9, 14, 26, 0.90)) !important;
+      border: 1.5px solid rgba(244, 63, 94, 0.50) !important;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 28px rgba(244, 63, 94, 0.16) !important;
+      backdrop-filter: blur(14px) !important;
+      -webkit-backdrop-filter: blur(14px) !important;
+    }
+    body:not(.light-mode) .hero h1,
+    body:not(.light-mode) .topbar h1 {
+      color: #f8fafc !important;
+    }
+    body:not(.light-mode) .hero p,
+    body:not(.light-mode) .topbar p {
+      color: #cbd5e1 !important;
+    }
+    body.light-mode .hero,
+    body.light-mode .topbar {
+      background: rgba(255, 255, 255, 0.94) !important;
+      border: 1.5px solid rgba(244, 63, 94, 0.45) !important;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08) !important;
+    }
+    body.light-mode .hero h1,
+    body.light-mode .topbar h1 {
+      color: #0f172a !important;
+    }
+    body.light-mode .hero p,
+    body.light-mode .topbar p {
+      color: #334155 !important;
+    }
+    body.light-mode .live-pill {
+      background: rgba(244, 63, 94, 0.12) !important;
+      color: #e11d48 !important;
+      border-color: rgba(244, 63, 94, 0.35) !important;
+    }
+    body.light-mode .hero .btn:not(.btn-gold):not(.btn-theme),
+    body.light-mode .topbar .btn:not(.btn-gold):not(.theme-toggle-btn) {
+      background: rgba(15, 23, 42, 0.06) !important;
+      color: #0f172a !important;
+      border-color: rgba(15, 23, 42, 0.18) !important;
+    }
   </style>
 </head>
 <body>
@@ -146,9 +188,6 @@
       <div class="actions">
         <button id="refreshBtn" class="btn btn-gold" type="button">🔄 تحديث القنوات</button>
         <button id="themeBtn" class="btn btn-theme" type="button" aria-label="تبديل الوضع الليلي والنهاري">☀️</button>
-        <a class="btn" href="/cams/">🌍 الكاميرات</a>
-        <a class="btn" href="/radio/">📻 الراديو</a>
-        <a class="btn" href="/news/">📰 الأخبار</a>
         <a class="btn" href="/">← الرئيسية</a>
       </div>
     </header>
@@ -199,6 +238,7 @@
     (function () {
       const LIST = [
         { code: 'sports', name: 'الرياضة المفتوحة', flag: '⚽', url: 'https://iptv-org.github.io/iptv/categories/sports.m3u' },
+        { code: 'arabic', name: 'العربية الشاملة', flag: '🌟', url: 'https://iptv-org.github.io/iptv/languages/ara.m3u' },
         { code: 'news', name: 'الأخبار المباشرة', flag: '📰', url: 'https://iptv-org.github.io/iptv/categories/news.m3u' },
         { code: 'documentary', name: 'الوثائقيات', flag: '🌍', url: 'https://iptv-org.github.io/iptv/categories/documentary.m3u' },
         { code: 'kids', name: 'الأطفال', flag: '🧸', url: 'https://iptv-org.github.io/iptv/categories/kids.m3u' },
@@ -210,7 +250,7 @@
         { code: 'iq', name: 'العراق' }, { code: 'ps', name: 'فلسطين' }, { code: 'ma', name: 'المغرب' },
         { code: 'dz', name: 'الجزائر' }, { code: 'tn', name: 'تونس' }, { code: 'ly', name: 'ليبيا' },
         { code: 'sd', name: 'السودان' }, { code: 'de', name: 'ألمانيا' }, { code: 'fr', name: 'فرنسا' },
-        { code: 'gb', name: 'بريطانيا' }, { code: 'us', name: 'أمريكا' }, { code: 'ca', name: 'كندا' },
+        { code: 'gb', name: 'بريطانيا', url: 'https://iptv-org.github.io/iptv/countries/uk.m3u' }, { code: 'us', name: 'أمريكا' }, { code: 'ca', name: 'كندا' },
         { code: 'es', name: 'إسبانيا' }, { code: 'it', name: 'إيطاليا' }, { code: 'nl', name: 'هولندا' },
         { code: 'se', name: 'السويد' }, { code: 'no', name: 'النرويج' }, { code: 'ch', name: 'سويسرا' },
         { code: 'at', name: 'النمسا' }, { code: 'gr', name: 'اليونان' }, { code: 'pl', name: 'بولندا' },
@@ -270,7 +310,9 @@
             cur = { name: nm || 'قناة مباشرة', logo: lm ? lm[1] : '' };
           } else if (cur && /^https?:\/\//i.test(line)) {
             cur.url = line;
-            out.push(cur);
+            if (!/\[\s*geo-blocked\s*\]/i.test(cur.name) && !/\[\s*not\s*24\/7\s*\]/i.test(cur.name)) {
+              out.push(cur);
+            }
             cur = null;
             if (out.length >= 120) break;
           }

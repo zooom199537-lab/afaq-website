@@ -1138,8 +1138,10 @@
       if (el('quranSection')) el('quranSection').classList.toggle('hidden', mode !== 'quran');
       if (el('hadithSection')) el('hadithSection').classList.toggle('hidden', mode !== 'hadith');
       if (el('aboutSection')) el('aboutSection').classList.toggle('hidden', mode !== 'about');
-      if (el('tvSection')) el('tvSection').classList.toggle('hidden', mode !== 'tv');
-      if (el('newsSection')) el('newsSection').classList.toggle('hidden', mode !== 'news');
+      if (mode === 'tv') { location.href = '/tv/'; return; }
+      if (el('tvSection')) el('tvSection').classList.add('hidden');
+      if (mode === 'news') { location.href = '/news/'; return; }
+      if (el('newsSection')) el('newsSection').classList.add('hidden');
       if (el('releases2027Section')) el('releases2027Section').classList.toggle('hidden', mode !== 'releases2027');
       if (el('prayerSection')) el('prayerSection').classList.toggle('hidden', mode !== 'prayer');
       if (el('animeSection')) el('animeSection').classList.toggle('hidden', mode !== 'anime');
@@ -6124,7 +6126,7 @@ function afaqStepChannel(delta) {
       if (e) e.classList.add('hidden');
     });
     if (tvSec) {
-      tvSec.classList.remove('hidden');
+      location.href = '/tv/'; return; /* disabled inline tvSection */;
       if (typeof mountAdSlot === 'function') mountAdSlot('tv');
       if (typeof window.loadSectionSocialBar === 'function') window.loadSectionSocialBar();
       renderCountries();
@@ -7592,7 +7594,7 @@ window.afaqQuickShare = function(title, url) {
     try {
       const h = (location.hash || '').toLowerCase();
       const q = new URLSearchParams(location.search || '');
-      if (h === '#tvsection' || q.get('open') === 'tv') {
+      if (h === '#tvsection' || q.get('open') === 'tv') { location.replace('/tv/'); return; } if (false) {
         if (typeof window.openLiveTvSection === 'function') {
           window.openLiveTvSection();
         } else if (typeof openLiveTvSection === 'function') {
@@ -7633,5 +7635,24 @@ window.afaqQuickShare = function(title, url) {
         window.scrollTo(0, 0);
       }
     } catch (e) {}
+  });
+
+  // Permanent guard: keep legacy inline #tvSection and #newsSection hidden & fix Back button scroll
+  function afaqHideLegacySections() {
+    ['tvSection', 'newsSection'].forEach(function (id) {
+      const s = document.getElementById(id);
+      if (s) s.classList.add('hidden');
+    });
+  }
+  window.openLiveTvSection = function () { location.href = '/tv/'; };
+  window.openLiveNewsSection = function () { location.href = '/news/'; };
+  window.addEventListener('DOMContentLoaded', afaqHideLegacySections);
+  window.addEventListener('pageshow', function () {
+    afaqHideLegacySections();
+    try { if (!location.hash || location.hash === '#') window.scrollTo(0, 0); } catch (e) {}
+  });
+  window.addEventListener('popstate', function () {
+    afaqHideLegacySections();
+    try { if (!location.hash || location.hash === '#') window.scrollTo(0, 0); } catch (e) {}
   });
 })();

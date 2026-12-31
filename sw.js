@@ -1,10 +1,11 @@
-const CACHE_NAME = 'afaq-pwa-v68';
+const CACHE_NAME = 'afaq-pwa-v69';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/css/tailwind.min.css',
   '/js/app.js',
   '/data/articles-index.json',
+  '/data/pg-games-top.json',
   '/data/anime-guide.json',
   '/data/manga-guide.json',
   '/images/logo.webp',

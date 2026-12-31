@@ -5474,7 +5474,7 @@
       })
       .catch(() => {
         gmLoading = false;
-        setStatus('تعذّر تحميل الألعاب الآن (تحقق من الاتصال بالإنترنت). <button id="gmRetryBtn" type="button" class="mt-2 inline-block px-4 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-extrabold">إعادة المحاولة</button>', true);
+        setStatus('تعذّر تحميل الألعاب الآن (تحقق من الإنترنت أو أوقف مانع الإعلانات / AdGuard DNS). <button id="gmRetryBtn" type="button" class="mt-2 inline-block px-4 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-extrabold">إعادة المحاولة</button>', true);
         const rb = document.getElementById('gmRetryBtn');
         if (rb) rb.addEventListener('click', loadFeed);
       });
@@ -7479,23 +7479,44 @@ window.afaqQuickShare = function(title, url) {
 
     function loadData() {
       loading = true;
-      setStatus('⏳ جاري تحميل أشهر الألعاب (3,328 لعبة)...', true);
-      fetch('data/pg-games.json')
-        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(data => {
-          allGames = Array.isArray(data) ? data : [];
-          loaded = true;
-          loading = false;
-          setStatus('', false);
-          renderPills();
-          applyFilter();
+      setStatus('⏳ جاري تحميل الألعاب بسرعة...', true);
+      const loadFull = (hadTop) => {
+        fetch('data/pg-games.json')
+          .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(data => {
+            allGames = Array.isArray(data) ? data : [];
+            loaded = true;
+            loading = false;
+            setStatus('', false);
+            renderPills();
+            applyFilter();
+          })
+          .catch(() => {
+            loading = false;
+            if (hadTop) {
+              setStatus('تم عرض أول 60 لعبة بسرعة. لو ما ظهرت الصور جرّب إيقاف مانع الإعلانات أو AdGuard DNS.', true);
+            } else {
+              setStatus('تعذّر تحميل الألعاب. تحقق من الإنترنت أو جرّب إيقاف مانع الإعلانات / Private DNS. <button id="pgRetryBtn" type="button" class="mt-2 inline-block px-4 py-1.5 rounded-xl bg-amber-600 text-white text-xs font-extrabold">إعادة المحاولة</button>', true);
+              const rb = document.getElementById('pgRetryBtn');
+              if (rb) rb.addEventListener('click', loadData);
+            }
+          });
+      };
+      fetch('data/pg-games-top.json')
+        .then(r => { if (!r.ok) throw 0; return r.json(); })
+        .then(top => {
+          if (Array.isArray(top) && top.length) {
+            allGames = top;
+            loaded = true;
+            renderPills();
+            applyFilter();
+            setStatus('✨ تم عرض أول ' + top.length + ' لعبة فوراً — جاري تحميل باقي الألعاب...', true);
+            loadFull(true);
+          } else {
+            loadFull(false);
+          }
         })
-        .catch(() => {
-          loading = false;
-          setStatus('تعذّر تحميل ملف أشهر الألعاب. <button id="pgRetryBtn" type="button" class="mt-2 inline-block px-4 py-1.5 rounded-xl bg-amber-600 text-white text-xs font-extrabold">إعادة المحاولة</button>', true);
-          const rb = document.getElementById('pgRetryBtn');
-          if (rb) rb.addEventListener('click', loadData);
-        });
+        .catch(() => loadFull(false));
     }
 
     function renderPills() {

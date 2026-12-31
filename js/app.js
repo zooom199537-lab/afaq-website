@@ -3402,12 +3402,7 @@
   renderStreakUI();
 
   // Auto-open Daily Check-In popup on entry if user hasn't checked in today
-  setTimeout(() => {
-    const s = loadStreak();
-    if (s.lastDate !== todayKey()) {
-      openCheckinModal();
-    }
-  }, 650);
+  // Disabled auto-open popup: daily checkin modal now opens only when clicked by the user.
 
   // ================= 300 ANIME STORIES × 3 PARTS (20 MIN EACH) =================
   const ANIME_GENRES = ['الكل', 'أكشن', 'فانتازيا', 'غموض', 'دراما', 'مغامرات', 'خيال علمي'];

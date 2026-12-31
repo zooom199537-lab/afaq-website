@@ -170,55 +170,55 @@ export default {
       }
     }
 
-    // 1d. Live World Webcams API powered by YouTube Data API v3 (eventType=live ONLY, 30-min cache)
+    // 1d. Live World Webcams API powered by YouTube Data API v3 (eventType=live ONLY, smart fallback, 30-min cache)
     if (path === '/api/cams' && request.method === 'GET') {
       const code = (url.searchParams.get('country') || '').trim().toLowerCase().replace(/[^a-z]/g, '').slice(0, 4);
       const refresh = url.searchParams.get('refresh') === '1';
       const CAM_QUERIES = {
-        sa: 'Makkah Madinah Haram live cam',
-        tr: 'Istanbul Turkey live cam webcam',
-        ae: 'Dubai UAE live cam skyline',
-        eg: 'Egypt Cairo Pyramids Sharm live cam',
-        jo: 'Jordan Amman Aqaba live cam',
-        lb: 'Lebanon Beirut live cam',
-        ps: 'Jerusalem Al Aqsa live cam',
-        sy: 'Syria Damascus live',
-        iq: 'Iraq Baghdad Najaf Karbala live',
-        kw: 'Kuwait City live cam',
-        qa: 'Doha Qatar live cam',
-        bh: 'Bahrain Manama live cam',
-        om: 'Oman Muscat Salalah live cam',
-        ye: 'Yemen Sanaa Aden live',
-        ma: 'Morocco Marrakech Casablanca live cam',
-        dz: 'Algeria Algiers live cam',
-        tn: 'Tunisia Tunis live cam',
-        ly: 'Libya Tripoli live',
-        sd: 'Sudan Khartoum live',
-        us: 'New York Times Square EarthCam live cam',
-        gb: 'London UK live webcam',
-        fr: 'Paris Eiffel Tower live webcam',
-        de: 'Germany Berlin Munich live webcam',
-        it: 'Rome Venice Italy live webcam',
-        es: 'Barcelona Madrid Spain live webcam',
-        pt: 'Lisbon Portugal live webcam',
-        nl: 'Amsterdam Netherlands live webcam',
-        ch: 'Switzerland Alps live webcam',
-        at: 'Vienna Austria live webcam',
-        gr: 'Athens Santorini Greece live webcam',
-        se: 'Stockholm Sweden live webcam',
-        no: 'Norway Oslo Bergen live webcam',
-        pl: 'Warsaw Krakow Poland live webcam',
-        ru: 'Moscow Saint Petersburg live webcam',
-        jp: 'Tokyo Shibuya Japan live camera',
-        kr: 'Seoul South Korea live camera',
-        cn: 'Shanghai Beijing Hong Kong live cam',
-        th: 'Bangkok Phuket Thailand live cam',
-        my: 'Kuala Lumpur Malaysia live cam',
-        id: 'Bali Jakarta Indonesia live cam',
-        in: 'India Mumbai Delhi live cam',
-        au: 'Sydney Australia live webcam',
-        ca: 'Toronto Niagara Falls Canada live cam',
-        br: 'Rio de Janeiro Brazil live webcam'
+        sa: ['Makkah live', 'Saudi Arabia live'],
+        tr: ['Istanbul live', 'Turkey live'],
+        ae: ['Dubai live', 'UAE live'],
+        eg: ['Cairo live', 'Egypt live'],
+        jo: ['Amman live', 'Jordan live'],
+        lb: ['Beirut live', 'Lebanon live'],
+        ps: ['Jerusalem live', 'Al Aqsa live'],
+        sy: ['Damascus live', 'Syria live'],
+        iq: ['Baghdad live', 'Iraq live'],
+        kw: ['Kuwait live', 'Kuwait City live'],
+        qa: ['Doha live', 'Qatar live'],
+        bh: ['Bahrain live', 'Manama live'],
+        om: ['Muscat live', 'Oman live'],
+        ye: ['Yemen live', 'Sanaa live'],
+        ma: ['Morocco live', 'Marrakech live'],
+        dz: ['Algiers live', 'Algeria live'],
+        tn: ['Tunis live', 'Tunisia live'],
+        ly: ['Libya live', 'Tripoli live'],
+        sd: ['Sudan live', 'Khartoum live'],
+        us: ['Times Square live', 'New York live cam'],
+        gb: ['London live', 'UK live cam'],
+        fr: ['Paris live', 'Eiffel Tower live'],
+        de: ['Berlin live', 'Germany live cam'],
+        it: ['Rome live', 'Venice live cam'],
+        es: ['Madrid live', 'Barcelona live cam'],
+        pt: ['Lisbon live', 'Portugal live cam'],
+        nl: ['Amsterdam live', 'Netherlands live cam'],
+        ch: ['Switzerland live cam', 'Zurich live'],
+        at: ['Vienna live', 'Austria live cam'],
+        gr: ['Athens live', 'Santorini live cam'],
+        se: ['Stockholm live', 'Sweden live cam'],
+        no: ['Norway live cam', 'Oslo live'],
+        pl: ['Warsaw live', 'Poland live cam'],
+        ru: ['Moscow live', 'Russia live cam'],
+        jp: ['Tokyo live', 'Shibuya live cam'],
+        kr: ['Seoul live', 'Korea live cam'],
+        cn: ['Hong Kong live', 'Shanghai live'],
+        th: ['Bangkok live', 'Thailand live cam'],
+        my: ['Kuala Lumpur live', 'Malaysia live'],
+        id: ['Bali live', 'Jakarta live'],
+        in: ['Mumbai live', 'India live cam'],
+        au: ['Sydney live', 'Australia live cam'],
+        ca: ['Toronto live', 'Niagara Falls live'],
+        br: ['Rio de Janeiro live', 'Brazil live cam']
       };
       if (!code || !CAM_QUERIES[code]) {
         return Response.json({ ok: false, error: 'Unsupported country', cams: [] }, { status: 400 });
@@ -226,54 +226,76 @@ export default {
       if (!env.YOUTUBE_API_KEY) {
         return Response.json({ ok: false, error: 'YOUTUBE_API_KEY not configured', cams: [] }, { status: 503 });
       }
-      try {
-        const cache = caches.default;
-        const cacheKey = new Request(url.origin + '/__cache/cams/' + code, { method: 'GET' });
-        if (!refresh) {
-          const cached = await cache.match(cacheKey);
-          if (cached) return cached;
-        }
+
+      async function searchYtLive(q) {
         const ytUrl = new URL('https://www.googleapis.com/youtube/v3/search');
         ytUrl.searchParams.set('part', 'snippet');
         ytUrl.searchParams.set('type', 'video');
         ytUrl.searchParams.set('eventType', 'live');
         ytUrl.searchParams.set('videoEmbeddable', 'true');
-        ytUrl.searchParams.set('safeSearch', 'strict');
-        ytUrl.searchParams.set('maxResults', '8');
-        ytUrl.searchParams.set('q', CAM_QUERIES[code]);
+        ytUrl.searchParams.set('safeSearch', 'moderate');
+        ytUrl.searchParams.set('maxResults', '10');
+        ytUrl.searchParams.set('q', q);
         ytUrl.searchParams.set('key', env.YOUTUBE_API_KEY);
-
-        const upstream = await fetch(ytUrl.toString(), {
-          headers: { 'Accept': 'application/json' }
-        });
+        const upstream = await fetch(ytUrl.toString(), { headers: { 'Accept': 'application/json' } });
         if (!upstream.ok) {
-          return Response.json({ ok: false, error: 'YouTube API error', status: upstream.status, cams: [] }, { status: 502 });
+          let detail = '';
+          try { const errJ = await upstream.json(); detail = (errJ && errJ.error && errJ.error.message) || ''; } catch (e) {}
+          return { ok: false, status: upstream.status, detail, items: [] };
         }
         const json = await upstream.json();
+        return { ok: true, items: json.items || [] };
+      }
+
+      try {
+        const cache = caches.default;
+        const cacheKey = new Request(url.origin + '/__cache/cams_v2/' + code, { method: 'GET' });
+        if (!refresh) {
+          const cached = await cache.match(cacheKey);
+          if (cached) return cached;
+        }
+        const queries = CAM_QUERIES[code];
         const seen = new Set();
         const cams = [];
-        for (const item of (json.items || [])) {
-          const id = item && item.id && item.id.videoId;
-          if (!id || seen.has(id)) continue;
-          seen.add(id);
-          const sn = item.snippet || {};
-          cams.push({
-            id,
-            title: String(sn.title || 'Live Cam').slice(0, 90),
-            channel: String(sn.channelTitle || '').slice(0, 60),
-            thumb: (sn.thumbnails && sn.thumbnails.medium && sn.thumbnails.medium.url) || ''
-          });
-          if (cams.length >= 6) break;
+        let lastErr = null;
+        for (const q of queries) {
+          const res = await searchYtLive(q);
+          if (!res.ok) {
+            lastErr = res;
+            break;
+          }
+          for (const item of res.items) {
+            const id = item && item.id && item.id.videoId;
+            if (!id || seen.has(id)) continue;
+            seen.add(id);
+            const sn = item.snippet || {};
+            cams.push({
+              id,
+              title: String(sn.title || 'Live Cam').slice(0, 90),
+              channel: String(sn.channelTitle || '').slice(0, 60),
+              thumb: (sn.thumbnails && sn.thumbnails.medium && sn.thumbnails.medium.url) || ''
+            });
+            if (cams.length >= 6) break;
+          }
+          if (cams.length >= 2) break;
         }
-        const ttl = refresh ? 60 : 1800;
+        if (lastErr && cams.length === 0) {
+          return Response.json(
+            { ok: false, error: 'YouTube API error', status: lastErr.status, detail: lastErr.detail, cams: [] },
+            { status: 502, headers: { 'Cache-Control': 'no-store' } }
+          );
+        }
+        const ttl = cams.length > 0 ? (refresh ? 60 : 1800) : 30;
         const resp = Response.json(
           { ok: true, country: code, updated_at: new Date().toISOString(), count: cams.length, cams },
           { headers: { 'Cache-Control': 'public, max-age=' + ttl } }
         );
-        await cache.put(cacheKey, resp.clone());
+        if (cams.length > 0) {
+          await cache.put(cacheKey, resp.clone());
+        }
         return resp;
       } catch (err) {
-        return Response.json({ ok: false, error: 'Cams fetch failed', cams: [] }, { status: 502 });
+        return Response.json({ ok: false, error: 'Cams fetch failed', cams: [] }, { status: 502, headers: { 'Cache-Control': 'no-store' } });
       }
     }
 

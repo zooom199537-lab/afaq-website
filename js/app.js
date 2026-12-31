@@ -7027,73 +7027,128 @@ window.afaqQuickShare = function(title, url) {
   const shBtn = document.getElementById('nyShareBtn');
   const sparkBtn = document.getElementById('nySparkBtn');
 
-  const END_SHOW = new Date('2027-01-03T00:00:00').getTime();
-  const TARGET = new Date('2027-01-01T00:00:00').getTime();
+  const TARGET_NY = new Date('2027-01-01T00:00:00+03:00').getTime();
+  const END_FW = new Date('2027-01-02T00:00:00+03:00').getTime();
+  const TARGET_RAMADAN = new Date('2027-02-08T00:00:00+03:00').getTime();
 
-  // Lightweight 4-second confetti burst
-  function launchConfetti() {
+  // Lightweight 10-second fireworks canvas (zero external libs, dismissible)
+  function launchConfetti(onDone) {
+    if (document.getElementById('afaqFwCanvas')) return;
     const cv = document.createElement('canvas');
+    cv.id = 'afaqFwCanvas';
     cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:120;';
     cv.width = window.innerWidth; cv.height = window.innerHeight;
     document.body.appendChild(cv);
+
+    const skip = document.createElement('button');
+    skip.type = 'button';
+    skip.textContent = '✕ تخطي';
+    skip.style.cssText = 'position:fixed;top:14px;left:14px;z-index:121;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(14,27,32,.75);color:#fff;font-weight:800;font-size:12px;cursor:pointer;';
+    document.body.appendChild(skip);
+
     const ctx = cv.getContext('2d');
-    const colors = ['#facc15','#38bdf8','#f43f5e','#34d399','#a78bfa','#fb923c'];
-    const parts = Array.from({ length: 75 }, () => ({
-      x: Math.random() * cv.width, y: -10 - Math.random() * 140,
-      vx: (Math.random() - 0.5) * 4, vy: 2.5 + Math.random() * 3.5,
-      r: 3 + Math.random() * 4, c: colors[Math.floor(Math.random() * colors.length)]
-    }));
+    const colors = ['#facc15','#38bdf8','#f43f5e','#34d399','#a78bfa','#fb923c','#ffffff'];
+    let particles = [];
+    let stopped = false;
+
+    function burst() {
+      const bx = cv.width * (0.15 + Math.random() * 0.7);
+      const by = cv.height * (0.12 + Math.random() * 0.45);
+      const base = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < 42; i++) {
+        const ang = (Math.PI * 2 * i) / 42 + Math.random() * 0.15;
+        const spd = 2.0 + Math.random() * 4.5;
+        particles.push({
+          x: bx, y: by,
+          vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+          alpha: 1, r: 2.2 + Math.random() * 2.2,
+          c: i % 3 === 0 ? colors[Math.floor(Math.random() * colors.length)] : base
+        });
+      }
+    }
+
+    function finish() {
+      if (stopped) return;
+      stopped = true;
+      clearInterval(burstTimer);
+      cv.remove();
+      skip.remove();
+      if (typeof onDone === 'function') onDone();
+    }
+    skip.addEventListener('click', finish);
+
+    burst();
+    const burstTimer = setInterval(() => { if (!stopped) burst(); }, 850);
     const t0 = Date.now();
     (function frame() {
+      if (stopped) return;
       ctx.clearRect(0, 0, cv.width, cv.height);
-      parts.forEach(p => {
-        p.x += p.vx; p.y += p.vy;
+      particles = particles.filter(p => p.alpha > 0.04);
+      for (const p of particles) {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.alpha -= 0.015;
+        ctx.globalAlpha = Math.max(0, p.alpha);
         ctx.fillStyle = p.c;
-        ctx.fillRect(p.x, p.y, p.r, p.r * 1.4);
-      });
-      if (Date.now() - t0 < 3800) requestAnimationFrame(frame);
-      else cv.remove();
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      if (Date.now() - t0 < 10000) requestAnimationFrame(frame);
+      else finish();
     })();
   }
 
   if (banner && txt) {
-    if (Date.now() > END_SHOW) {
+    if (Date.now() > TARGET_RAMADAN + 86400000 * 30) {
       banner.style.display = 'none';
     } else {
       const NY_I18N = {
-        ar: { pre: 'باقي على 2027:', d: 'ي', h: 'س', m: 'د', s: 'ث', done: 'كل عام وأنتم بخير — أهلاً بعام 2027!' },
-        tr: { pre: "2027'ye kalan:", d: 'g', h: 's', m: 'd', s: 'sn', done: 'Mutlu Yıllar — Hoş geldin 2027!' },
-        en: { pre: '2027 in:', d: 'd', h: 'h', m: 'm', s: 's', done: 'Happy New Year — Welcome 2027!' },
-        fr: { pre: '2027 dans :', d: 'j', h: 'h', m: 'm', s: 's', done: 'Bonne année 2027 !' },
-        es: { pre: '2027 en:', d: 'd', h: 'h', m: 'm', s: 's', done: '¡Feliz Año Nuevo 2027!' },
-        de: { pre: '2027 in:', d: 'T', h: 'Std', m: 'Min', s: 'Sek', done: 'Frohes neues Jahr 2027!' },
-        it: { pre: '2027 tra:', d: 'g', h: 'h', m: 'm', s: 's', done: 'Buon Anno 2027!' },
-        pt: { pre: '2027 em:', d: 'd', h: 'h', m: 'm', s: 's', done: 'Feliz Ano Novo 2027!' },
-        ru: { pre: 'До 2027:', d: 'д', h: 'ч', m: 'м', s: 'с', done: 'С Новым 2027 годом!' },
-        id: { pre: '2027 dalam:', d: 'h', h: 'j', m: 'm', s: 'd', done: 'Selamat Tahun Baru 2027!' },
-        fa: { pre: 'تا ۲۰۲۷:', d: 'ر', h: 'س', m: 'د', s: 'ث', done: 'سال نو ۲۰۲۷ مبارک!' },
-        ur: { pre: '2027 میں:', d: 'دن', h: 'گھ', m: 'م', s: 'س', done: 'نیا سال 2027 مبارک!' },
+        ar: { pre: 'باقي على 2027:', rpre: '🌙 باقي على رمضان 1448:', d: 'ي', h: 'س', m: 'د', s: 'ث', done: 'كل عام وأنتم بخير — أهلاً بعام 2027! 🎆', rdone: 'رمضان مبارك 1448! 🌙' },
+        tr: { pre: "2027'ye kalan:", rpre: "🌙 Ramazan 2027'ye kalan:", d: 'g', h: 's', m: 'd', s: 'sn', done: 'Mutlu Yıllar — Hoş geldin 2027! 🎆', rdone: 'Hayırlı Ramazanlar! 🌙' },
+        en: { pre: '2027 in:', rpre: '🌙 Ramadan 2027 in:', d: 'd', h: 'h', m: 'm', s: 's', done: 'Happy New Year — Welcome 2027! 🎆', rdone: 'Ramadan Mubarak! 🌙' },
       };
       txt.classList.add('notranslate');
       txt.setAttribute('translate', 'no');
+      let fwPlaying = false;
+      function fmtLeft(ms, L) {
+        const d = Math.floor(ms / 86400000);
+        const h = Math.floor((ms % 86400000) / 3600000);
+        const m = Math.floor((ms % 3600000) / 60000);
+        const s = Math.floor((ms % 60000) / 1000);
+        return d + L.d + ' ' + String(h).padStart(2,'0') + L.h + ' ' + String(m).padStart(2,'0') + L.m + ' ' + String(s).padStart(2,'0') + L.s;
+      }
       function updNy() {
         let lang = (typeof activeLang !== 'undefined' && activeLang) || localStorage.getItem('afaq_lang') || document.documentElement.lang || 'ar';
         if (!NY_I18N[lang]) lang = 'ar';
         const L = NY_I18N[lang];
-        const diff = TARGET - Date.now();
-        if (diff <= 0) {
-          txt.textContent = L.done;
-          if (!sessionStorage.getItem('ny27_boom')) {
-            sessionStorage.setItem('ny27_boom', '1');
-            launchConfetti();
-          }
+        const now = Date.now();
+        const diffNy = TARGET_NY - now;
+        if (diffNy > 0) {
+          txt.textContent = L.pre + ' ' + fmtLeft(diffNy, L);
           return;
         }
-        const d = Math.floor(diff / 86400000);
-        const h = Math.floor((diff % 86400000) / 3600000);
-        const m = Math.floor((diff % 3600000) / 60000);
-        const s = Math.floor((diff % 60000) / 1000);
-        txt.textContent = L.pre + ' ' + d + L.d + ' ' + String(h).padStart(2,'0') + L.h + ' ' + String(m).padStart(2,'0') + L.m + ' ' + String(s).padStart(2,'0') + L.s;
+        // New Year 2027 arrived: show 10s fireworks once on 2027-01-01, then switch to Ramadan 1448
+        if (now < END_FW && !fwPlaying) {
+          let seen = false;
+          try { seen = localStorage.getItem('afaq_ny27_fw_seen') === '1'; } catch(e) {}
+          if (!seen) {
+            fwPlaying = true;
+            try { localStorage.setItem('afaq_ny27_fw_seen', '1'); } catch(e) {}
+            txt.textContent = L.done;
+            launchConfetti(() => { fwPlaying = false; updNy(); });
+            return;
+          }
+        }
+        if (fwPlaying) {
+          txt.textContent = L.done;
+          return;
+        }
+        const diffRam = TARGET_RAMADAN - now;
+        if (diffRam > 0) {
+          txt.textContent = L.rpre + ' ' + fmtLeft(diffRam, L);
+        } else {
+          txt.textContent = L.rdone;
+        }
       }
       updNy();
       setInterval(updNy, 1000);

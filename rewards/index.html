@@ -506,15 +506,15 @@
           <div class="c-title">واجهت مشكلة أو خطأ؟</div>
           <div class="c-desc">إذا صادفك أي خطأ أو مشكلة في الموقع، تواصل معنا مباشرة على تلجرام (@IIIEL) لنحلّها لك بأسرع وقت!</div>
         </div>
-        <a class="c-btn" href="https://t.me/IIIEl" target="_blank" rel="noopener">تواصل معنا على تلجرام</a>
+        <a class="c-btn" href="https://t.me/IIIEL" target="_blank" rel="noopener">تواصل معنا على تلجرام</a>
       </div>
     </section>
 
     <!-- Referral -->
     <div class="ref-box">
       <div style="flex:1;min-width:220px;">
-        <div style="font-size:15px;font-weight:900;color:#fde047;">🎁 شارك الرابط واحصل على +20 نقطة هدية!</div>
-        <div id="refSubText" style="font-size:12.5px;color:#cbd5e1;margin-top:3px;">سجّل دخولك وانسخ رابطك الخاص — شاركه مع أصدقائك واحصل على +20 نقطة هدية مع كل صديق جديد يسجّل عن طريقك!</div>
+        <div style="font-size:15px;font-weight:900;color:#fde047;">🎁 شارك الرابط واحصل على +30 نقطة عندما يجمع صديقك 400 نقطة!</div>
+        <div id="refSubText" style="font-size:12.5px;color:#cbd5e1;margin-top:3px;">سجّل دخولك وانسخ رابطك الخاص — شاركه مع أصدقائك واحصل على +30 نقطة هدية عن كل صديق جديد يجمع 400 نقطة!</div>
       </div>
       <div style="display:flex;gap:8px;flex:1;min-width:240px;">
         <input class="ref-input" id="refInput" readonly value="https://ffaa1.com/rewards/" />
@@ -523,7 +523,7 @@
     </div>
 
     <!-- Withdrawals -->
-    <h2 class="sec-title">🔒 طرق السحب المالي (تفتح تلقائياً عند الوصول للحد الأدنى)</h2>
+    <h2 class="sec-title">💸 سحب الأرباح وطرق السحب (تفتح تلقائياً عند الوصول للحد الأدنى)</h2>
     <section class="w-grid" id="withdrawGrid"></section>
 
     <!-- Gift Cards & Game Top-Ups -->
@@ -573,7 +573,7 @@
         <div style="margin:12px 0;padding:11px 13px;border-radius:14px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.38);font-size:12.5px;line-height:1.75;color:#e0f2fe;">
           <strong style="color:#7dd3fc;">⚡ لتسليم هديتك بأسرع وقت:</strong><br/>
           بعد إرسال الطلب، افتح تلجرام واترك لنا <strong>بريدك الإلكتروني المسجّل في الموقع</strong> برسالة قصيرة ليتم التحقق والرد عليك فوراً.
-          <a href="https://t.me/IIIEl" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 12px;border-radius:10px;background:#229ED9;color:#fff;font-weight:800;font-size:12px;text-decoration:none;">✈️ تواصل عبر تلجرام (@IIIEL)</a>
+          <a href="https://t.me/IIIEL" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 12px;border-radius:10px;background:#229ED9;color:#fff;font-weight:800;font-size:12px;text-decoration:none;">✈️ تواصل عبر تلجرام (@IIIEL)</a>
         </div>
         <form onsubmit="submitWithdraw(event)">
           <input type="hidden" id="wMethod" />
@@ -596,7 +596,7 @@
         </p>
         <div id="wSuccessSummary" style="margin:0 0 12px;padding:10px 12px;border-radius:12px;background:rgba(15,23,42,0.75);border:1px solid rgba(148,163,184,0.3);font-size:12px;color:#cbd5e1;direction:ltr;word-break:break-all;"></div>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <a id="wTgDirectLink" href="https://t.me/IIIEl" target="_blank" rel="noopener noreferrer" class="c-btn" style="display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#229ED9,#0284c7);color:#fff;text-decoration:none;font-weight:800;">
+          <a id="wTgDirectLink" href="https://t.me/IIIEL" target="_blank" rel="noopener noreferrer" class="c-btn" style="display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#229ED9,#0284c7);color:#fff;text-decoration:none;font-weight:800;">
             ✈️ أرسل إيميلك على تلجرام (@IIIEL) للرد السريع
           </a>
           <button type="button" class="c-btn" onclick="copyWithdrawEmail()" style="background:rgba(255,255,255,0.08);border:1px solid rgba(148,163,184,0.35);color:#f8fafc;">📋 نسخ الإيميل المسجّل</button>
@@ -683,21 +683,21 @@
     ];
 
     const METHODS = [
-      { id: 'binance', name: 'Binance (USDT / Pay)', minPts: 5000, icon: '🟡', destLabel: 'عنوان محفظة USDT أو Pay ID', destPh: 'مثال: 123456789 أو TRC20...' },
-      { id: 'paribu',  name: 'Paribu (تركيا)',       minPts: 5000, icon: '🟢', destLabel: 'عنوان محفظة Paribu (USDT)', destPh: 'عنوان USDT TRC20...' },
+      { id: 'binance', name: 'Binance Pay (مجاني بدون رسوم)', minPts: 5000, icon: '🟡', destLabel: 'Binance Pay ID (لتفادي رسوم الشبكة)', destPh: 'مثال: 123456789' },
+      { id: 'paribu',  name: 'Paribu (USDT - تركيا)', minPts: 10000, icon: '🟢', destLabel: 'عنوان محفظة Paribu (USDT TRC20 — يشمل رسوم الشبكة)', destPh: 'عنوان USDT TRC20...' },
       { id: 'payeer',  name: 'Payeer (USD)',         minPts: 5000, icon: '🔵', destLabel: 'رقم حساب Payeer', destPh: 'مثال: P10000000' },
       { id: 'papara',  name: 'تحويل محلي / Papara',  minPts: 10500, icon: '💳', destLabel: 'رقم حساب Papara / IBAN', destPh: 'رقم الحساب أو IBAN...' }
     ];
 
     const GIFT_CARDS = [
-      { id: 'steam',      name: 'بطاقة Steam (ستيم)',           minPts: 5500,  icon: '🎮', destLabel: 'البريد الإلكتروني لاستلام كود Steam', destPh: 'you@example.com' },
-      { id: 'googleplay', name: 'بطاقة Google Play (جوجل)',     minPts: 5500,  icon: '📱', destLabel: 'البريد الإلكتروني لاستلام كود Google Play', destPh: 'you@example.com' },
-      { id: 'pubg',       name: 'شدات ببجي PUBG Mobile UC',     minPts: 5500,  icon: '🪖', destLabel: 'معرّف اللاعب (Player ID) في ببجي', destPh: 'مثال: 5123456789' },
-      { id: 'freefire',   name: 'جواهر فري فاير Free Fire',     minPts: 5500,  icon: '🔥', destLabel: 'معرّف اللاعب (Player ID) في فري فاير', destPh: 'مثال: 1234567890' },
-      { id: 'roblox',     name: 'بطاقة Roblox (روبوكس)',        minPts: 5500,  icon: '🧱', destLabel: 'البريد الإلكتروني أو اسم المستخدم في Roblox', destPh: 'you@example.com أو @username' },
-      { id: 'mlbb',       name: 'جواهر Mobile Legends (MLBB)',  minPts: 5500,  icon: '⚔️', destLabel: 'Player ID + Zone ID في موبايل ليجندز', destPh: 'مثال: 123456789 (1234)' },
-      { id: 'psn',        name: 'بطاقة PlayStation Store',      minPts: 10500, icon: '🕹️', destLabel: 'البريد الإلكتروني لاستلام كود PlayStation', destPh: 'you@example.com' },
-      { id: 'xbox',       name: 'بطاقة Xbox / Microsoft',       minPts: 10500, icon: '🟩', destLabel: 'البريد الإلكتروني لاستلام كود Xbox', destPh: 'you@example.com' }
+      { id: 'steam',      name: 'بطاقة Steam (ستيم)',           minPts: 6000,  icon: '🎮', destLabel: 'البريد الإلكتروني لاستلام كود Steam', destPh: 'you@example.com' },
+      { id: 'googleplay', name: 'بطاقة Google Play (جوجل)',     minPts: 6000,  icon: '📱', destLabel: 'البريد الإلكتروني لاستلام كود Google Play', destPh: 'you@example.com' },
+      { id: 'pubg',       name: 'شدات ببجي PUBG Mobile UC',     minPts: 6000,  icon: '🪖', destLabel: 'معرّف اللاعب (Player ID) في ببجي', destPh: 'مثال: 5123456789' },
+      { id: 'freefire',   name: 'جواهر فري فاير Free Fire',     minPts: 6000,  icon: '🔥', destLabel: 'معرّف اللاعب (Player ID) في فري فاير', destPh: 'مثال: 1234567890' },
+      { id: 'roblox',     name: 'بطاقة Roblox (روبوكس)',        minPts: 6000,  icon: '🧱', destLabel: 'البريد الإلكتروني أو اسم المستخدم في Roblox', destPh: 'you@example.com أو @username' },
+      { id: 'mlbb',       name: 'جواهر Mobile Legends (MLBB)',  minPts: 6000,  icon: '⚔️', destLabel: 'Player ID + Zone ID في موبايل ليجندز', destPh: 'مثال: 123456789 (1234)' },
+      { id: 'psn',        name: 'بطاقة PlayStation Store',      minPts: 11500, icon: '🕹️', destLabel: 'البريد الإلكتروني لاستلام كود PlayStation', destPh: 'you@example.com' },
+      { id: 'xbox',       name: 'بطاقة Xbox / Microsoft',       minPts: 11500, icon: '🟩', destLabel: 'البريد الإلكتروني لاستلام كود Xbox', destPh: 'you@example.com' }
     ];
 
     let currentUser = null;
@@ -745,7 +745,7 @@
         btns.innerHTML = `<button class="c-btn danger" style="width:auto;padding:8px 16px;" onclick="signOutUser()">تسجيل الخروج</button>`;
         if (topBtn) topBtn.style.display = 'none';
         refInp.value = `https://ffaa1.com/rewards/?ref=${currentUser.id}`;
-        if (refSub) refSub.textContent = '✅ رابطك جاهز! شاركه مع أصدقائك واحصل على +20 نقطة هدية مع كل صديق جديد يسجّل عن طريقك.';
+        if (refSub) refSub.textContent = '✅ رابطك جاهز! شاركه مع أصدقائك واحصل على +30 نقطة هدية عن كل صديق جديد يجمع 400 نقطة.';
       } else {
         // Move login prompt back to TOP when signed out
         if (topSlot && banner.parentElement !== topSlot) topSlot.appendChild(banner);
@@ -762,8 +762,9 @@
           topBtn.onclick = () => openAuthModal('login');
         }
         refInp.value = 'https://ffaa1.com/rewards/';
-        if (refSub) refSub.textContent = 'سجّل دخولك وانسخ رابطك الخاص — شاركه مع أصدقائك واحصل على +20 نقطة هدية مع كل صديق جديد يسجّل عن طريقك!';
+        if (refSub) refSub.textContent = 'سجّل دخولك وانسخ رابطك الخاص — شاركه مع أصدقائك واحصل على +30 نقطة هدية عن كل صديق جديد يجمع 400 نقطة!';
       }
+      if (typeof renderWallet === 'function') renderWallet();
     }
 
     function renderWallet() {
@@ -793,7 +794,7 @@
               <div class="w-name">${m.icon} ${m.name}</div>
               <div class="w-min">الحد الأدنى: ${m.minPts.toLocaleString('en-US')} نقطة ($${needUsd}) ${m.minPts % 1000 === 500 ? '<span style="color:#94a3b8;font-size:11px;">(شامل رسوم الكود)</span>' : ''}</div>
               <button class="c-btn ${ok ? 'gold' : ''}" ${ok ? '' : 'disabled'} onclick="openWithdrawModal('${m.id}', '${m.name}', ${m.minPts})">
-                ${!currentUser ? 'سجّل الدخول أولاً' : (ok ? ctaText : `يتبقى ${rem.toLocaleString('en-US')} نقطة`)}
+                ${!currentUser ? '🔒 سجّل الدخول أولاً' : (ok ? '✅ ' + ctaText : `🔒 مقفل — يتبقى ${rem.toLocaleString('en-US')} نقطة للسحب`)}
               </button>
             </div>
           `;
@@ -979,7 +980,7 @@
         const mName = item ? item.name : method;
         const msgText = `مرحباً، قدّمت طلب سحب (${mName} - ${points.toLocaleString('en-US')} نقطة) من موسوعة آفاق. بريدي المسجّل: ${userEmail}`;
         const tgLink = document.getElementById('wTgDirectLink');
-        if (tgLink) tgLink.href = 'https://t.me/IIIEl?text=' + encodeURIComponent(msgText);
+        if (tgLink) tgLink.href = 'https://t.me/IIIEL?text=' + encodeURIComponent(msgText);
         const sumEl = document.getElementById('wSuccessSummary');
         if (sumEl) sumEl.textContent = userEmail || '—';
         const fv = document.getElementById('wFormView');
@@ -1025,6 +1026,16 @@
         await refreshWallet(false);
       });
     }
+    try {
+      fetch('https://open.er-api.com/v6/latest/USD')
+        .then(r => r.json())
+        .then(d => {
+          if (d && d.rates) {
+            CURRENCIES.forEach(c => { if (d.rates[c.code]) c.rate = Number(d.rates[c.code]); });
+            if (typeof renderWallet === 'function') renderWallet();
+          }
+        }).catch(() => {});
+    } catch(e) {}
     init();
   </script>
 <script>(function(){try{var p=JSON.stringify({path:location.pathname,ref:document.referrer||""});if(navigator.sendBeacon){navigator.sendBeacon("/api/track",new Blob([p],{type:"application/json"}));}else{fetch("/api/track",{method:"POST",headers:{"Content-Type":"application/json"},body:p,keepalive:true}).catch(function(){});}}catch(e){}})();</script>

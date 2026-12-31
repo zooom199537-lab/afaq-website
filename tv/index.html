@@ -173,13 +173,52 @@
       color: #0f172a !important;
       border-color: rgba(15, 23, 42, 0.18) !important;
     }
+
+    .countries {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 7px !important;
+      margin-bottom: 14px !important;
+      justify-content: flex-start !important;
+    }
+    .cc-btn {
+      padding: 7px 12px !important;
+      border-radius: 999px !important;
+      font-size: 12px !important;
+      font-weight: 800 !important;
+      gap: 6px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      width: auto !important;
+    }
+    .cc-btn img { width: 18px !important; height: 12px !important; border-radius: 2px !important; }
+    .cc-btn.active {
+      background: linear-gradient(135deg, #be123c, #e11d48) !important;
+      border-color: #fda4af !important;
+      box-shadow: 0 0 14px rgba(244, 63, 94, 0.45) !important;
+    }
+    .tv-brand-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 5px 11px; border-radius: 10px;
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      border: 1.5px solid #fda4af;
+      color: #fff; font-size: 15px; font-weight: 900; letter-spacing: 1px;
+      box-shadow: 0 0 18px rgba(244, 63, 94, 0.45);
+      line-height: 1;
+    }
+    #tvPassiveAdBelow {
+      margin-top: 10px; padding: 6px; border-radius: 12px;
+      background: rgba(255,255,255,.04); border: 1px dashed rgba(251,113,133,.32);
+      text-align: center; overflow: hidden; max-height: 220px; overflow-y: auto;
+    }
+    #tvPassiveAdBelow img { max-width: 100% !important; max-height: 150px !important; object-fit: contain !important; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header class="hero">
       <div class="brand">
-        <span style="font-size:34px;line-height:1;">📺</span>
+        <span class="tv-brand-badge">TV</span>
         <div>
           <h1><span>التلفزيون المباشر</span><span class="live-pill">● بث حي مفتوح</span></h1>
           <p>شاهد قنوات البث المجاني المفتوح من <strong>37 دولة</strong> بالإضافة إلى <strong>الأخبار، الوثائقيات، الرياضة المفتوحة، الأطفال، والثقافة</strong> — روابط رسمية متجدّدة بدون تسجيل أو تحميل.</p>
@@ -210,7 +249,7 @@
           <button id="closePlayerBtn" class="btn" type="button">إغلاق</button>
         </div>
       </div>
-      <div id="tvPassiveAdBelow" style="margin-top:10px;padding:6px;border-radius:12px;border:1px dashed rgba(251,113,133,.28);text-align:center;font-size:10px;color:#cbd5e1;overflow:hidden;">مساحة إعلان هادئة أسفل المشغّل (خارج البث — لا تقطع المشاهدة)</div>
+      <div id="tvPassiveAdBelow"><div style="font-size:10px;opacity:.6;margin-bottom:4px;">إعلان</div><div id="tvPassiveAdHost"></div></div>
     </section>
 
     <div class="section-head">
@@ -360,6 +399,10 @@
         adGo.disabled = true;
         adGo.textContent = 'انتظر (' + left + ')...';
         adModal.classList.add('show');
+        try {
+          const liveAd = document.getElementById('container-80418b4d2a821779103ea11921362980');
+          if (adSlot && liveAd && liveAd.parentNode !== adSlot) adSlot.appendChild(liveAd);
+        } catch (e) {}
         if (!adSlot.dataset.loaded) {
           adSlot.dataset.loaded = '1';
           const sc = document.createElement('script');
@@ -388,6 +431,21 @@
       function play(ch) {
         runGate(function () {
           panel.classList.add('show');
+          try {
+            const pHost = document.getElementById('tvPassiveAdHost');
+            const liveAd = document.getElementById('container-80418b4d2a821779103ea11921362980');
+            if (pHost && liveAd) {
+              pHost.appendChild(liveAd);
+              if (!adSlot.dataset.loaded) {
+                adSlot.dataset.loaded = '1';
+                const sc = document.createElement('script');
+                sc.async = true;
+                sc.setAttribute('data-cfasync', 'false');
+                sc.src = 'https://bauval.org/21/80418b4d2a821779103ea11921362980';
+                pHost.appendChild(sc);
+              }
+            }
+          } catch (e) {}
           pTitle.textContent = '📺 ' + ch.name;
           pStatus.textContent = '⏳ جاري الاتصال بالبث المباشر...';
           rawLink.href = ch.url;

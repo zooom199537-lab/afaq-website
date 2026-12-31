@@ -258,6 +258,33 @@
       color: #0f172a !important;
       border-color: rgba(15, 23, 42, 0.18) !important;
     }
+
+    .countries-grid {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 7px !important;
+      justify-content: flex-start !important;
+    }
+    .country-card {
+      padding: 7px 12px !important;
+      border-radius: 999px !important;
+      display: inline-flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      gap: 6px !important;
+      width: auto !important;
+      min-height: 0 !important;
+    }
+    .country-card .c-flag { margin: 0 !important; font-size: 16px !important; line-height: 1 !important; }
+    .country-card .c-flag img { width: 18px !important; height: 12px !important; border-radius: 2px !important; }
+    .country-card .c-name { font-size: 12px !important; font-weight: 800 !important; margin: 0 !important; }
+    .country-card .c-sub,
+    .country-card .country-sub { display: none !important; }
+    .country-card:hover,
+    .country-card.active {
+      border-color: #5eead4 !important;
+      box-shadow: 0 0 14px rgba(20, 184, 166, 0.42) !important;
+    }
   </style>
 </head>
 <body>

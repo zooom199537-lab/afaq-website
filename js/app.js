@@ -5560,20 +5560,29 @@
   if (gmSearchInput) gmSearchInput.addEventListener('input', e => { gmSearch = e.target.value || ''; renderGmGrid(); });
   if (closeBtn) closeBtn.addEventListener('click', closePlayer);
   if (modal) modal.addEventListener('click', e => { if (e.target === modal) closePlayer(); });
-  // Auto-load modern GameMonetize games whenever the user opens the Games section
-  document.querySelectorAll('[data-mode="games"]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (!gmLoaded && !gmLoading && !gmWrap.classList.contains('hidden')) loadFeed();
-    });
-  });
+  // Auto-load modern GameMonetize games reliably across all phones (click, load, Back/pageshow, observer)
   const gmSec = document.getElementById('gamesSection');
+  function ensureGmLoaded(force) {
+    if (gmLoading) return;
+    const gridEmpty = !gmGrid || !gmGrid.children || gmGrid.children.length === 0;
+    const gmVisible = gmWrap && !gmWrap.classList.contains('hidden');
+    const secVisible = !gmSec || !gmSec.classList.contains('hidden');
+    if (force || ((!gmLoaded || gridEmpty) && gmVisible && secVisible)) {
+      loadFeed();
+    }
+  }
+  document.querySelectorAll('[data-mode="games"]').forEach(btn => {
+    btn.addEventListener('click', () => setTimeout(() => ensureGmLoaded(false), 60));
+  });
   if (gmSec && typeof MutationObserver !== 'undefined') {
     new MutationObserver(() => {
-      if (!gmSec.classList.contains('hidden') && !gmLoaded && !gmLoading && !gmWrap.classList.contains('hidden')) {
-        loadFeed();
-      }
+      if (!gmSec.classList.contains('hidden')) setTimeout(() => ensureGmLoaded(false), 40);
     }).observe(gmSec, { attributes: true, attributeFilter: ['class'] });
   }
+  window.addEventListener('pageshow', () => setTimeout(() => ensureGmLoaded(false), 120));
+  window.addEventListener('popstate', () => setTimeout(() => ensureGmLoaded(false), 120));
+  setTimeout(() => ensureGmLoaded(false), 250);
+  setTimeout(() => { if (!gmLoaded && gmSec && !gmSec.classList.contains('hidden')) ensureGmLoaded(false); }, 900);
 
   const gmExitFsBtn = document.getElementById('gmExitFsBtn');
   function toggleGmFs(forceExit) {

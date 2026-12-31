@@ -6240,30 +6240,38 @@ window.loadSectionSocialBar = function() {
   const bnSaved = document.getElementById('bnSavedBtn');
   const bnAbout = document.getElementById('bnAboutBtn');
 
+  window.__afaqBnReady = true;
   if (bnHome) bnHome.addEventListener('click', () => {
     setBnActive('bnHomeBtn');
-    collapseHomeContent();
-    (el('readerView') && !el('readerView').classList.contains('hidden') ? el('readerView').scrollIntoView({ behavior: 'auto', block: 'start' }) : window.scrollTo(0, 0));
+    try { collapseHomeContent(); } catch (e) {}
+    const rv = document.getElementById('readerView');
+    if (rv && !rv.classList.contains('hidden')) rv.classList.add('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
   if (bnSearch) bnSearch.addEventListener('click', () => {
     setBnActive('bnSearchBtn');
-    (el('readerView') && !el('readerView').classList.contains('hidden') ? el('readerView').scrollIntoView({ behavior: 'auto', block: 'start' }) : window.scrollTo(0, 0));
+    const rv = document.getElementById('readerView');
+    if (rv && !rv.classList.contains('hidden')) rv.classList.add('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     setTimeout(() => {
       const inp = (window.innerWidth < 768 ? document.getElementById('searchInputMobile') : document.getElementById('searchInput')) || document.getElementById('searchInputMobile') || document.getElementById('searchInput');
       if (inp) { inp.focus(); inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-    }, 250);
+    }, 220);
   });
   if (bnSaved) bnSaved.addEventListener('click', () => {
     setBnActive('bnSavedBtn');
     const sb = document.getElementById('openSavedBtn');
     if (sb) sb.click();
-    revealArticlesAndScroll();
+    try { revealArticlesAndScroll(); } catch (e) {}
   });
   if (bnAbout) bnAbout.addEventListener('click', () => {
     setBnActive('bnAboutBtn');
-    if (typeof switchMainMode === 'function') switchMainMode('about');
+    try { if (typeof switchMainMode === 'function') switchMainMode('about'); } catch (e) {}
     const ab = document.getElementById('aboutSection');
-    if (ab) setTimeout(() => ab.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+    if (ab) {
+      ab.classList.remove('hidden');
+      setTimeout(() => ab.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+    }
   });
 })();
 

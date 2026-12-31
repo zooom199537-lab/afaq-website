@@ -901,7 +901,9 @@
     bottom: 0;
     left: 0;
     right: 0;
-    z-index: 60;
+    z-index: 99980 !important;
+    pointer-events: auto !important;
+    touch-action: manipulation;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     align-items: center;
@@ -918,6 +920,9 @@
     box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.38);
   }
   #afaqBottomNav button {
+    pointer-events: auto !important;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -3511,7 +3516,49 @@
 </nav>
 
 
-<script src="js/app.js?v=66" defer></script>
+<script id="afaqBottomNavFallback">
+(function(){
+  function setActive(id){
+    ['bnHomeBtn','bnSearchBtn','bnSavedBtn','bnAboutBtn'].forEach(function(k){
+      var b = document.getElementById(k);
+      if (b) b.classList.toggle('bn-active', k === id);
+    });
+  }
+  function bind(id, fn){
+    var b = document.getElementById(id);
+    if (!b) return;
+    b.addEventListener('click', function(ev){
+      if (window.__afaqBnReady) return;
+      ev.preventDefault();
+      setActive(id);
+      fn();
+    });
+  }
+  bind('bnHomeBtn', function(){
+    var rv = document.getElementById('readerView');
+    if (rv && !rv.classList.contains('hidden')) rv.classList.add('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  bind('bnSearchBtn', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(function(){
+      var inp = (window.innerWidth < 768 ? document.getElementById('searchInputMobile') : document.getElementById('searchInput')) || document.getElementById('searchInputMobile') || document.getElementById('searchInput');
+      if (inp) { inp.focus(); inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    }, 180);
+  });
+  bind('bnSavedBtn', function(){
+    var sb = document.getElementById('openSavedBtn');
+    if (sb) sb.click();
+    var t = document.getElementById('catalogControls') || document.getElementById('articlesGrid');
+    if (t) { t.classList.remove('hidden'); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+  bind('bnAboutBtn', function(){
+    var ab = document.getElementById('aboutSection');
+    if (ab) { ab.classList.remove('hidden'); ab.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+})();
+</script>
+<script src="js/app.js?v=68" defer></script>
 <div id="afaqShareToast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#0f4c5c] text-white text-xs font-extrabold shadow-lg">✓ تم نسخ الرابط</div>
 <!-- New Year 2027 Greeting Card Maker Modal -->
 <div id="nyCardModal" class="hidden" style="position:fixed;inset:0;z-index:90;background:rgba(2,6,23,0.72);display:none;align-items:center;justify-content:center;padding:16px;">

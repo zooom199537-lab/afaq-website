@@ -216,6 +216,9 @@
     html, body { overflow-x: hidden !important; max-width: 100% !important; }
     .wrap, .hero, .player-panel, .countries, .grid, .pills, .tabs { max-width: 100% !important; min-width: 0 !important; }
     .hero-actions { flex-wrap: wrap; max-width: 100%; }
+      .ch-card.is-bad { opacity: 0.60; border-color: rgba(248, 113, 113, 0.35); }
+    .ch-card.is-bad .ch-sub { color: #fca5a5 !important; }
+    body.light-mode .ch-card.is-bad .ch-sub { color: #b91c1c !important; }
   </style>
   <link rel="icon" type="image/png" href="https://ffaa1.com/favicon.png" />
   <link rel="apple-touch-icon" href="https://ffaa1.com/apple-touch-icon.png" />
@@ -329,6 +332,40 @@
       let cache = {};
       let hls = null;
       let adTimer = null;
+      const BAD_KEY = 'afaq_tv_bad_v1';
+      const BAD_TTL = 6 * 60 * 60 * 1000; // 6 hours
+      function loadBadMap() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(BAD_KEY) || '{}');
+          const now = Date.now();
+          let changed = false;
+          Object.keys(raw).forEach(function (k) {
+            if (!raw[k] || (now - raw[k]) > BAD_TTL) { delete raw[k]; changed = true; }
+          });
+          if (changed) localStorage.setItem(BAD_KEY, JSON.stringify(raw));
+          return raw;
+        } catch (e) { return {}; }
+      }
+      function markBad(url) {
+        if (!url) return;
+        try {
+          const m = loadBadMap();
+          m[url] = Date.now();
+          localStorage.setItem(BAD_KEY, JSON.stringify(m));
+          renderGrid();
+        } catch (e) {}
+      }
+      function clearBad(url) {
+        if (!url) return;
+        try {
+          const m = loadBadMap();
+          if (m[url]) {
+            delete m[url];
+            localStorage.setItem(BAD_KEY, JSON.stringify(m));
+            renderGrid();
+          }
+        } catch (e) {}
+      }
 
       function applyTheme(m) {
         const l = m === 'light';
@@ -460,12 +497,14 @@
           if (window.__tvWaitTimer) clearTimeout(window.__tvWaitTimer);
           window.__tvWaitTimer = setTimeout(function () {
             if (video.readyState < 2) {
-              pStatus.textContent = '⚠️ هذه القناة بطيئة أو متوقفة من المصدر — اضغط «فتح خارجي» أو جرّب قناة أخرى.';
+              pStatus.textContent = '⚠️ هذه القناة بطيئة أو متوقفة من المصدر — تم نقلها مؤقتاً لأسفل القائمة لمدة 6 ساعات.';
+              markBad(ch.url);
             }
           }, 10000);
           video.onplaying = function () {
             if (window.__tvWaitTimer) clearTimeout(window.__tvWaitTimer);
             pStatus.textContent = '● يبث الآن';
+            clearBad(ch.url);
           };
           if (hls) { try { hls.destroy(); } catch (e) {} hls = null; }
           if (video.canPlayType('application/vnd.apple.mpegurl')) {
@@ -491,7 +530,8 @@
             hls.on(window.Hls.Events.ERROR, function (_, d) {
               if (d && d.fatal) {
                 if (window.__tvWaitTimer) clearTimeout(window.__tvWaitTimer);
-                pStatus.textContent = '⚠️ البث غير متاح الآن من المصدر — جرّب قناة أخرى أو زر فتح خارجي.';
+                pStatus.textContent = '⚠️ البث غير متاح الآن من المصدر — تم نقله مؤقتاً لأسفل القائمة لمدة 6 ساعات.';
+                markBad(ch.url);
               }
             });
           } else {
@@ -503,18 +543,24 @@
 
       function renderGrid() {
         const q = (searchEl.value || '').trim().toLowerCase();
-        const filtered = q ? channels.filter(function (c) { return c.name.toLowerCase().includes(q); }) : channels;
+        const badMap = loadBadMap();
+        const baseList = q ? channels.filter(function (c) { return c.name.toLowerCase().includes(q); }) : channels.slice();
+        const good = [];
+        const bad = [];
+        baseList.forEach(function (c) { (badMap[c.url] ? bad : good).push(c); });
+        const filtered = good.concat(bad);
         grid.textContent = '';
-        chCount.textContent = filtered.length ? (filtered.length + ' قناة') : '';
+        chCount.textContent = filtered.length ? (filtered.length + ' قناة' + (bad.length ? ' (' + bad.length + ' متوقفة مؤقتاً بالأسفل)' : '')) : '';
         if (!filtered.length) {
           statusEl.textContent = channels.length ? 'لا توجد قناة مطابقة للبحث.' : 'لم تتوفر قنوات لهذا القسم حالياً.';
           return;
         }
         statusEl.textContent = '';
         filtered.forEach(function (ch) {
+          const isBad = !!badMap[ch.url];
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'ch-card';
+          btn.className = 'ch-card' + (isBad ? ' is-bad' : '');
           if (ch.logo && /^https?:\/\//i.test(ch.logo)) {
             const img = document.createElement('img');
             img.className = 'ch-logo';
@@ -530,7 +576,7 @@
           nm.textContent = ch.name;
           const sb = document.createElement('div');
           sb.className = 'ch-sub';
-          sb.textContent = '● تشغيل مباشر';
+          sb.textContent = isBad ? '⚠️ متوقفة مؤقتاً (6 س)' : '● تشغيل مباشر';
           info.appendChild(nm);
           info.appendChild(sb);
           btn.appendChild(info);

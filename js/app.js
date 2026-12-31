@@ -6220,8 +6220,16 @@ window.loadSectionSocialBar = function() {
     if (t) setTimeout(() => t.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
   }
 
+  function maybeCollapseOnHome(){
+    const q = new URLSearchParams(location.search || '');
+    const h = (location.hash || '').toLowerCase();
+    if (!q.get('article') && !q.get('id') && !q.get('open') && (!h || h === '#')) {
+      collapseHomeContent();
+    }
+  }
   window.addEventListener('DOMContentLoaded', () => {
-    setTimeout(collapseHomeContent, 180);
+    maybeCollapseOnHome();
+    setTimeout(maybeCollapseOnHome, 180);
   });
 
   // When clicking Articles arch card -> reveal articles & scroll down

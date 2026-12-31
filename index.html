@@ -896,12 +896,14 @@
   }
 
   /* Fixed Bottom Navigation Bar matching the colorful cream/teal theme */
+  #afaqBottomNav.bn-modal-hidden { display: none !important; }
+  body:has(#gmPlayerModal:not(.hidden), #gameModal:not(.hidden), #tvPlayerModal:not(.hidden), #adGateModal:not(.hidden), #animeModal:not(.hidden), #hadithModal:not(.hidden), #weatherModal:not(.hidden), #toolsModal:not(.hidden), #quizModal:not(.hidden), #azkarModal:not(.hidden), #qrModal:not(.hidden), #dailyCheckinModal:not(.hidden), #aiChatModal:not(.hidden), #subscribeModal:not(.hidden), #legalModal:not(.hidden), #rewardsSoonModal:not(.hidden)) #afaqBottomNav { display: none !important; }
   #afaqBottomNav {
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
-    z-index: 99980 !important;
+    z-index: 50 !important;
     pointer-events: auto !important;
     touch-action: manipulation;
     display: grid;
@@ -1475,7 +1477,7 @@
       </button>
     </div>
     <!-- Hero View (shown on home) -->
-    <section id="homeHero" class="mb-8">
+    <section id="homeHero" class="hidden mb-8">
       <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-[#c8963e]/45 bg-[#082c36]">
         <img fetchpriority="high" decoding="async" src="images/hero.webp"
              alt="موسوعة آفاق للمقالات المتنوعة"
@@ -1514,7 +1516,7 @@
     </section>
 
     <!-- Category Pills & Controls -->
-      <div id="catalogControls" class="mb-6 space-y-3">
+      <div id="catalogControls" class="hidden mb-6 space-y-3">
       <div class="rounded-3xl p-5 sm:p-7 bg-gradient-to-l from-[#0b2a34] via-[#0f4c5c] to-[#133b47] text-white border border-[#c8963e]/40 shadow-xl space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div class="space-y-1.5">
@@ -1586,7 +1588,7 @@
         <div class="font-extrabold text-base sm:text-lg mb-1">🌍 دول زرتها — يوميات مصطفى</div>
         <p class="text-xs sm:text-sm text-cyan-50 leading-relaxed">كل كم يوم رح شارككن دولة جديدة زرتها، وأحكي عن أجمل المواقف والمواقف المزعجة اللي صارت معي بصراحة.</p>
       </div>
-      <section id="articlesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></section>
+      <section id="articlesGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></section>
 
     <!-- Empty State -->
     <div id="emptyState" class="hidden py-16 text-center bg-white dark:bg-[#132329] rounded-3xl border border-[#e8dfd1] dark:border-slate-800">
@@ -1599,7 +1601,7 @@
     </div>
 
     <!-- Homepage Live Native Banner Slot (moves below article when reader opens) -->
-    <div id="homeAdSlot" class="mt-6 mb-2">
+    <div id="homeAdSlot" class="hidden mt-6 mb-2">
       <div id="adBannerHost" class="max-w-4xl mx-auto rounded-2xl p-3 sm:p-4 bg-gradient-to-br from-[#faf5ea] to-[#efe4ce] dark:from-[#1a2f36] dark:to-[#112086] border border-[#dfc9a2] dark:border-slate-700/80 shadow-sm text-center">
         <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#c8963e]/20 text-[#966a1c] dark:text-[#e3b868] text-[11px] font-bold mb-2.5">
           <i data-lucide="megaphone" class="w-3 h-3"></i>
@@ -1613,7 +1615,7 @@
     </div>
 
     <!-- Pagination -->
-    <nav id="pagination" class="mt-8 flex flex-wrap items-center justify-center gap-2"></nav>
+    <nav id="pagination" class="hidden mt-8 flex flex-wrap items-center justify-center gap-2"></nav>
 
     <!-- Article Reader View (replaces home listing cleanly) -->
     <article id="readerView" style="scroll-margin-top:76px;" class="hidden max-w-4xl mx-auto animate-fadeUp">
@@ -3556,9 +3558,28 @@
     var ab = document.getElementById('aboutSection');
     if (ab) { ab.classList.remove('hidden'); ab.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
+
+  // Hide bottom nav whenever any full-screen modal / game player is open
+  var MODAL_IDS = ['gmPlayerModal','gameModal','tvPlayerModal','adGateModal','animeModal','hadithModal','weatherModal','toolsModal','quizModal','azkarModal','qrModal','dailyCheckinModal','aiChatModal','subscribeModal','legalModal','rewardsSoonModal'];
+  var navEl = document.getElementById('afaqBottomNav');
+  function syncNavVisibility(){
+    if (!navEl) return;
+    var anyOpen = MODAL_IDS.some(function(id){
+      var m = document.getElementById(id);
+      return m && !m.classList.contains('hidden');
+    });
+    navEl.classList.toggle('bn-modal-hidden', anyOpen);
+  }
+  syncNavVisibility();
+  if (window.MutationObserver) {
+    MODAL_IDS.forEach(function(id){
+      var m = document.getElementById(id);
+      if (m) new MutationObserver(syncNavVisibility).observe(m, { attributes: true, attributeFilter: ['class'] });
+    });
+  }
 })();
 </script>
-<script src="js/app.js?v=69" defer></script>
+<script src="js/app.js?v=70" defer></script>
 <div id="afaqShareToast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#0f4c5c] text-white text-xs font-extrabold shadow-lg">✓ تم نسخ الرابط</div>
 <!-- New Year 2027 Greeting Card Maker Modal -->
 <div id="nyCardModal" class="hidden" style="position:fixed;inset:0;z-index:90;background:rgba(2,6,23,0.72);display:none;align-items:center;justify-content:center;padding:16px;">

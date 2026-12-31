@@ -5700,8 +5700,11 @@
 
 (function() {
   const TV_COUNTRIES = [
-    { code: 'sports', name: 'القنوات الرياضية', flag: '⚽', url: 'https://iptv-org.github.io/iptv/categories/sports.m3u' },
+    { code: 'sports', name: 'القنوات الرياضية المفتوحة', flag: '⚽', url: 'https://iptv-org.github.io/iptv/categories/sports.m3u' },
+    { code: 'news', name: 'الأخبار المباشرة', flag: '📰', url: 'https://iptv-org.github.io/iptv/categories/news.m3u' },
+    { code: 'documentary', name: 'الوثائقيات', flag: '🌍', url: 'https://iptv-org.github.io/iptv/categories/documentary.m3u' },
     { code: 'kids', name: 'قنوات الأطفال', flag: '🧸', url: 'https://iptv-org.github.io/iptv/categories/kids.m3u' },
+    { code: 'culture', name: 'ثقافة وتعليم', flag: '📚', url: 'https://iptv-org.github.io/iptv/categories/education.m3u' },
     { code: 'sy', name: 'سوريا', flag: '🇸🇾' },
     { code: 'tr', name: 'تركيا', flag: '🇹🇷' },
     { code: 'eg', name: 'مصر', flag: '🇪🇬' },
@@ -5711,15 +5714,34 @@
     { code: 'ae', name: 'الإمارات', flag: '🇦🇪' },
     { code: 'qa', name: 'قطر', flag: '🇶🇦' },
     { code: 'kw', name: 'الكويت', flag: '🇰🇼' },
+    { code: 'bh', name: 'البحرين', flag: '🇧🇭' },
+    { code: 'om', name: 'عمان', flag: '🇴🇲' },
+    { code: 'ye', name: 'اليمن', flag: '🇾🇪' },
     { code: 'iq', name: 'العراق', flag: '🇮🇶' },
     { code: 'ps', name: 'فلسطين', flag: '🇵🇸' },
     { code: 'ma', name: 'المغرب', flag: '🇲🇦' },
     { code: 'dz', name: 'الجزائر', flag: '🇩🇿' },
     { code: 'tn', name: 'تونس', flag: '🇹🇳' },
+    { code: 'ly', name: 'ليبيا', flag: '🇱🇾' },
+    { code: 'sd', name: 'السودان', flag: '🇸🇩' },
     { code: 'de', name: 'ألمانيا', flag: '🇩🇪' },
     { code: 'fr', name: 'فرنسا', flag: '🇫🇷' },
     { code: 'gb', name: 'بريطانيا', flag: '🇬🇧' },
-    { code: 'us', name: 'أمريكا', flag: '🇺🇸' }
+    { code: 'us', name: 'أمريكا', flag: '🇺🇸' },
+    { code: 'ca', name: 'كندا', flag: '🇨🇦' },
+    { code: 'es', name: 'إسبانيا', flag: '🇪🇸' },
+    { code: 'it', name: 'إيطاليا', flag: '🇮🇹' },
+    { code: 'nl', name: 'هولندا', flag: '🇳🇱' },
+    { code: 'se', name: 'السويد', flag: '🇸🇪' },
+    { code: 'no', name: 'النرويج', flag: '🇳🇴' },
+    { code: 'ch', name: 'سويسرا', flag: '🇨🇭' },
+    { code: 'at', name: 'النمسا', flag: '🇦🇹' },
+    { code: 'gr', name: 'اليونان', flag: '🇬🇷' },
+    { code: 'pl', name: 'بولندا', flag: '🇵🇱' },
+    { code: 'jp', name: 'اليابان', flag: '🇯🇵' },
+    { code: 'kr', name: 'كوريا الجنوبية', flag: '🇰🇷' },
+    { code: 'in', name: 'الهند', flag: '🇮🇳' },
+    { code: 'br', name: 'البرازيل', flag: '🇧🇷' }
   ];
 
   let activeCountry = 'sy';
@@ -5811,12 +5833,18 @@
         (active
           ? 'bg-gradient-to-l from-[#881337] to-[#e11d48] text-white border-rose-400 shadow-md'
           : 'bg-white dark:bg-[#132329] text-slate-700 dark:text-slate-200 border-[#e4dacb] dark:border-slate-700 hover:border-rose-400') +
-        '">' + ((c.code === 'sports' || c.code === 'kids') ? '<span class="text-sm leading-none">' + c.flag + '</span>' : '<img src="https://flagcdn.com/w40/' + c.code + '.png" alt="" class="w-5 h-3.5 rounded-sm object-cover" loading="lazy" />') + '<span>' + esc(c.name) + '</span></button>';
+        '">' + ((!!c.url) ? '<span class="text-sm leading-none">' + c.flag + '</span>' : '<img src="https://flagcdn.com/w40/' + c.code + '.png" alt="" class="w-5 h-3.5 rounded-sm object-cover" loading="lazy" />') + '<span>' + esc(c.name) + '</span></button>';
     }).join('');
     countriesBar.querySelectorAll('[data-tvcc]').forEach(btn => {
       btn.addEventListener('click', () => {
         activeCountry = btn.getAttribute('data-tvcc');
         renderCountries();
+        try {
+          const targetEl = titleEl || grid;
+          if (targetEl && typeof targetEl.scrollIntoView === 'function') {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        } catch (e) {}
         loadCountryChannels(activeCountry, false);
       });
     });
@@ -5919,6 +5947,65 @@
     });
   }
 
+  
+  function runTvAdGate(cb) {
+    try {
+      const last = parseInt(localStorage.getItem('afaq_tv_ad_last') || '0', 10) || 0;
+      if (Date.now() - last < 120000) { cb(); return; }
+      localStorage.setItem('afaq_tv_ad_last', String(Date.now()));
+    } catch (e) {}
+    let ov = document.getElementById('afaqTvAdGate');
+    if (!ov) {
+      ov = document.createElement('div');
+      ov.id = 'afaqTvAdGate';
+      ov.style.cssText = 'position:fixed;inset:0;z-index:10050;background:rgba(2,9,15,.86);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:12px;overflow-y:auto;';
+      ov.innerHTML =
+        '<div style="width:100%;max-width:390px;max-height:84vh;overflow-y:auto;border-radius:18px;padding:14px;background:#0d2b3b;color:#f8fafc;border:1px solid rgba(250,204,21,.45);text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.6);">' +
+        '<div style="font-size:15px;font-weight:900;color:#fde047;">جاري تجهيز القناة المباشرة...</div>' +
+        '<div style="font-size:12px;color:#cbd5e1;margin-top:4px;">إعلان داعم للبث المجاني (تهدئة دقيقتين)</div>' +
+        '<div id="afaqTvAdCount" style="width:48px;height:48px;border-radius:50%;margin:8px auto 10px;border:3px solid #facc15;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#fde047;">5</div>' +
+        '<div id="afaqTvAdSlot" style="max-height:190px;overflow-y:auto;overflow-x:hidden;border-radius:10px;margin:8px 0 12px;"></div>' +
+        '<div style="display:flex;gap:8px;justify-content:center;">' +
+        '<button id="afaqTvAdGo" type="button" style="background:linear-gradient(135deg,#f59e0b,#eab308);color:#0f172a;border:0;border-radius:12px;padding:8px 14px;font-weight:900;font-size:12.5px;cursor:pointer;">تخطي (5)</button>' +
+        '<button id="afaqTvAdClose" type="button" style="background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:8px 12px;font-weight:800;font-size:12.5px;cursor:pointer;">إلغاء</button>' +
+        '</div></div>';
+      document.body.appendChild(ov);
+    }
+    ov.style.display = 'flex';
+    const cEl = document.getElementById('afaqTvAdCount');
+    const goEl = document.getElementById('afaqTvAdGo');
+    const clEl = document.getElementById('afaqTvAdClose');
+    const slot = document.getElementById('afaqTvAdSlot');
+    if (slot && !slot.dataset.loaded) {
+      slot.dataset.loaded = '1';
+      const box = document.createElement('div');
+      box.id = 'container-80418b4d2a821779103ea11921362980';
+      slot.appendChild(box);
+      const sc = document.createElement('script');
+      sc.async = true;
+      sc.setAttribute('data-cfasync', 'false');
+      sc.src = 'https://bauval.org/21/80418b4d2a821779103ea11921362980';
+      slot.appendChild(sc);
+    }
+    let left = 5;
+    if (cEl) cEl.textContent = String(left);
+    if (goEl) { goEl.disabled = true; goEl.textContent = 'انتظر (' + left + ')...'; goEl.style.opacity = '.65'; }
+    clearInterval(window.__afaqTvAdTimer);
+    window.__afaqTvAdTimer = setInterval(() => {
+      left--;
+      if (left <= 0) {
+        clearInterval(window.__afaqTvAdTimer);
+        if (cEl) cEl.textContent = '✓';
+        if (goEl) { goEl.disabled = false; goEl.textContent = '▶ تشغيل القناة الآن'; goEl.style.opacity = '1'; }
+      } else {
+        if (cEl) cEl.textContent = String(left);
+        if (goEl) goEl.textContent = 'انتظر (' + left + ')...';
+      }
+    }, 1000);
+    if (goEl) goEl.onclick = () => { clearInterval(window.__afaqTvAdTimer); ov.style.display = 'none'; cb(); };
+    if (clEl) clEl.onclick = () => { clearInterval(window.__afaqTvAdTimer); ov.style.display = 'none'; };
+  }
+
   function playChannel(ch) {
     activeChannel = ch;
     activeServerIdx = 0;
@@ -5928,10 +6015,12 @@
     pStatus.textContent = '⏳ جاري الاتصال بالبث المباشر...';
     pRaw.href = firstUrl;
     if (errOv) errOv.classList.add('hidden');
-    modal.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
-    renderServersBar();
-    startHls(firstUrl);
+    runTvAdGate(() => {
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      renderServersBar();
+      startHls(firstUrl);
+    });
     if (typeof window.__afaqUpdateTvPP === 'function') window.__afaqUpdateTvPP();
   }
   window.afaqStepChannel = afaqStepChannel;
@@ -7496,4 +7585,18 @@ window.afaqQuickShare = function(title, url) {
       }
     } catch (e) {}
   }, 450);
+
+  // Default landing tab: open Popular Games immediately on clean homepage load (unless deep-linked to TV/other hash)
+  setTimeout(() => {
+    try {
+      const h = (location.hash || '').toLowerCase();
+      const q = new URLSearchParams(location.search || '');
+      if (!h && !q.get('open')) {
+        const pgBtn = document.getElementById('pgGamesTabBtn');
+        if (pgBtn && typeof pgBtn.click === 'function') {
+          pgBtn.click();
+        }
+      }
+    } catch (e) {}
+  }, 550);
 })();

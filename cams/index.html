@@ -207,6 +207,15 @@
       .hdr-actions .btn { padding: 7px 10px; font-size: 12px; }
       .theme-toggle-btn { padding: 7px 9px !important; font-size: 15px; }
     }
+
+    body:not(.light-mode) {
+      background-color: #04131c !important;
+      background-image:
+        radial-gradient(ellipse 80% 55% at 18% 12%, rgba(20, 184, 166, 0.22), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 85% 22%, rgba(14, 165, 233, 0.18), transparent 60%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Ccircle cx='8' cy='8' r='1.3' fill='rgba(94,234,212,0.10)'/%3E%3Ccircle cx='40' cy='24' r='1.1' fill='rgba(56,189,248,0.10)'/%3E%3Ccircle cx='24' cy='48' r='1.2' fill='rgba(94,234,212,0.08)'/%3E%3Ccircle cx='56' cy='56' r='1' fill='rgba(255,255,255,0.06)'/%3E%3C/svg%3E") !important;
+      background-attachment: fixed !important;
+    }
   </style>
 </head>
 <body>
@@ -226,7 +235,8 @@
         <button id="topRefreshBtn" class="btn btn-gold" type="button">🔄 تحديث البثوث</button>
         <button id="camThemeToggleBtn" class="btn theme-toggle-btn" type="button" title="الوضع الليلي / النهاري" aria-label="تبديل الوضع الليلي والنهاري" style="background:rgba(15,23,42,.38);border:1px solid rgba(255,255,255,.4);color:#fde047;">☀️</button>
         <button id="eventsLiveBtn" class="btn btn-events" type="button">🎉 احتفالات العالم</button>
-        <a class="btn btn-teal" href="/#tvSection" style="background:rgba(15,23,42,.35);border:1px solid rgba(255,255,255,.38);">📺 التلفزيون المباشر</a>
+        <a class="btn btn-teal" href="/tv/" style="background:rgba(15,23,42,.35);border:1px solid rgba(255,255,255,.38);">📺 التلفزيون المباشر</a>
+        <a class="btn" href="/radio/" style="background:rgba(15,23,42,.32);border:1px solid rgba(255,255,255,.38);">📻 الراديو</a>
         <a class="btn" href="/" style="background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.38);">← الرئيسية</a>
       </div>
     </header>

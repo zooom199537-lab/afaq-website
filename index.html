@@ -1276,35 +1276,42 @@
 
     <div class="mode-dock-wrap mb-4">
       <!-- 3. Wide Featured Live TV Banner with blinking live light -->
-      <div class="mb-2.5" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch;">
-        <button id="liveTvCornerBtn" type="button" onclick="openLiveTvSection()" style="padding:10px 6px;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;border-radius:16px;width:100%;">
+      <style>.afaq-live-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch;}@media(min-width:640px){.afaq-live-row{grid-template-columns:repeat(4,minmax(0,1fr));}}</style>
+      <div class="mb-2.5 afaq-live-row">
+        <a id="liveTvCornerBtn" href="/tv/" style="padding:10px 6px;min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;border-radius:16px;width:100%;text-decoration:none;color:#fff;background:linear-gradient(135deg,#9f1239,#be123c,#6b21a8);border:1.5px solid rgba(251,113,133,.55);box-shadow:0 6px 20px rgba(190,18,60,.30);">
           <span class="text-2xl leading-none">📺</span>
           <span id="liveTvTitleText" class="text-[11px] sm:text-sm font-extrabold leading-tight text-white whitespace-nowrap">التلفزيون</span>
           <span class="inline-flex items-center justify-center gap-1 px-2 py-0.5 rounded-full bg-black/25 border border-white/30 text-[10px] font-black text-white whitespace-nowrap">
             <span class="live-tv-blink-dot" aria-hidden="true"></span>
             <span id="liveTvBadgeText">مباشر</span>
           </span>
-          <span id="liveTvSubText" class="text-[10px] font-bold text-rose-100/90 hidden sm:inline">37 دولة + أقسام مفتوحة</span>
-        </button>
+        </a>
 
-        <a id="liveCamsCornerBtn" href="/cams/" style="padding:10px 6px;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;border-radius:16px;width:100%;text-decoration:none;color:#fff;background:linear-gradient(135deg,#0d9488,#0f766e,#115e59);border:1.5px solid rgba(94,234,212,.55);box-shadow:0 6px 20px rgba(13,148,136,.32);transition:transform .15s ease;">
+        <a id="liveCamsCornerBtn" href="/cams/" style="padding:10px 6px;min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;border-radius:16px;width:100%;text-decoration:none;color:#fff;background:linear-gradient(135deg,#0d9488,#0f766e,#0369a1);border:1.5px solid rgba(94,234,212,.55);box-shadow:0 6px 20px rgba(13,148,136,.32);">
           <span class="text-2xl leading-none">🌍</span>
           <span class="text-[11px] sm:text-sm font-extrabold leading-tight text-white whitespace-nowrap">كاميرات العالم</span>
           <span class="inline-flex items-center justify-center gap-1 px-2 py-0.5 rounded-full bg-black/25 border border-white/30 text-[10px] font-black text-white whitespace-nowrap">
             <span class="live-tv-blink-dot" aria-hidden="true"></span>
             <span>مباشر</span>
           </span>
-          <span class="text-[10px] font-bold text-teal-100/90 hidden sm:inline">44 دولة مباشرة الآن</span>
         </a>
 
-        <button id="liveNewsCornerBtn" type="button" onclick="openLiveNewsSection()" style="padding:10px 6px;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;border-radius:16px;width:100%;">
+        <a id="liveRadioCornerBtn" href="/radio/" style="padding:10px 6px;min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;border-radius:16px;width:100%;text-decoration:none;color:#fff;background:linear-gradient(135deg,#047857,#059669,#b45309);border:1.5px solid rgba(110,231,183,.55);box-shadow:0 6px 20px rgba(5,150,105,.30);">
+          <span class="text-2xl leading-none">📻</span>
+          <span class="text-[11px] sm:text-sm font-extrabold leading-tight text-white whitespace-nowrap">الراديو والقرآن</span>
+          <span class="inline-flex items-center justify-center gap-1 px-2 py-0.5 rounded-full bg-black/25 border border-white/30 text-[10px] font-black text-white whitespace-nowrap">
+            <span class="live-tv-blink-dot" aria-hidden="true"></span>
+            <span>مباشر</span>
+          </span>
+        </a>
+
+        <button id="liveNewsCornerBtn" type="button" onclick="openLiveNewsSection()" style="padding:10px 6px;min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;border-radius:16px;width:100%;">
           <span class="text-2xl leading-none">📰</span>
           <span id="liveNewsTitleText" class="text-[11px] sm:text-sm font-extrabold leading-tight text-white whitespace-nowrap">الأخبار</span>
           <span class="inline-flex items-center justify-center gap-1 px-2 py-0.5 rounded-full bg-black/25 border border-white/30 text-[10px] font-black text-white whitespace-nowrap">
             <span class="live-tv-blink-dot" aria-hidden="true"></span>
             <span id="liveNewsBadgeText">مباشر</span>
           </span>
-          <span id="liveNewsSubText" class="text-[10px] font-bold text-sky-100/90 hidden sm:inline">عاجل لحظة بلحظة</span>
         </button>
       </div>
 
@@ -3503,7 +3510,7 @@
 </nav>
 
 
-<script src="js/app.js?v=61" defer></script>
+<script src="js/app.js?v=62" defer></script>
 <div id="afaqShareToast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#0f4c5c] text-white text-xs font-extrabold shadow-lg">✓ تم نسخ الرابط</div>
 <!-- New Year 2027 Greeting Card Maker Modal -->
 <div id="nyCardModal" class="hidden" style="position:fixed;inset:0;z-index:90;background:rgba(2,6,23,0.72);display:none;align-items:center;justify-content:center;padding:16px;">

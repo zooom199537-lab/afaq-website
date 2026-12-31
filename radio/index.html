@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>إذاعات وراديو العالم والقرآن الكريم مباشر | موسوعة آفاق</title>
+  <meta name="description" content="استمع إلى إذاعات القرآن الكريم والإذاعات العربية والعالمية المباشرة مجاناً وفي الخلفية على هاتفك عبر موسوعة آفاق." />
+  <link rel="canonical" href="https://ffaa1.com/radio/" />
+  <meta property="og:title" content="راديو العالم والقرآن الكريم | موسوعة آفاق" />
+  <meta property="og:description" content="بث إذاعي مباشر يعمل بالخلفية على الهاتف والكمبيوتر مجاناً." />
+  <meta property="og:url" content="https://ffaa1.com/radio/" />
+  <meta property="og:type" content="website" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+      color: #f8fafc; min-height: 100vh; padding: 14px 14px 110px;
+      background-color: #06120f;
+      background-image:
+        radial-gradient(ellipse 80% 55% at 15% 12%, rgba(16, 185, 129, 0.22), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 85% 25%, rgba(245, 158, 11, 0.16), transparent 60%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80' viewBox='0 0 160 80'%3E%3Cpath d='M0 40 Q40 10 80 40 T160 40' fill='none' stroke='rgba(52,211,153,0.06)' stroke-width='1.5'/%3E%3Cpath d='M0 40 Q40 70 80 40 T160 40' fill='none' stroke='rgba(251,191,36,0.05)' stroke-width='1'/%3E%3C/svg%3E");
+      background-attachment: fixed;
+    }
+    body.light-mode {
+      color: #0f172a; background-color: #f0fdf4;
+      background-image: linear-gradient(165deg, #f0fdf4 0%, #fefce8 55%, #f1f5f9 100%);
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, #065f46 0%, #059669 50%, #b45309 100%);
+      border: 1.5px solid rgba(110, 231, 183, 0.45); border-radius: 22px; padding: 18px 20px;
+      box-shadow: 0 14px 36px rgba(5, 150, 105, 0.28);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px;
+    }
+    .brand { display: flex; align-items: flex-start; gap: 12px; max-width: 560px; }
+    .hero h1 { margin: 0; font-size: 21px; font-weight: 900; color: #fff; }
+    .hero p { margin: 6px 0 0; font-size: 12.5px; line-height: 1.65; color: #ecfdf5; }
+    .actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      border: 1px solid rgba(255,255,255,.32); background: rgba(255,255,255,.14); color: #fff;
+      padding: 8px 13px; border-radius: 12px; font-size: 12.5px; font-weight: 800; cursor: pointer; text-decoration: none;
+    }
+    .btn-theme { background: rgba(15,23,42,.38); color: #fde047; padding: 8px 11px; font-size: 16px; }
+    .tabs { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab {
+      border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.07); color: inherit;
+      padding: 8px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    body.light-mode .tab:not(.active) { background: #fff; border-color: rgba(15,23,42,.14); }
+    .tab.active { background: #10b981; color: #052e16; border-color: transparent; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+    .card {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 14px; border-radius: 16px; cursor: pointer; text-align: right;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: inherit;
+      transition: transform .12s ease, border-color .15s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: #34d399; }
+    .card.playing { border-color: #fbbf24; background: rgba(16,185,129,.20); }
+    body.light-mode .card { background: #fff; border-color: rgba(15,23,42,.12); }
+    .c-name { font-size: 14px; font-weight: 900; }
+    .c-sub { font-size: 11.5px; opacity: .78; margin-top: 3px; }
+    .play-ico {
+      width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg,#10b981,#059669);
+      color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
+    }
+    .dock {
+      position: fixed; left: 12px; right: 12px; bottom: 12px; max-width: 1060px; margin: 0 auto;
+      padding: 12px 16px; border-radius: 18px; display: none; align-items: center; justify-content: space-between; gap: 12px;
+      background: rgba(6, 30, 24, 0.96); border: 1.5px solid rgba(52, 211, 153, 0.5);
+      box-shadow: 0 12px 32px rgba(0,0,0,.55); backdrop-filter: blur(8px);
+    }
+    .dock.show { display: flex; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="brand">
+        <span style="font-size:34px;line-height:1;">📻</span>
+        <div>
+          <h1>إذاعات وراديو العالم والقرآن الكريم</h1>
+          <p>استمع مباشرة وبجودة عالية في الخلفية على هاتفك لإذاعات القرآن الكريم والأخبار والموسيقى الهادئة من مختلف الدول العربية والعالمية.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="themeBtn" class="btn btn-theme" type="button" aria-label="تبديل الوضع">☀️</button>
+        <a class="btn" href="/tv/">📺 التلفزيون</a>
+        <a class="btn" href="/cams/">🌍 الكاميرات</a>
+        <a class="btn" href="/">← الرئيسية</a>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-cat="all" type="button">الكل</button>
+      <button class="tab" data-cat="quran" type="button">📖 القرآن الكريم</button>
+      <button class="tab" data-cat="news" type="button">📰 الأخبار</button>
+      <button class="tab" data-cat="world" type="button">🌍 إذاعات عربية وعالمية</button>
+    </div>
+
+    <div id="grid" class="grid"></div>
+  </div>
+
+  <div id="dock" class="dock">
+    <div>
+      <div id="dName" style="font-weight:900;font-size:14px;color:#fde047;"></div>
+      <div id="dStatus" style="font-size:11.5px;color:#a7f3d0;">● جاري البث</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button id="dToggle" class="btn" type="button" style="background:#10b981;color:#052e16;border:0;">⏸ إيقاف</button>
+    </div>
+  </div>
+  <audio id="audioEl" preload="none"></audio>
+
+  <script>
+    (function () {
+      const STATIONS = [
+        { id: 'q1', cat: 'quran', name: 'إذاعة القرآن الكريم — القاهرة', sub: 'بث مباشر 24 ساعة', url: 'https://stream.radiojar.com/8s5u5tpdtwzuv' },
+        { id: 'q2', cat: 'quran', name: 'إذاعة القرآن الكريم — السعودية', sub: 'مكة المكرمة مباشر', url: 'https://stream.radiojar.com/4wqre23fytzuv' },
+        { id: 'q3', cat: 'quran', name: 'ماهر المعيقلي — تلاوات متواصلة', sub: 'القرآن الكريم', url: 'https://backup.qurango.net/radio/maher' },
+        { id: 'q4', cat: 'quran', name: 'مشاري العفاسي — تلاوات', sub: 'القرآن الكريم', url: 'https://backup.qurango.net/radio/mishary_alafasi' },
+        { id: 'q5', cat: 'quran', name: 'عبدالباسط عبدالصمد (مجود)', sub: 'القرآن الكريم', url: 'https://backup.qurango.net/radio/abdulbasit_abdulsamad_mojawwad' },
+        { id: 'q6', cat: 'quran', name: 'السديس — تلاوات مختارة', sub: 'القرآن الكريم', url: 'https://backup.qurango.net/radio/abdulrahman_alsudaes' },
+        { id: 'n1', cat: 'news', name: 'الجزيرة — بث صوتي مباشر', sub: 'أخبار عربية وعالمية', url: 'https://live-hls-audio-web-aja.getaj.net/AJA/01.m3u8' },
+        { id: 'n2', cat: 'news', name: 'بي بي سي عربي', sub: 'أخبار وبرامج', url: 'https://stream.live.vc.bbcmedia.co.uk/bbc_arabic_radio' },
+        { id: 'n3', cat: 'news', name: 'مونت كارلو الدولية', sub: 'أخبار وثقافة', url: 'https://montecarlodoualiya128k.ice.infomaniak.ch/mc-doualiya.mp3' },
+        { id: 'w1', cat: 'world', name: 'راديو سوا', sub: 'بث عربي متنوع', url: 'https://stream.radiojar.com/2b4x8s6g2yzuv' },
+        { id: 'w2', cat: 'world', name: 'سكاي نيوز عربية — راديو', sub: 'الإمارات — أخبار', url: 'https://radio.skynewsarabia.com/stream/radio/skynewsarabia' },
+        { id: 'w3', cat: 'world', name: 'إذاعة الكويت — البرنامج العام', sub: 'الكويت', url: 'https://kw1.live.tv.kuwait.gov.kw/audio/main.m3u8' }
+      ];
+      const grid = document.getElementById('grid');
+      const dock = document.getElementById('dock');
+      const dName = document.getElementById('dName');
+      const dStatus = document.getElementById('dStatus');
+      const dToggle = document.getElementById('dToggle');
+      const audio = document.getElementById('audioEl');
+      const themeBtn = document.getElementById('themeBtn');
+      let cat = 'all', curId = null;
+
+      function applyTheme(m) {
+        const l = m === 'light';
+        document.body.classList.toggle('light-mode', l);
+        themeBtn.textContent = l ? '🌙' : '☀️';
+      }
+      let t = 'dark';
+      try { t = localStorage.getItem('afaq_radio_theme') || 'dark'; } catch (e) {}
+      applyTheme(t);
+      themeBtn.onclick = function () {
+        const n = document.body.classList.contains('light-mode') ? 'dark' : 'light';
+        try { localStorage.setItem('afaq_radio_theme', n); } catch (e) {}
+        applyTheme(n);
+      };
+
+      function playStation(st) {
+        curId = st.id;
+        audio.src = st.url;
+        dock.classList.add('show');
+        dName.textContent = '📻 ' + st.name;
+        dStatus.textContent = '⏳ جاري الاتصال بالإذاعة...';
+        dToggle.textContent = '⏸ إيقاف';
+        audio.play().then(function () {
+          dStatus.textContent = '● يبث الآن (يعمل بالخلفية)';
+        }).catch(function () {
+          dStatus.textContent = '⚠️ اضغط تشغيل أو جرّب إذاعة أخرى';
+        });
+        render();
+      }
+
+      dToggle.onclick = function () {
+        if (audio.paused) { audio.play().catch(function () {}); dToggle.textContent = '⏸ إيقاف'; dStatus.textContent = '● يبث الآن'; }
+        else { audio.pause(); dToggle.textContent = '▶ تشغيل'; dStatus.textContent = 'متوقف مؤقتاً'; }
+      };
+
+      function render() {
+        grid.textContent = '';
+        STATIONS.filter(function (s) { return cat === 'all' || s.cat === cat; }).forEach(function (st) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'card' + (st.id === curId ? ' playing' : '');
+          const inf = document.createElement('div');
+          const nm = document.createElement('div');
+          nm.className = 'c-name';
+          nm.textContent = st.name;
+          const sb = document.createElement('div');
+          sb.className = 'c-sub';
+          sb.textContent = st.sub;
+          inf.appendChild(nm);
+          inf.appendChild(sb);
+          const ico = document.createElement('div');
+          ico.className = 'play-ico';
+          ico.textContent = (st.id === curId && !audio.paused) ? '⏸' : '▶';
+          b.appendChild(inf);
+          b.appendChild(ico);
+          b.onclick = function () { playStation(st); };
+          grid.appendChild(b);
+        });
+      }
+
+      document.querySelectorAll('.tab').forEach(function (btn) {
+        btn.onclick = function () {
+          document.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('active'); });
+          btn.classList.add('active');
+          cat = btn.getAttribute('data-cat');
+          render();
+        };
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

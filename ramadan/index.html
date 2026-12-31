@@ -374,12 +374,7 @@
       if (duaEl) duaEl.textContent = pair[0];
       if (sunEl) sunEl.textContent = pair[1];
       if (badgeEl) badgeEl.textContent = 'اليوم ' + new Date().getDate();
-      var shareTxt = '🤲 دعاء اليوم من موسوعة آفاق:
-' + pair[0] + '
-
-' + pair[1] + '
-
-https://ffaa1.com/ramadan/';
+      var shareTxt = '🤲 دعاء اليوم من موسوعة آفاق:\n' + pair[0] + '\n\n' + pair[1] + '\n\nhttps://ffaa1.com/ramadan/';
       if (waEl) waEl.href = 'https://wa.me/?text=' + encodeURIComponent(shareTxt);
       if (copyBtn) {
         copyBtn.onclick = function() {

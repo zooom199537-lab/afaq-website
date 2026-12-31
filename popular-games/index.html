@@ -95,8 +95,16 @@ function render(reset){
   slice.forEach(g=>{
     const a=document.createElement('a');
     a.className='g-card';
-    a.href=g.s;
-    a.innerHTML='<img loading="lazy" decoding="async" src="'+g.m+'" alt="'+(g.t||'').replace(/"/g,'&quot;')+'"><span>'+(g.t||g.s)+'</span>';
+    a.href=/^[a-z0-9\-_./]+$/i.test(g.s||'')?g.s:'#';
+    const img=document.createElement('img');
+    img.loading='lazy';
+    img.decoding='async';
+    img.src=/^(https?:\/\/|\/)/i.test(g.m||'')?g.m:'';
+    img.alt=String(g.t||'');
+    const sp=document.createElement('span');
+    sp.textContent=String(g.t||g.s||'');
+    a.appendChild(img);
+    a.appendChild(sp);
     frag.appendChild(a);
   });
   grid.appendChild(frag);

@@ -60,7 +60,9 @@
     }
     .c-card:hover { border-color: #38bdf8; transform: translateY(-2px); }
     .c-card.active { border-color: #facc15; box-shadow: 0 0 0 1px #facc15, 0 8px 20px rgba(250,204,21,.16); }
-    .c-flag { font-size: 32px; line-height: 1.1; margin-bottom: 6px; }
+    .c-flag { height: 42px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+    .c-flag img { width: 58px; height: 39px; object-fit: cover; border-radius: 7px; box-shadow: 0 4px 12px rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.18); }
+    .panel-flag { width: 28px; height: 19px; object-fit: cover; border-radius: 4px; border: 1px solid rgba(255,255,255,.2); vertical-align: middle; }
     .c-name { font-size: 14px; font-weight: 800; color: #f8fafc; }
     .c-meta { font-size: 11px; color: #94a3b8; margin-top: 4px; }
     .panel {
@@ -164,8 +166,8 @@
         <a id="openYtBtn" class="btn btn-danger" href="#" target="_blank" rel="noopener noreferrer">↗ فتح على YouTube</a>
         <button id="shareCamBtn" class="btn" type="button">🔗 نسخ الرابط</button>
       </div>
-      <div class="ad-slot" aria-label="مساحة إعلانية">
-        <script async data-cfasync="false" src="https://bauval.org/21/80418b4d2a821779103ea11921362980"></script>
+      <div class="ad-slot" id="camPageAdNote" aria-label="مساحة إعلانية" style="min-height:auto;font-size:11px;color:#94a3b8;padding:6px;">
+        بث مجاني بدعم الإعلانات — شكراً لانتظارك 💛
       </div>
     </section>
 
@@ -183,7 +185,7 @@
       <div id="adGateCount" class="count-ring">5</div>
       <div class="ad-slot" style="margin:10px 0 14px;">
         <div style="font-size:11px;color:#94a3b8;margin-bottom:4px;">إعلان</div>
-        <div id="adGateBannerSlot"></div>
+        <div id="adGateBannerSlot"><div id="container-80418b4d2a821779103ea11921362980"></div></div>
       </div>
       <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
         <button id="adGateContinueBtn" class="btn btn-gold" type="button" disabled>انتظر (5 ثوانٍ)...</button>
@@ -331,7 +333,12 @@
 
           const fl = document.createElement('div');
           fl.className = 'c-flag';
-          fl.textContent = c.flag;
+          const fImg = document.createElement('img');
+          fImg.src = 'https://flagcdn.com/w80/' + c.id + '.png';
+          fImg.alt = c.name;
+          fImg.loading = 'lazy';
+          fImg.decoding = 'async';
+          fl.appendChild(fImg);
 
           const nm = document.createElement('div');
           nm.className = 'c-name';
@@ -440,7 +447,15 @@
         activeCamIdx = camIdx || 0;
         renderCountries(searchEl.value);
         panel.classList.add('show');
-        panelTitle.textContent = c.flag + ' ' + c.name + (c.cams.length ? (' — ' + c.cams.length + ' كاميرا') : ' — بثوث YouTube الحية');
+        panelTitle.textContent = '';
+        const pImg = document.createElement('img');
+        pImg.className = 'panel-flag';
+        pImg.src = 'https://flagcdn.com/w80/' + c.id + '.png';
+        pImg.alt = c.name;
+        const pTxt = document.createElement('span');
+        pTxt.textContent = c.name + (c.cams.length ? (' — ' + c.cams.length + ' كاميرا') : ' — بثوث YouTube الحية');
+        panelTitle.appendChild(pImg);
+        panelTitle.appendChild(pTxt);
         renderPills();
 
         iframe.src = '';

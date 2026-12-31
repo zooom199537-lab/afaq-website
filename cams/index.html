@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>كاميرات العالم المباشرة | موسوعة آفاق</title>
-  <meta name="description" content="شاهد كاميرات مدن العالم المباشرة (مكة، المدينة، تركيا، طوكيو، باريس، روما، دبي وأكثر) بجودة عالية مع أزرار تحديث وكاميرات بديلة ودعم جميع اللغات." />
+  <title>كاميرات العالم المباشرة (44 دولة) | موسوعة آفاق</title>
+  <meta name="description" content="شاهد كاميرات مدن العالم المباشرة في 44 دولة عربية وعالمية ببثوث حية حقيقية لحظة بلحظة عبر YouTube Live API مع زر تحديث فوري ودعم جميع اللغات." />
   <link rel="canonical" href="https://ffaa1.com/cams/" />
   <meta name="theme-color" content="#081a24" />
   <style>
@@ -16,15 +16,15 @@
       color: #f1f5f9;
       min-height: 100vh;
     }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 14px 14px 48px; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 14px 14px 52px; }
     .topbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 10px; padding: 12px 14px; border-radius: 18px;
-      background: rgba(10, 32, 46, 0.85); border: 1px solid rgba(56, 189, 248, 0.25);
+      background: rgba(10, 32, 46, 0.88); border: 1px solid rgba(56, 189, 248, 0.25);
       backdrop-filter: blur(8px); margin-bottom: 14px;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand h1 { margin: 0; font-size: 18px; font-weight: 900; color: #fde047; }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 900; color: #fde047; display: flex; align-items: center; gap: 8px; }
     .brand p { margin: 2px 0 0; font-size: 12px; color: #cbd5e1; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -42,44 +42,53 @@
       box-shadow: 0 0 8px #ff3b5c; display: inline-block; animation: blink 1.1s infinite;
     }
     @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
-    .search-row { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .search-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .search-input {
       flex: 1; min-width: 200px; padding: 11px 14px; border-radius: 13px;
       border: 1px solid rgba(56,189,248,.3); background: rgba(8,26,38,.9);
       color: #fff; font-size: 14px; outline: none; font-family: inherit;
     }
     .search-input:focus { border-color: #facc15; }
+    .filter-row { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
+    .f-pill {
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      border: 1px solid rgba(148,163,184,.25); background: rgba(255,255,255,.06);
+      color: #cbd5e1; cursor: pointer; font-family: inherit;
+    }
+    .f-pill.active { background: #facc15; color: #081620; border-color: #facc15; }
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 10px; margin-bottom: 18px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 9px; margin-bottom: 18px;
     }
     .c-card {
-      padding: 13px 10px; border-radius: 15px; text-align: center; cursor: pointer;
+      padding: 12px 8px; border-radius: 14px; text-align: center; cursor: pointer;
       background: linear-gradient(160deg, rgba(14,44,62,.88), rgba(7,22,32,.92));
       border: 1px solid rgba(148,163,184,.22); transition: .18s ease;
     }
     .c-card:hover { border-color: #38bdf8; transform: translateY(-2px); }
-    .c-card.active { border-color: #facc15; box-shadow: 0 0 0 1px #facc15, 0 8px 20px rgba(250,204,21,.16); }
-    .c-flag { height: 42px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
-    .c-flag img { width: 58px; height: 39px; object-fit: cover; border-radius: 7px; box-shadow: 0 4px 12px rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.18); }
-    .panel-flag { width: 28px; height: 19px; object-fit: cover; border-radius: 4px; border: 1px solid rgba(255,255,255,.2); vertical-align: middle; }
-    .c-name { font-size: 14px; font-weight: 800; color: #f8fafc; }
-    .c-meta { font-size: 11px; color: #94a3b8; margin-top: 4px; }
+    .c-card.active { border-color: #facc15; box-shadow: 0 0 0 1px #facc15, 0 8px 20px rgba(250,204,21,.18); }
+    .c-flag { height: 38px; display: flex; align-items: center; justify-content: center; margin-bottom: 7px; }
+    .c-flag img { width: 54px; height: 36px; object-fit: cover; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.18); }
+    .panel-flag { width: 28px; height: 19px; object-fit: cover; border-radius: 4px; border: 1px solid rgba(255,255,255,.22); vertical-align: middle; }
+    .c-name { font-size: 13.5px; font-weight: 800; color: #f8fafc; }
+    .c-meta { font-size: 10.5px; color: #7dd3fc; margin-top: 3px; }
     .panel {
       display: none; margin-top: 8px; padding: 14px; border-radius: 18px;
-      background: rgba(8,26,38,.92); border: 1px solid rgba(56,189,248,.32);
+      background: rgba(8,26,38,.94); border: 1px solid rgba(56,189,248,.34);
     }
     .panel.show { display: block; }
     .panel-head {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 8px; margin-bottom: 12px;
+      gap: 8px; margin-bottom: 10px;
     }
     .panel-title { font-size: 16px; font-weight: 900; color: #fde047; display: flex; align-items: center; gap: 8px; }
+    .status-bar { font-size: 12px; color: #94a3b8; margin-bottom: 10px; }
     .cam-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
     .cam-pill {
-      padding: 7px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700;
+      padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 700;
       border: 1px solid rgba(148,163,184,.28); background: rgba(255,255,255,.06);
-      color: #e2e8f0; cursor: pointer; font-family: inherit;
+      color: #e2e8f0; cursor: pointer; font-family: inherit; max-width: 100%;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .cam-pill.active { background: #0d9488; border-color: #2dd4bf; color: #fff; }
     .player-box {
@@ -99,27 +108,38 @@
       line-height: 1.7;
     }
     .ad-slot {
-      margin: 12px 0; padding: 8px; border-radius: 12px; min-height: 70px;
+      margin: 12px 0; padding: 8px; border-radius: 12px; min-height: 60px;
       background: rgba(255,255,255,.04); border: 1px dashed rgba(250,204,21,.28);
       text-align: center; overflow: hidden;
     }
-    /* 5s Ad Countdown Modal */
     .modal-bg {
       display: none; position: fixed; inset: 0; z-index: 9990;
       background: rgba(2, 9, 15, 0.88); backdrop-filter: blur(6px);
-      align-items: center; justify-content: center; padding: 14px;
+      align-items: center; justify-content: center; padding: 12px;
+      overflow-y: auto;
     }
     .modal-bg.show { display: flex; }
     .modal-card {
-      width: 100%; max-width: 460px; border-radius: 20px; padding: 18px;
+      width: 100%; max-width: 400px; max-height: 86vh; overflow-y: auto;
+      border-radius: 20px; padding: 14px;
       background: linear-gradient(160deg, #0d2b3b, #071620);
       border: 1px solid rgba(250,204,21,.45); text-align: center;
       box-shadow: 0 20px 50px rgba(0,0,0,.6);
     }
     .count-ring {
-      width: 62px; height: 62px; border-radius: 50%; margin: 8px auto 12px;
+      width: 52px; height: 52px; border-radius: 50%; margin: 6px auto 10px;
       border: 3px solid #facc15; display: flex; align-items: center; justify-content: center;
-      font-size: 26px; font-weight: 900; color: #fde047;
+      font-size: 22px; font-weight: 900; color: #fde047;
+    }
+    #adGateBannerSlot {
+      max-height: 210px; max-width: 100%; overflow-y: auto; overflow-x: hidden;
+      border-radius: 10px; -webkit-overflow-scrolling: touch;
+    }
+    #adGateBannerSlot img { max-width: 100% !important; max-height: 160px !important; object-fit: contain !important; }
+    #adGateBannerSlot iframe { max-width: 100% !important; max-height: 200px !important; }
+    @media (max-width: 600px) {
+      .modal-card { max-width: 94vw; padding: 12px; }
+      #adGateBannerSlot { max-height: 190px; }
     }
   </style>
 </head>
@@ -127,53 +147,58 @@
   <div class="wrap">
     <header class="topbar">
       <div class="brand">
-        <span style="font-size:30px;">🌍</span>
+        <span style="font-size:28px;">🌍</span>
         <div>
           <h1>كاميرات العالم المباشرة <span class="live-dot" aria-hidden="true"></span></h1>
-          <p>بث سياحي وعام مباشر من أشهر مدن العالم — اختر الدولة وشاهد فوراً</p>
+          <p>44 دولة ببثوث حية حقيقية لحظة بلحظة (صفر تسجيلات قديمة)</p>
         </div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn" href="/">← العودة للموسوعة</a>
+        <button id="topRefreshBtn" class="btn btn-gold" type="button">🔄 تحديث البثوث</button>
         <a class="btn btn-teal" href="/#tvSection">📺 التلفزيون المباشر</a>
+        <a class="btn" href="/">← الرئيسية</a>
       </div>
     </header>
 
     <div class="search-row">
-      <input id="camSearch" class="search-input" type="search" placeholder="ابحث عن دولة أو مدينة (مثل: السعودية، تركيا، طوكيو، باريس...)" />
-      <button id="randomCamBtn" class="btn btn-gold" type="button">🎲 كاميرا عشوائية</button>
+      <input id="camSearch" class="search-input" type="search" placeholder="ابحث عن دولة (السعودية، تركيا، سوريا، مصر، اليابان، أمريكا...)" />
+      <button id="randomCamBtn" class="btn btn-gold" type="button">🎲 دولة عشوائية</button>
     </div>
 
-    <div id="countryGrid" class="grid"></div>
+    <div class="filter-row" id="regionFilters">
+      <button class="f-pill active" data-region="all" type="button">الكل (44)</button>
+      <button class="f-pill" data-region="arab" type="button">عربية وتركيا</button>
+      <button class="f-pill" data-region="eu" type="button">أوروبا</button>
+      <button class="f-pill" data-region="world" type="button">آسيا والأمريكتين</button>
+    </div>
 
-    <section id="camPanel" class="panel" aria-live="polite">
+    <section id="camPanel" class="panel" aria-live="polite" style="margin-bottom:16px;">
       <div class="panel-head">
-        <div class="panel-title" id="panelTitle">اختر دولة لعرض الكاميرات</div>
+        <div class="panel-title" id="panelTitle">اختر دولة لعرض الكاميرات الحية</div>
         <button id="closePanelBtn" class="btn" type="button">✕ إغلاق</button>
       </div>
+      <div id="statusBar" class="status-bar"></div>
       <div id="camPills" class="cam-pills"></div>
       <div class="player-box">
         <iframe id="camIframe" title="بث مباشر لكاميرا عامة" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="display:none;"></iframe>
         <div id="camPlaceholder" class="placeholder">
           <div style="font-size:40px;">📡</div>
-          <div id="camPlaceholderText" style="font-size:14px;font-weight:700;color:#e2e8f0;">اضغط زر التشغيل لبدء البث المباشر (لا يستهلك بياناتك قبل التشغيل)</div>
-          <button id="startStreamBtn" class="btn btn-gold" type="button">▶ تشغيل البث</button>
+          <div id="camPlaceholderText" style="font-size:14px;font-weight:700;color:#e2e8f0;">جاري تحميل البثوث الحية الآن...</div>
+          <button id="startStreamBtn" class="btn btn-gold" type="button" style="display:none;">▶ تشغيل البث</button>
         </div>
       </div>
       <div class="controls">
-        <button id="refreshCamBtn" class="btn btn-gold" type="button">🔄 تحديث البث فوراً</button>
+        <button id="refreshCamBtn" class="btn btn-gold" type="button">🔄 تحديث الكاميرات الآن</button>
         <button id="nextCamBtn" class="btn btn-teal" type="button">⏭ كاميرا بديلة</button>
         <a id="openYtBtn" class="btn btn-danger" href="#" target="_blank" rel="noopener noreferrer">↗ فتح على YouTube</a>
         <button id="shareCamBtn" class="btn" type="button">🔗 نسخ الرابط</button>
       </div>
-      <div class="ad-slot" id="camPageAdNote" aria-label="مساحة إعلانية" style="min-height:auto;font-size:11px;color:#94a3b8;padding:6px;">
-        بث مجاني بدعم الإعلانات — شكراً لانتظارك 💛
-      </div>
     </section>
 
+    <div id="countryGrid" class="grid"></div>
+
     <div class="note">
-      <strong>ملاحظة مهمّة:</strong> جميع الكاميرات المعروضة هنا هي <strong>بثوث عامة وسياحية مفتوحة للجميع</strong> عبر YouTube Live ومنصات عامة مصرح بها.
-      إذا توقّف أحد البثوث أو منعه صاحبه من التضمين، اضغط <strong>«🔄 تحديث البث»</strong> أو <strong>«⏭ كاميرا بديلة»</strong> أو <strong>«↗ فتح على YouTube»</strong> لمشاهدة أحدث بث متاح فوراً.
+      <strong>ملاحظة:</strong> جميع الكاميرات يتم جلبها مباشرةً عبر <strong>YouTube Data API v3</strong> بفلتر <code>eventType=live</code> (البث الحي الحقيقي الآن فقط — صفر تسجيلات قديمة)، مع كاش ذكي لمدة 30 دقيقة للحفاظ على سرعة الموقع. إذا توقف أحد البثوث اضغط <strong>«🔄 تحديث الكاميرات الآن»</strong> أو <strong>«⏭ كاميرا بديلة»</strong>.
     </div>
   </div>
 
@@ -181,7 +206,7 @@
   <div id="adGateModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="adGateTitle">
     <div class="modal-card">
       <div id="adGateTitle" style="font-size:16px;font-weight:900;color:#fde047;">جاري تجهيز البث المباشر...</div>
-      <div id="adGateSub" style="font-size:12.5px;color:#cbd5e1;margin-top:4px;">إعلان داعم لاستمرار البث المجاني — يفتح البث تلقائياً بعد العدّاد</div>
+      <div id="adGateSub" style="font-size:12.5px;color:#cbd5e1;margin-top:4px;">إعلان داعم لاستمرار البث المجاني — يفتح البث بعد انتهاء العدّاد</div>
       <div id="adGateCount" class="count-ring">5</div>
       <div class="ad-slot" style="margin:10px 0 14px;">
         <div style="font-size:11px;color:#94a3b8;margin-bottom:4px;">إعلان</div>
@@ -197,113 +222,58 @@
   <script>
     (function () {
       const COUNTRIES = [
-        {
-          id: 'sa', flag: '🇸🇦', name: 'السعودية', en: 'Saudi Arabia',
-          searchUrl: 'https://www.youtube.com/results?search_query=Makkah+Madinah+live+cam+24%2F7&sp=EgJAAQ%253D%253D',
-          cams: [
-            { title: 'الحرم المكي مباشر 24/7', id: 'vtBa9RUUm6o' },
-            { title: 'المسجد الحرام — بث بديل', id: 'XrYJIyBEUpE' },
-            { title: 'قناة القرآن الكريم — مكة', id: 'U2d8-7VumOQ' },
-            { title: 'المسجد النبوي — المدينة المنورة', id: 'ahYgFJasq0k' },
-            { title: 'قناة السنة النبوية — المدينة', id: 'ulM_uZA-CFU' },
-            { title: 'المدينة المنورة — بث بديل', id: '27cln-IxOGo' }
-          ]
-        },
-        {
-          id: 'tr', flag: '🇹🇷', name: 'تركيا', en: 'Turkey',
-          searchUrl: 'https://www.youtube.com/results?search_query=Istanbul+Bosphorus+live+cam+24%2F7&sp=EgJAAQ%253D%253D',
-          cams: [
-            { title: 'إزمير — بث حي 4K', id: 't5yAIHqeXxk' },
-            { title: 'إسطنبول — البوسفور والمدينة', id: 's4xRbMH0L3U' }
-          ]
-        },
-        {
-          id: 'ae', flag: '🇦🇪', name: 'الإمارات', en: 'UAE Dubai',
-          searchUrl: 'https://www.youtube.com/results?search_query=Dubai+live+cam+Burj+Khalifa&sp=EgJAAQ%253D%253D',
-          cams: [
-            { title: 'دبي — برج خليفة والأفق', id: 'MgqAn_JYqDQ' },
-            { title: 'دبي — إطلالة بانورامية', id: 'Q8ZbL9xMvjY' }
-          ]
-        },
-        {
-          id: 'jp', flag: '🇯🇵', name: 'اليابان', en: 'Japan Tokyo',
-          searchUrl: 'https://www.youtube.com/results?search_query=Tokyo+Shibuya+live+camera+24%2F7&sp=EgJAAQ%253D%253D',
-          cams: [
-            { title: 'تقاطع شيبويا — طوكيو 4K', id: 'IFzpwTnv23w' },
-            { title: 'شيبويا سكرامبل — بث حي', id: 'XNMtZw11Unw' },
-            { title: 'شيبويا — كاميرا بديلة', id: '2Q3cizlmXO0' }
-          ]
-        },
-        {
-          id: 'it', flag: '🇮🇹', name: 'إيطاليا', en: 'Italy Rome Venice',
-          searchUrl: 'https://www.youtube.com/results?search_query=Italy+live+webcam+Rome+Venice&sp=EgJAAQ%253D%253D',
-          cams: [
-            { title: 'نافورة تريفي — روما', id: 'j39vIidsIJI' },
-            { title: 'البندقية (Venice)', id: 'KTkxNT7slT8' }
-          ]
-        },
-        {
-          id: 'fr', flag: '🇫🇷', name: 'فرنسا', en: 'France Paris',
-          searchUrl: 'https://www.youtube.com/results?search_query=Paris+live+webcam+Eiffel+Tower&sp=EgJAAQ%253D%253D',
-          cams: [
-            { title: 'مونمارتر وساكري كور — باريس', id: '1SpzdPqsNBo' }
-          ]
-        },
-        {
-          id: 'nl', flag: '🇳🇱', name: 'هولندا', en: 'Netherlands Amsterdam',
-          searchUrl: 'https://www.youtube.com/results?search_query=Amsterdam+live+cam+24%2F7&sp=EgJAAQ%253D%253D',
-          cams: [
-            { title: 'أمستردام — بث مباشر 24/7', id: 'RmiTd0J5qDg' }
-          ]
-        },
-        {
-          id: 'pt', flag: '🇵🇹', name: 'البرتغال', en: 'Portugal Lisbon',
-          searchUrl: 'https://www.youtube.com/results?search_query=Lisbon+live+cam+24%2F7&sp=EgJAAQ%253D%253D',
-          cams: [
-            { title: 'مطار لشبونة — بث حي 24/7', id: 'u57ySoluRVA' },
-            { title: 'مطار لشبونة — زاوية بديلة', id: 'WJ1iqLIR3Pg' }
-          ]
-        },
-        {
-          id: 'es', flag: '🇪🇸', name: 'إسبانيا', en: 'Spain Barcelona Malaga',
-          searchUrl: 'https://www.youtube.com/results?search_query=Spain+live+webcam+Barcelona+Madrid&sp=EgJAAQ%253D%253D',
-          cams: [
-            { title: 'شاطئ ملقة — إسبانيا', id: 'jzCuvuCpaqs' }
-          ]
-        },
-        {
-          id: 'us', flag: '🇺🇸', name: 'أمريكا', en: 'USA New York Times Square',
-          searchUrl: 'https://www.youtube.com/@earthcam/streams',
-          cams: []
-        },
-        {
-          id: 'eg', flag: '🇪🇬', name: 'مصر', en: 'Egypt Cairo',
-          searchUrl: 'https://www.youtube.com/results?search_query=Cairo+Pyramids+live+cam&sp=EgJAAQ%253D%253D',
-          cams: []
-        },
-        {
-          id: 'gb', flag: '🇬🇧', name: 'بريطانيا', en: 'UK London',
-          searchUrl: 'https://www.youtube.com/results?search_query=London+live+cam+24%2F7&sp=EgJAAQ%253D%253D',
-          cams: []
-        },
-        {
-          id: 'ch', flag: '🇨🇭', name: 'سويسرا', en: 'Switzerland Alps',
-          searchUrl: 'https://www.youtube.com/results?search_query=Switzerland+Alps+live+cam+24%2F7&sp=EgJAAQ%253D%253D',
-          cams: []
-        },
-        {
-          id: 'jo', flag: '🇯🇴', name: 'الأردن', en: 'Jordan Amman Aqaba',
-          searchUrl: 'https://www.youtube.com/results?search_query=Jordan+live+cam+Amman+Aqaba&sp=EgJAAQ%253D%253D',
-          cams: []
-        },
-        {
-          id: 'lb', flag: '🇱🇧', name: 'لبنان', en: 'Lebanon Beirut',
-          searchUrl: 'https://www.youtube.com/results?search_query=Beirut+Lebanon+live+cam&sp=EgJAAQ%253D%253D',
-          cams: []
-        }
+        // Arab + Turkey (19 + TR = 20)
+        { id: 'sa', r: 'arab', name: 'السعودية', en: 'Saudi Arabia Makkah Madinah' },
+        { id: 'tr', r: 'arab', name: 'تركيا', en: 'Turkey Istanbul Izmir Antalya' },
+        { id: 'ae', r: 'arab', name: 'الإمارات', en: 'UAE Dubai Abu Dhabi' },
+        { id: 'eg', r: 'arab', name: 'مصر', en: 'Egypt Cairo Pyramids Sharm' },
+        { id: 'sy', r: 'arab', name: 'سوريا', en: 'Syria Damascus Aleppo' },
+        { id: 'jo', r: 'arab', name: 'الأردن', en: 'Jordan Amman Aqaba' },
+        { id: 'lb', r: 'arab', name: 'لبنان', en: 'Lebanon Beirut' },
+        { id: 'ps', r: 'arab', name: 'فلسطين', en: 'Palestine Jerusalem Al Aqsa' },
+        { id: 'iq', r: 'arab', name: 'العراق', en: 'Iraq Baghdad Najaf Karbala' },
+        { id: 'kw', r: 'arab', name: 'الكويت', en: 'Kuwait' },
+        { id: 'qa', r: 'arab', name: 'قطر', en: 'Qatar Doha' },
+        { id: 'bh', r: 'arab', name: 'البحرين', en: 'Bahrain Manama' },
+        { id: 'om', r: 'arab', name: 'عُمان', en: 'Oman Muscat' },
+        { id: 'ye', r: 'arab', name: 'اليمن', en: 'Yemen Sanaa Aden' },
+        { id: 'ma', r: 'arab', name: 'المغرب', en: 'Morocco Marrakech Casablanca' },
+        { id: 'dz', r: 'arab', name: 'الجزائر', en: 'Algeria Algiers' },
+        { id: 'tn', r: 'arab', name: 'تونس', en: 'Tunisia Tunis' },
+        { id: 'ly', r: 'arab', name: 'ليبيا', en: 'Libya Tripoli' },
+        { id: 'sd', r: 'arab', name: 'السودان', en: 'Sudan Khartoum' },
+        // Europe (15)
+        { id: 'gb', r: 'eu', name: 'بريطانيا', en: 'UK London' },
+        { id: 'fr', r: 'eu', name: 'فرنسا', en: 'France Paris' },
+        { id: 'de', r: 'eu', name: 'ألمانيا', en: 'Germany Berlin Munich' },
+        { id: 'it', r: 'eu', name: 'إيطاليا', en: 'Italy Rome Venice' },
+        { id: 'es', r: 'eu', name: 'إسبانيا', en: 'Spain Madrid Barcelona' },
+        { id: 'pt', r: 'eu', name: 'البرتغال', en: 'Portugal Lisbon' },
+        { id: 'nl', r: 'eu', name: 'هولندا', en: 'Netherlands Amsterdam' },
+        { id: 'ch', r: 'eu', name: 'سويسرا', en: 'Switzerland Alps' },
+        { id: 'at', r: 'eu', name: 'النمسا', en: 'Austria Vienna' },
+        { id: 'gr', r: 'eu', name: 'اليونان', en: 'Greece Athens Santorini' },
+        { id: 'se', r: 'eu', name: 'السويد', en: 'Sweden Stockholm' },
+        { id: 'no', r: 'eu', name: 'النرويج', en: 'Norway Oslo Bergen' },
+        { id: 'pl', r: 'eu', name: 'بولندا', en: 'Poland Warsaw Krakow' },
+        { id: 'ru', r: 'eu', name: 'روسيا', en: 'Russia Moscow' },
+        // Asia + Americas + Oceania (10)
+        { id: 'us', r: 'world', name: 'أمريكا', en: 'USA New York Times Square' },
+        { id: 'ca', r: 'world', name: 'كندا', en: 'Canada Toronto Niagara' },
+        { id: 'br', r: 'world', name: 'البرازيل', en: 'Brazil Rio' },
+        { id: 'jp', r: 'world', name: 'اليابان', en: 'Japan Tokyo Shibuya' },
+        { id: 'kr', r: 'world', name: 'كوريا الجنوبية', en: 'South Korea Seoul' },
+        { id: 'cn', r: 'world', name: 'الصين', en: 'China Shanghai Hong Kong' },
+        { id: 'th', r: 'world', name: 'تايلاند', en: 'Thailand Bangkok Phuket' },
+        { id: 'my', r: 'world', name: 'ماليزيا', en: 'Malaysia Kuala Lumpur' },
+        { id: 'id', r: 'world', name: 'إندونيسيا', en: 'Indonesia Bali Jakarta' },
+        { id: 'in', r: 'world', name: 'الهند', en: 'India Mumbai Delhi' },
+        { id: 'au', r: 'world', name: 'أستراليا', en: 'Australia Sydney' }
       ];
 
+      let activeRegion = 'all';
       let activeCountry = null;
+      let activeCams = [];
       let activeCamIdx = 0;
       let gateTimer = null;
       let gatePendingAction = null;
@@ -312,33 +282,40 @@
       const searchEl = document.getElementById('camSearch');
       const panel = document.getElementById('camPanel');
       const panelTitle = document.getElementById('panelTitle');
+      const statusBar = document.getElementById('statusBar');
       const pillsBox = document.getElementById('camPills');
       const iframe = document.getElementById('camIframe');
       const placeholder = document.getElementById('camPlaceholder');
       const placeholderText = document.getElementById('camPlaceholderText');
+      const startStreamBtn = document.getElementById('startStreamBtn');
       const openYtBtn = document.getElementById('openYtBtn');
+      const nextCamBtn = document.getElementById('nextCamBtn');
       const gateModal = document.getElementById('adGateModal');
       const gateCount = document.getElementById('adGateCount');
       const gateContinueBtn = document.getElementById('adGateContinueBtn');
 
-      function renderCountries(filter) {
-        const q = String(filter || '').trim().toLowerCase();
+      function ytSearchUrl(c) {
+        return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(c.en + ' live cam') + '&sp=EgJAAQ%253D%253D';
+      }
+
+      function renderCountries() {
+        const q = String(searchEl.value || '').trim().toLowerCase();
         grid.textContent = '';
         COUNTRIES.forEach(c => {
+          if (activeRegion !== 'all' && c.r !== activeRegion) return;
           if (q && !(c.name.toLowerCase().includes(q) || c.en.toLowerCase().includes(q))) return;
           const card = document.createElement('button');
           card.type = 'button';
           card.className = 'c-card' + (activeCountry && activeCountry.id === c.id ? ' active' : '');
-          card.setAttribute('aria-label', c.name);
 
           const fl = document.createElement('div');
           fl.className = 'c-flag';
-          const fImg = document.createElement('img');
-          fImg.src = 'https://flagcdn.com/w80/' + c.id + '.png';
-          fImg.alt = c.name;
-          fImg.loading = 'lazy';
-          fImg.decoding = 'async';
-          fl.appendChild(fImg);
+          const img = document.createElement('img');
+          img.src = 'https://flagcdn.com/w80/' + c.id + '.png';
+          img.alt = c.name;
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          fl.appendChild(img);
 
           const nm = document.createElement('div');
           nm.className = 'c-name';
@@ -346,12 +323,12 @@
 
           const mt = document.createElement('div');
           mt.className = 'c-meta';
-          mt.textContent = c.cams.length > 0 ? (c.cams.length + ' كاميرا متاحة') : 'بث مباشر على YouTube ↗';
+          mt.textContent = '🔴 بث حي مباشر';
 
           card.appendChild(fl);
           card.appendChild(nm);
           card.appendChild(mt);
-          card.addEventListener('click', () => selectCountry(c.id, 0, true));
+          card.addEventListener('click', () => loadCountry(c.id, false, true));
           grid.appendChild(card);
         });
       }
@@ -365,7 +342,6 @@
         gateContinueBtn.textContent = 'انتظر (' + left + ' ثوانٍ)...';
         gateModal.classList.add('show');
 
-        // Load Adsterra script once inside the gate slot
         const slot = document.getElementById('adGateBannerSlot');
         if (slot && !slot.dataset.loaded) {
           slot.dataset.loaded = '1';
@@ -407,8 +383,8 @@
       });
 
       function loadIframeNow(forceRefresh) {
-        if (!activeCountry || activeCountry.cams.length === 0) return;
-        const cam = activeCountry.cams[activeCamIdx];
+        if (!activeCams.length) return;
+        const cam = activeCams[activeCamIdx];
         const ts = forceRefresh ? ('&r=' + Date.now()) : '';
         iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(cam.id) + '?autoplay=1&rel=0&modestbranding=1' + ts;
         iframe.style.display = 'block';
@@ -418,12 +394,12 @@
 
       function renderPills() {
         pillsBox.textContent = '';
-        if (!activeCountry) return;
-        activeCountry.cams.forEach((cam, idx) => {
+        activeCams.forEach((cam, idx) => {
           const p = document.createElement('button');
           p.type = 'button';
           p.className = 'cam-pill' + (idx === activeCamIdx ? ' active' : '');
-          p.textContent = '📷 ' + cam.title;
+          p.textContent = '🔴 ' + cam.title;
+          p.title = cam.channel ? (cam.title + ' — ' + cam.channel) : cam.title;
           p.addEventListener('click', () => {
             activeCamIdx = idx;
             renderPills();
@@ -431,21 +407,25 @@
           });
           pillsBox.appendChild(p);
         });
-        const more = document.createElement('a');
-        more.className = 'cam-pill';
-        more.href = activeCountry.searchUrl;
-        more.target = '_blank';
-        more.rel = 'noopener noreferrer';
-        more.textContent = '🔍 كل البثوث الحية على YouTube ↗';
-        pillsBox.appendChild(more);
+        if (activeCountry) {
+          const more = document.createElement('a');
+          more.className = 'cam-pill';
+          more.href = ytSearchUrl(activeCountry);
+          more.target = '_blank';
+          more.rel = 'noopener noreferrer';
+          more.textContent = '🔍 المزيد على YouTube ↗';
+          pillsBox.appendChild(more);
+        }
       }
 
-      function selectCountry(countryId, camIdx, scroll) {
+      async function loadCountry(countryId, forceRefresh, scroll) {
         const c = COUNTRIES.find(x => x.id === countryId);
         if (!c) return;
         activeCountry = c;
-        activeCamIdx = camIdx || 0;
-        renderCountries(searchEl.value);
+        activeCamIdx = 0;
+        activeCams = [];
+        renderCountries();
+
         panel.classList.add('show');
         panelTitle.textContent = '';
         const pImg = document.createElement('img');
@@ -453,38 +433,61 @@
         pImg.src = 'https://flagcdn.com/w80/' + c.id + '.png';
         pImg.alt = c.name;
         const pTxt = document.createElement('span');
-        pTxt.textContent = c.name + (c.cams.length ? (' — ' + c.cams.length + ' كاميرا') : ' — بثوث YouTube الحية');
+        pTxt.textContent = c.name + ' — كاميرات مباشرة الآن';
         panelTitle.appendChild(pImg);
         panelTitle.appendChild(pTxt);
-        renderPills();
 
+        statusBar.textContent = '⏳ جاري جلب أحدث البثوث الحية الحقيقية من YouTube API...';
+        pillsBox.textContent = '';
         iframe.src = '';
         iframe.style.display = 'none';
         placeholder.style.display = 'flex';
-        if (c.cams.length > 0) {
-          openYtBtn.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(c.cams[activeCamIdx].id);
-          placeholderText.textContent = 'اضغط تشغيل لفتح بث «' + c.cams[activeCamIdx].title + '»';
-          document.getElementById('startStreamBtn').style.display = 'inline-flex';
-          document.getElementById('nextCamBtn').style.display = c.cams.length > 1 ? 'inline-flex' : 'none';
-          document.getElementById('refreshCamBtn').style.display = 'inline-flex';
-        } else {
-          openYtBtn.href = c.searchUrl;
-          placeholderText.textContent = 'اضغط الزر بالأسفل لفتح أحدث بثوث ' + c.name + ' المباشرة على YouTube ↗';
-          document.getElementById('startStreamBtn').style.display = 'none';
-          document.getElementById('nextCamBtn').style.display = 'none';
-          document.getElementById('refreshCamBtn').style.display = 'none';
-        }
+        placeholderText.textContent = 'جاري البحث عن البثوث الحية الآن في ' + c.name + '...';
+        startStreamBtn.style.display = 'none';
+        nextCamBtn.style.display = 'none';
+        openYtBtn.href = ytSearchUrl(c);
+
         if (scroll) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        try {
+          const apiUrl = '/api/cams?country=' + encodeURIComponent(c.id) + (forceRefresh ? '&refresh=1' : '');
+          const res = await fetch(apiUrl, { cache: 'no-store' });
+          const data = await res.json();
+          if (activeCountry.id !== c.id) return; // user switched country
+
+          if (data && data.ok && Array.isArray(data.cams) && data.cams.length > 0) {
+            activeCams = data.cams;
+            activeCamIdx = 0;
+            statusBar.textContent = '✅ تم العثور على ' + activeCams.length + ' بث حي حقيقي الآن (مُحدَّث: ' + (data.updated_at ? data.updated_at.slice(11, 16) + ' UTC' : 'الآن') + ')';
+            renderPills();
+            placeholderText.textContent = 'اضغط تشغيل لمشاهدة: ' + activeCams[0].title;
+            startStreamBtn.style.display = 'inline-flex';
+            nextCamBtn.style.display = activeCams.length > 1 ? 'inline-flex' : 'none';
+            openYtBtn.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(activeCams[0].id);
+          } else {
+            statusBar.textContent = '⚠️ لا يوجد بث حي مضمّن متاح في هذه اللحظة لـ ' + c.name + ' — جرّب زر التحديث أو YouTube.';
+            renderPills();
+            placeholderText.textContent = 'اضغط «↗ فتح على YouTube» لعرض البثوث الحية المتاحة حالياً في ' + c.name;
+          }
+        } catch (err) {
+          statusBar.textContent = '⚠️ تعذّر الاتصال بـ /api/cams الآن — يمكنك الضغط على «تحديث» أو فتح YouTube.';
+          renderPills();
+          placeholderText.textContent = 'تعذّر جلب القائمة مؤقتاً — جرّب زر «🔄 تحديث الكاميرات الآن».';
+        }
       }
 
-      document.getElementById('startStreamBtn').addEventListener('click', () => runAdGate(() => loadIframeNow(false)));
+      startStreamBtn.addEventListener('click', () => runAdGate(() => loadIframeNow(false)));
       document.getElementById('refreshCamBtn').addEventListener('click', () => {
-        if (!activeCountry || !activeCountry.cams.length) return;
-        loadIframeNow(true);
+        if (activeCountry) loadCountry(activeCountry.id, true, false);
+        else loadCountry('sa', true, true);
       });
-      document.getElementById('nextCamBtn').addEventListener('click', () => {
-        if (!activeCountry || activeCountry.cams.length < 2) return;
-        activeCamIdx = (activeCamIdx + 1) % activeCountry.cams.length;
+      document.getElementById('topRefreshBtn').addEventListener('click', () => {
+        if (activeCountry) loadCountry(activeCountry.id, true, true);
+        else loadCountry('sa', true, true);
+      });
+      nextCamBtn.addEventListener('click', () => {
+        if (activeCams.length < 2) return;
+        activeCamIdx = (activeCamIdx + 1) % activeCams.length;
         renderPills();
         loadIframeNow(true);
       });
@@ -502,17 +505,24 @@
         } catch (e) {}
       });
       document.getElementById('randomCamBtn').addEventListener('click', () => {
-        const withCams = COUNTRIES.filter(c => c.cams.length > 0);
-        const rc = withCams[Math.floor(Math.random() * withCams.length)];
-        const ri = Math.floor(Math.random() * rc.cams.length);
-        selectCountry(rc.id, ri, true);
+        const rc = COUNTRIES[Math.floor(Math.random() * COUNTRIES.length)];
+        loadCountry(rc.id, false, true);
       });
-      searchEl.addEventListener('input', () => renderCountries(searchEl.value));
+      searchEl.addEventListener('input', renderCountries);
 
-      renderCountries('');
+      document.querySelectorAll('#regionFilters .f-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#regionFilters .f-pill').forEach(x => x.classList.remove('active'));
+          btn.classList.add('active');
+          activeRegion = btn.dataset.region || 'all';
+          renderCountries();
+        });
+      });
+
+      renderCountries();
       const h = (location.hash || '').replace('#', '').trim().toLowerCase();
       if (h && COUNTRIES.some(x => x.id === h)) {
-        selectCountry(h, 0, false);
+        loadCountry(h, false, false);
       }
     })();
   </script>

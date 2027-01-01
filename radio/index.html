@@ -363,7 +363,26 @@
         });
       }
 
+      let userPaused = false;
+      let curStation = null;
+
+      function stopStreamHard() {
+        userPaused = true;
+        try { audio.pause(); } catch (e) {}
+        try { audio.removeAttribute('src'); audio.load(); } catch (e) {}
+        dToggle.textContent = '▶ تشغيل';
+        dStatus.textContent = 'متوقف';
+        renderGrid();
+      }
+
       function playStation(st) {
+        if (!st || !st.url) return;
+        if (st.url === curUrl && !userPaused && !audio.paused) {
+          stopStreamHard();
+          return;
+        }
+        userPaused = false;
+        curStation = st;
         curUrl = st.url;
         audio.src = st.url;
         dock.classList.add('show');
@@ -371,16 +390,29 @@
         dStatus.textContent = '⏳ جاري الاتصال...';
         dToggle.textContent = '⏸ إيقاف';
         audio.play().then(function () {
+          if (userPaused) { stopStreamHard(); return; }
           dStatus.textContent = '● يبث الآن (يعمل بالخلفية)';
+          renderGrid();
         }).catch(function () {
-          dStatus.textContent = '⚠️ اضغط تشغيل أو جرّب إذاعة أخرى';
+          if (!userPaused) dStatus.textContent = '⚠️ اضغط تشغيل أو جرّب إذاعة أخرى';
         });
         renderGrid();
       }
 
       dToggle.onclick = function () {
-        if (audio.paused) { audio.play().catch(function () {}); dToggle.textContent = '⏸ إيقاف'; dStatus.textContent = '● يبث الآن'; }
-        else { audio.pause(); dToggle.textContent = '▶ تشغيل'; dStatus.textContent = 'متوقف مؤقتاً'; }
+        if (userPaused || audio.paused) {
+          if (curStation) { playStation(curStation); }
+          else if (curUrl) {
+            userPaused = false;
+            audio.src = curUrl;
+            audio.play().catch(function () {});
+            dToggle.textContent = '⏸ إيقاف';
+            dStatus.textContent = '● يبث الآن';
+            renderGrid();
+          }
+        } else {
+          stopStreamHard();
+        }
       };
 
       function renderGrid() {
@@ -404,7 +436,7 @@
           inf.appendChild(sb);
           const ico = document.createElement('div');
           ico.className = 'play-ico';
-          ico.textContent = (st.url === curUrl && !audio.paused) ? '⏸' : '▶';
+          ico.textContent = (st.url === curUrl && !userPaused && !audio.paused) ? '⏸' : '▶';
           b.appendChild(inf);
           b.appendChild(ico);
           b.onclick = function () { playStation(st); };

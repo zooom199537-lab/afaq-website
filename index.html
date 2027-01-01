@@ -1648,40 +1648,41 @@
           <div id="readerTakeaways" class="mt-8 p-5 rounded-2xl bg-[#f4efe4] dark:bg-[#0f1d22] border-r-4 border-[#c8963e]"></div>
 
           <!-- Action footer -->
-          <div class="mt-8 pt-6 border-t border-[#e8dfd1] dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
-            <button id="readerTranslateBtn" type="button" class="px-3.5 py-2 rounded-xl border border-[#e4dacb] dark:border-slate-700 bg-white dark:bg-[#0f1d22] text-xs font-bold flex items-center gap-1.5 hover:border-[#c8963e] transition">
-            <i data-lucide="languages" class="w-4 h-4 text-[#c8963e]"></i>
-            <span id="readerTranslateLabel">ترجمة المقال</span>
-          </button>
-          <a href="/" id="readerHomeBtn" class="px-3.5 py-2 rounded-xl border border-[#e4dacb] dark:border-slate-700 bg-white dark:bg-[#0f1d22] text-xs font-bold flex items-center gap-1.5 hover:border-[#c8963e] transition no-underline text-[#0f4c5c] dark:text-slate-100">
-            <i data-lucide="home" class="w-4 h-4 text-[#c8963e]"></i>
-            <span>الرئيسية</span>
-          </a>
-          <button id="readerRandomNextBtn" type="button" class="px-3.5 py-2 rounded-xl bg-gradient-to-l from-[#c8963e] to-[#e0b25c] hover:brightness-110 text-[#0b1b22] text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition">
-            <i data-lucide="shuffle" class="w-4 h-4"></i>
-            <span>مقال عشوائي آخر</span>
-          </button>
-          <button id="readerLikeBtn" class="px-4 py-2 rounded-xl bg-[#faf7f2] dark:bg-[#0f1d22] border border-[#e4dacb] dark:border-slate-700 text-sm font-bold flex items-center gap-2 hover:border-[#c8963e] transition">
-              <i data-lucide="heart" class="w-4 h-4"></i>
-              <span>أعجبني</span>
-              <span id="readerLikeCount" class="text-xs px-1.5 py-0.5 rounded bg-white dark:bg-[#132329]">0</span>
-            </button>
-
-            <div class="flex items-center gap-2">
-              <button id="prevArticleBtn" class="px-4 py-2 rounded-xl bg-white dark:bg-[#0f1d22] border border-[#e4dacb] dark:border-slate-700 text-xs sm:text-sm font-bold hover:border-[#c8963e] transition">← المقال السابق</button>
-              <button id="nextArticleBtn" class="px-4 py-2 rounded-xl bg-[#0f4c5c] text-white text-xs sm:text-sm font-bold hover:bg-[#0b3a47] transition">المقال التالي →</button>
+          <div class="mt-6 pt-5 border-t border-[#e8dfd1] dark:border-slate-800 flex flex-col items-center gap-2.5">
+            <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 w-full">
+              <button id="readerTranslateBtn" type="button" class="px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl border border-[#e4dacb] dark:border-slate-700 bg-white dark:bg-[#0f1d22] text-[11px] sm:text-xs font-bold flex items-center gap-1 hover:border-[#c8963e] transition whitespace-nowrap">
+                <i data-lucide="languages" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#c8963e]"></i>
+                <span id="readerTranslateLabel">ترجمة</span>
+              </button>
+              <a href="/" id="readerHomeBtn" class="px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl border border-[#e4dacb] dark:border-slate-700 bg-white dark:bg-[#0f1d22] text-[11px] sm:text-xs font-bold flex items-center gap-1 hover:border-[#c8963e] transition no-underline text-[#0f4c5c] dark:text-slate-100 whitespace-nowrap">
+                <i data-lucide="home" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#c8963e]"></i>
+                <span>الرئيسية</span>
+              </a>
+              <button id="readerRandomNextBtn" type="button" class="px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-gradient-to-l from-[#c8963e] to-[#e0b25c] hover:brightness-110 text-[#0b1b22] text-[11px] sm:text-xs font-extrabold shadow-sm flex items-center gap-1 transition whitespace-nowrap">
+                <i data-lucide="shuffle" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                <span>عشوائي</span>
+              </button>
+              <button id="readerLikeBtn" class="px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-[#faf7f2] dark:bg-[#0f1d22] border border-[#e4dacb] dark:border-slate-700 text-[11px] sm:text-xs font-bold flex items-center gap-1 hover:border-[#c8963e] transition whitespace-nowrap">
+                <i data-lucide="heart" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                <span>أعجبني</span>
+                <span id="readerLikeCount" class="text-[10px] sm:text-xs px-1.5 py-0.5 rounded bg-white dark:bg-[#132329]">0</span>
+              </button>
+            </div>
+            <div class="flex items-center justify-center gap-2 w-full">
+              <button id="prevArticleBtn" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-white dark:bg-[#0f1d22] border border-[#e4dacb] dark:border-slate-700 text-[11px] sm:text-xs font-bold hover:border-[#c8963e] transition whitespace-nowrap">← المقال السابق</button>
+              <button id="nextArticleBtn" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-[#0f4c5c] text-white text-[11px] sm:text-xs font-bold hover:bg-[#0b3a47] transition whitespace-nowrap">المقال التالي →</button>
             </div>
           </div>
         </div>
       </div>
 
       <!-- Explore Hubs Strip -->
-      <div id="readerExploreStrip" class="mt-5 flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-[#e8dfd1] dark:border-slate-800 bg-[#faf7f2] dark:bg-[#0f1d22] px-3 py-2.5">
-        <a href="/rewards/" class="px-3 py-1.5 rounded-xl bg-white dark:bg-[#132329] border border-[#e4dacb] dark:border-slate-700 text-xs font-extrabold text-[#0f4c5c] dark:text-amber-300 hover:border-[#c8963e] transition no-underline">🎁 المكافآت</a>
-        <a href="/tv/" class="px-3 py-1.5 rounded-xl bg-white dark:bg-[#132329] border border-[#e4dacb] dark:border-slate-700 text-xs font-extrabold text-[#0f4c5c] dark:text-slate-100 hover:border-[#c8963e] transition no-underline">📺 التلفزيون</a>
-        <a href="/cams/" class="px-3 py-1.5 rounded-xl bg-white dark:bg-[#132329] border border-[#e4dacb] dark:border-slate-700 text-xs font-extrabold text-[#0f4c5c] dark:text-slate-100 hover:border-[#c8963e] transition no-underline">📹 الكاميرات</a>
-        <a href="/radio/" class="px-3 py-1.5 rounded-xl bg-white dark:bg-[#132329] border border-[#e4dacb] dark:border-slate-700 text-xs font-extrabold text-[#0f4c5c] dark:text-slate-100 hover:border-[#c8963e] transition no-underline">📻 الراديو</a>
-        <a href="/news/" class="px-3 py-1.5 rounded-xl bg-white dark:bg-[#132329] border border-[#e4dacb] dark:border-slate-700 text-xs font-extrabold text-[#0f4c5c] dark:text-slate-100 hover:border-[#c8963e] transition no-underline">📰 الأخبار</a>
+      <div id="readerExploreStrip" class="mt-4 flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-[#e8dfd1] dark:border-slate-800 bg-[#faf7f2] dark:bg-[#0f1d22] px-2.5 py-2">
+        <a href="/rewards/" class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#132329] border border-[#e4dacb] dark:border-slate-700 text-[11px] font-extrabold text-[#0f4c5c] dark:text-amber-300 hover:border-[#c8963e] transition no-underline whitespace-nowrap">🎁 المكافآت</a>
+        <a href="/tv/" class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#132329] border border-[#e4dacb] dark:border-slate-700 text-[11px] font-extrabold text-[#0f4c5c] dark:text-slate-100 hover:border-[#c8963e] transition no-underline whitespace-nowrap">📺 التلفزيون</a>
+        <a href="/cams/" class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#132329] border border-[#e4dacb] dark:border-slate-700 text-[11px] font-extrabold text-[#0f4c5c] dark:text-slate-100 hover:border-[#c8963e] transition no-underline whitespace-nowrap">📹 الكاميرات</a>
+        <a href="/radio/" class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#132329] border border-[#e4dacb] dark:border-slate-700 text-[11px] font-extrabold text-[#0f4c5c] dark:text-slate-100 hover:border-[#c8963e] transition no-underline whitespace-nowrap">📻 الراديو</a>
+        <a href="/news/" class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#132329] border border-[#e4dacb] dark:border-slate-700 text-[11px] font-extrabold text-[#0f4c5c] dark:text-slate-100 hover:border-[#c8963e] transition no-underline whitespace-nowrap">📰 الأخبار</a>
       </div>
 
       <!-- Below-Article Live Ad Slot (hosts #adBannerHost when article is open) -->
@@ -3613,7 +3614,7 @@
   }
 })();
 </script>
-<script src="js/app.js?v=77" defer></script>
+<script src="js/app.js?v=85" defer></script>
 <div id="afaqShareToast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#0f4c5c] text-white text-xs font-extrabold shadow-lg">✓ تم نسخ الرابط</div>
 <!-- New Year 2027 Greeting Card Maker Modal -->
 <div id="nyCardModal" class="hidden" style="position:fixed;inset:0;z-index:90;background:rgba(2,6,23,0.72);display:none;align-items:center;justify-content:center;padding:16px;">

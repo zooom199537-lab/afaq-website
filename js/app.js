@@ -1126,8 +1126,14 @@
         mountAdSlot('home');
       } else {
         el('readerView').classList.add('hidden');
-        mountAdSlot('section');
-        if (typeof window.loadSectionSocialBar === 'function') window.loadSectionSocialBar();
+        const noAdModes = (mode === 'quran' || mode === 'hadith' || mode === 'prayer' || mode === 'ramadan');
+        if (noAdModes) {
+          if (el('sectionAdSlot')) el('sectionAdSlot').classList.add('hidden');
+        } else {
+          if (el('sectionAdSlot')) el('sectionAdSlot').classList.remove('hidden');
+          mountAdSlot('section');
+          if (typeof window.loadSectionSocialBar === 'function') window.loadSectionSocialBar();
+        }
       }
       if (!showArt) el('emptyState').classList.add('hidden');
 
@@ -4846,7 +4852,7 @@
     const m = document.getElementById(id);
     if (m) m.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
-    const map = { toolsModal:'tools', quizModal:'quiz', azkarModal:'azkar', qrModal:'qr' };
+    const map = { toolsModal:'tools', quizModal:'quiz', qrModal:'qr' };
     if (map[id] && typeof mountAdSlot === 'function') mountAdSlot(map[id]);
   }
   ['toolsModal','quizModal','azkarModal','qrModal'].forEach(id => {
@@ -6187,6 +6193,10 @@ window.loadSectionSocialBar = function() {
     var gs = document.getElementById('gamesSection');
     var pm = document.getElementById('gmPlayerModal');
     var lm = document.getElementById('gameModal');
+    var _qSec = document.getElementById('quranSection');
+    var _hSec = document.getElementById('hadithSection');
+    var _pSec = document.getElementById('prayerSection');
+    if ((_qSec && !_qSec.classList.contains('hidden')) || (_hSec && !_hSec.classList.contains('hidden')) || (_pSec && !_pSec.classList.contains('hidden'))) return;
     if ((gs && !gs.classList.contains('hidden')) || (pm && !pm.classList.contains('hidden')) || (lm && !lm.classList.contains('hidden'))) return;
     window.__afaqSocialBarLoaded = true;
     try {

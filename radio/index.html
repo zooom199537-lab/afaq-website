@@ -254,6 +254,137 @@
   <link rel="icon" type="image/png" href="https://ffaa1.com/favicon.png" />
   <link rel="apple-touch-icon" href="https://ffaa1.com/apple-touch-icon.png" />
   <meta property="og:image" content="https://ffaa1.com/favicon.png" />
+
+<style id="afaqNativeGrid2x2">
+/* Force Adsterra Native Banner into compact side-by-side windows (2x2 mobile, 4-col desktop) */
+    #container-80418b4d2a821779103ea11921362980 {
+      width: 100% !important;
+      overflow: hidden !important;
+    }
+    #container-80418b4d2a821779103ea11921362980 > div > div[class*="stand"],
+    #container-80418b4d2a821779103ea11921362980 > div[class*="stand"],
+    #container-80418b4d2a821779103ea11921362980 [class*="bn-container"] {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+      width: 100% !important;
+    }
+    @media (min-width: 640px) {
+      #container-80418b4d2a821779103ea11921362980 > div > div[class*="stand"],
+      #container-80418b4d2a821779103ea11921362980 > div[class*="stand"],
+      #container-80418b4d2a821779103ea11921362980 [class*="bn-container"] {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+      }
+    }
+    #container-80418b4d2a821779103ea11921362980 [class*="bn-container"] > *,
+    #container-80418b4d2a821779103ea11921362980 [class*="stand"] > * {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      box-sizing: border-box !important;
+    }
+    #container-80418b4d2a821779103ea11921362980 img {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 76px !important;
+      max-height: 76px !important;
+      object-fit: cover !important;
+      border-radius: 10px !important;
+      margin: 0 auto !important;
+      display: block !important;
+    }
+    #container-80418b4d2a821779103ea11921362980 a,
+    #container-80418b4d2a821779103ea11921362980 [class*="title"] {
+      font-size: 11px !important;
+      line-height: 1.35 !important;
+      display: -webkit-box !important;
+      -webkit-line-clamp: 2 !important;
+      -webkit-box-orient: vertical !important;
+      overflow: hidden !important;
+    }
+
+    @keyframes snowHintColors {
+      0%, 100% { color: #ff4d4f; }
+      25%      { color: #38bdf8; }
+      50%      { color: #facc15; }
+      75%      { color: #ffffff; }
+    }
+    .snow-hint-cycle {
+      animation: snowHintColors 3.2s linear infinite;
+    }
+
+    /* === Scrolling Updates Ticker Bar (Pure CSS, Lightweight) === */
+    @keyframes tickerLedBorder {
+      0%, 100% { border-color: rgba(250, 204, 21, 0.78); }
+      50%      { border-color: rgba(56, 189, 248, 0.85); }
+    }
+    @keyframes tickerScrollRTL {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(50%); }
+    }
+    @keyframes tickerDotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.45; transform: scale(0.8); }
+    }
+    .updates-ticker-wrap {
+      box-shadow: 0 6px 18px rgba(0,0,0,0.22), 0 0 10px rgba(56,189,248,0.14);
+      background: linear-gradient(90deg, #071920 0%, #0d2a36 50%, #071920 100%);
+      border: 1.5px solid rgba(250, 204, 21, 0.7);
+      animation: tickerLedBorder 4.5s ease-in-out infinite;
+    }
+    .updates-ticker-viewport {
+      overflow: hidden;
+      flex: 1 1 0%;
+      min-width: 0;
+      mask-image: linear-gradient(to left, transparent 0%, #000 5%, #000 95%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    }
+    .updates-ticker-track {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      width: max-content;
+      animation: tickerScrollRTL 110s linear infinite;
+      will-change: transform;
+    }
+    /* ticker stays running on tap/hover */
+    .updates-ticker-dot {
+      animation: tickerDotPulse 1.6s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .updates-ticker-wrap, .updates-ticker-track, .updates-ticker-dot {
+        animation: none !important;
+      }
+      .updates-ticker-viewport { overflow-x: auto; }
+    }
+
+  
+    @media (max-width: 440px) {
+      #brandHomeBtn { gap: 5px !important; }
+      #brandTitleText { font-size: 11px !important; }
+      #headerActionsBar { gap: 4px !important; }
+      #headerActionsBar > button { padding-left: 5px !important; padding-right: 5px !important; }
+    }
+
+    /* Mobile-safe Fullscreen for Games (always keeps Exit/Minimize button visible) */
+    #gmIframeWrap.gm-pseudo-fs {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      max-height: none !important;
+      min-height: 0 !important;
+      aspect-ratio: auto !important;
+      z-index: 99999 !important;
+      border-radius: 0 !important;
+      background: #000 !important;
+    }
+    #gmExitFsBtn { display: none; }
+    #gmIframeWrap.gm-pseudo-fs #gmExitFsBtn,
+    #gmIframeWrap:fullscreen #gmExitFsBtn,
+    #gmIframeWrap:-webkit-full-screen #gmExitFsBtn { display: inline-flex !important; }
+</style>
 </head>
 <body>
   <div class="wrap">

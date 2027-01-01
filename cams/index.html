@@ -486,7 +486,7 @@
       <div class="hdr-actions" style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
         <button id="topRefreshBtn" class="btn btn-gold" type="button">🔄 تحديث البثوث</button>
         <button id="camThemeToggleBtn" class="btn theme-toggle-btn" type="button" title="الوضع الليلي / النهاري" aria-label="تبديل الوضع الليلي والنهاري" style="background:rgba(15,23,42,.38);border:1px solid rgba(255,255,255,.4);color:#fde047;">☀️</button>
-        <a class="btn" href="/" style="background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.38);">← الرئيسية</a>
+        <a class="btn" href="/" style="background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.38);" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey)return;event.preventDefault();location.replace('/');">← الرئيسية</a>
       </div>
     </header>
 
@@ -1034,6 +1034,7 @@
       if (getLeft() > 0) tick();
     })();
   </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2a157f5dd6a74d7e8c8dd270424263b0","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2a157f5dd6a74d7e8c8dd270424263b0","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

@@ -268,7 +268,7 @@
       <div class="actions">
         <button id="refreshBtn" class="btn btn-gold" type="button" style="background:linear-gradient(135deg,#f59e0b,#eab308);color:#0f172a;border:0;">🔄 تحديث</button>
         <button id="themeBtn" class="btn btn-theme" type="button" aria-label="تبديل الوضع">☀️</button>
-        <a class="btn" href="/">← الرئيسية</a>
+        <a class="btn" href="/" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey)return;event.preventDefault();location.replace('/');">← الرئيسية</a>
       </div>
     </header>
 
@@ -570,5 +570,6 @@
       tick();
     })();
   </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2a157f5dd6a74d7e8c8dd270424263b0","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

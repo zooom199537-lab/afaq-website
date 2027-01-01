@@ -557,6 +557,14 @@
 
       function runGate(cb) {
         try {
+          const _lastG = Number(localStorage.getItem('afaq_gate_cd_tv') || 0);
+          if (_lastG && Date.now() - _lastG < 5 * 60 * 1000) {
+            if (typeof cb === 'function') cb();
+            return;
+          }
+          localStorage.setItem('afaq_gate_cd_tv', String(Date.now()));
+        } catch (e) {}
+        try {
           const last = parseInt(localStorage.getItem('afaq_tv_ad_last') || '0', 10) || 0;
           if (Date.now() - last < 120000) { cb(); return; }
           localStorage.setItem('afaq_tv_ad_last', String(Date.now()));
@@ -772,5 +780,52 @@
   } catch(e) {}
 })();
 </script>
+
+  <script data-cfasync="false" src="https://bauval.org/14/a4d606a360d7d07797ae73f662296b55"></script>
+
+  <script>
+    (function () {
+      const COOLDOWN_MS = 60 * 1000;
+      const KEY = 'afaq_tv_ref_ts';
+      const IDS = ['refreshBtn', 'refreshAllBtn'];
+      function getBtn() {
+        for (let i = 0; i < IDS.length; i++) {
+          const el = document.getElementById(IDS[i]);
+          if (el) return el;
+        }
+        return null;
+      }
+      const btn = getBtn();
+      if (!btn) return;
+      const origText = btn.textContent;
+      function fmt(s) {
+        const m = Math.floor(s / 60), r = s % 60;
+        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+      }
+      function tick() {
+        let last = 0;
+        try { last = Number(localStorage.getItem(KEY) || 0); } catch (e) {}
+        const rem = Math.ceil((last + COOLDOWN_MS - Date.now()) / 1000);
+        if (rem > 0) {
+          btn.disabled = true;
+          btn.style.opacity = '0.72';
+          btn.textContent = '⏳ ' + fmt(rem);
+          setTimeout(tick, 1000);
+        } else {
+          btn.disabled = false;
+          btn.style.opacity = '';
+          btn.textContent = origText;
+        }
+      }
+      btn.addEventListener('click', function () {
+        let last = 0;
+        try { last = Number(localStorage.getItem(KEY) || 0); } catch (e) {}
+        if (Date.now() - last < COOLDOWN_MS) return;
+        try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+        setTimeout(tick, 120);
+      });
+      tick();
+    })();
+  </script>
 </body>
 </html>

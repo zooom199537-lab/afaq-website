@@ -418,7 +418,7 @@
         if (cache[code]) { list = cache[code]; renderGrid(); return; }
         grid.textContent = '';
         statusEl.textContent = '⏳ جاري جلب إذاعات ' + name + '...';
-        fetch('https://de1.api.radio-browser.info/json/stations/bycountrycodeexact/' + encodeURIComponent(code) + '?limit=30&order=votes&reverse=true&hidebroken=true')
+        fetch('https://de1.api.radio-browser.info/json/stations/bycountrycodeexact/' + encodeURIComponent(code) + '?limit=100&order=votes&reverse=true&hidebroken=true')
           .then(function (r) { return r.json(); })
           .then(function (rows) {
             const cleaned = (Array.isArray(rows) ? rows : []).filter(function (x) {

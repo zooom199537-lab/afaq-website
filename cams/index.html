@@ -673,7 +673,7 @@
       function runAdGate(cb) {
         try {
           const lastAd = parseInt(localStorage.getItem('afaq_cam_ad_last') || '0', 10) || 0;
-          if (Date.now() - lastAd < 120000) {
+          if (Date.now() - lastAd < 300000) {
             cb();
             return;
           }

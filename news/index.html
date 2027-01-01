@@ -519,5 +519,49 @@
 </script>
 
   <script data-cfasync="false" src="https://bauval.org/14/a4d606a360d7d07797ae73f662296b55"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2a157f5dd6a74d7e8c8dd270424263b0","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script id="afaqNewsRefreshCooldown">
+(function () {
+  var COOLDOWN_MS = 60 * 1000;
+  var KEY = 'afaq_news_ref_ts';
+  var btn = document.getElementById('refreshBtn');
+  if (!btn) return;
+  var orig = btn.textContent;
+  var timer = null;
+  function getLeft() {
+    try {
+      var last = parseInt(localStorage.getItem(KEY) || '0', 10) || 0;
+      return Math.max(0, Math.ceil((COOLDOWN_MS - (Date.now() - last)) / 1000));
+    } catch (e) { return 0; }
+  }
+  function tick() {
+    var left = getLeft();
+    if (left > 0) {
+      btn.disabled = true;
+      btn.style.opacity = '0.6';
+      btn.style.cursor = 'not-allowed';
+      btn.textContent = '⏳ 00:' + String(left).padStart(2, '0');
+      timer = setTimeout(tick, 1000);
+    } else {
+      btn.disabled = false;
+      btn.style.opacity = '';
+      btn.style.cursor = '';
+      btn.textContent = orig;
+      timer = null;
+    }
+  }
+  btn.addEventListener('click', function (ev) {
+    if (getLeft() > 0) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      return;
+    }
+    try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+    clearTimeout(timer);
+    setTimeout(tick, 120);
+  }, true);
+  if (getLeft() > 0) tick();
+})();
+</script>
 </body>
 </html>

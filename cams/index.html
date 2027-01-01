@@ -981,45 +981,59 @@
     (function () {
       const COOLDOWN_MS = 180 * 1000;
       const KEY = 'afaq_cams_ref_ts';
-      const IDS = ['refreshAllBtn', 'refreshBtn'];
-      function getBtn() {
-        for (let i = 0; i < IDS.length; i++) {
-          const el = document.getElementById(IDS[i]);
-          if (el) return el;
-        }
-        return null;
+      const IDS = ['topRefreshBtn', 'refreshCamBtn', 'refreshAllBtn', 'refreshBtn'];
+      function getBtns() {
+        return IDS.map(function (id) { return document.getElementById(id); }).filter(Boolean);
       }
-      const btn = getBtn();
-      if (!btn) return;
-      const origText = btn.textContent;
-      function fmt(s) {
-        const m = Math.floor(s / 60), r = s % 60;
-        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+      function fmt(sec) {
+        const m = Math.floor(sec / 60), s = sec % 60;
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
       }
+      function getLeft() {
+        try {
+          const last = parseInt(localStorage.getItem(KEY) || '0', 10) || 0;
+          return Math.max(0, Math.ceil((COOLDOWN_MS - (Date.now() - last)) / 1000));
+        } catch (e) { return 0; }
+      }
+      const btns = getBtns();
+      if (!btns.length) return;
+      const origLabels = btns.map(function (b) { return b.textContent; });
+      let timer = null;
       function tick() {
-        let last = 0;
-        try { last = Number(localStorage.getItem(KEY) || 0); } catch (e) {}
-        const rem = Math.ceil((last + COOLDOWN_MS - Date.now()) / 1000);
-        if (rem > 0) {
-          btn.disabled = true;
-          btn.style.opacity = '0.72';
-          btn.textContent = '⏳ ' + fmt(rem);
-          setTimeout(tick, 1000);
+        const left = getLeft();
+        if (left > 0) {
+          btns.forEach(function (b) {
+            b.disabled = true;
+            b.style.opacity = '0.6';
+            b.style.cursor = 'not-allowed';
+            b.textContent = '⏳ ' + fmt(left);
+          });
+          timer = setTimeout(tick, 1000);
         } else {
-          btn.disabled = false;
-          btn.style.opacity = '';
-          btn.textContent = origText;
+          btns.forEach(function (b, idx) {
+            b.disabled = false;
+            b.style.opacity = '';
+            b.style.cursor = '';
+            b.textContent = origLabels[idx];
+          });
+          timer = null;
         }
       }
-      btn.addEventListener('click', function () {
-        let last = 0;
-        try { last = Number(localStorage.getItem(KEY) || 0); } catch (e) {}
-        if (Date.now() - last < COOLDOWN_MS) return;
-        try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
-        setTimeout(tick, 120);
+      btns.forEach(function (b) {
+        b.addEventListener('click', function (ev) {
+          if (getLeft() > 0) {
+            ev.preventDefault();
+            ev.stopImmediatePropagation();
+            return;
+          }
+          try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+          clearTimeout(timer);
+          setTimeout(tick, 120);
+        }, true);
       });
-      tick();
+      if (getLeft() > 0) tick();
     })();
   </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2a157f5dd6a74d7e8c8dd270424263b0","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

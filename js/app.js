@@ -819,7 +819,7 @@
 
     el('heroReadFeaturedBtn').addEventListener('click', () => {
       if (typeof currentArticleId !== 'undefined' && currentArticleId) showHome();
-      if (typeof switchMainMode === 'function') switchMainMode('articles'); const _tvs = document.getElementById('tvSection'); if (_tvs) _tvs.classList.add('hidden'); const _cc = document.getElementById('catalogControls'); if (_cc) _cc.classList.remove('hidden');
+      if (typeof window.switchMainMode === 'function') window.switchMainMode('articles'); const _tvs = document.getElementById('tvSection'); if (_tvs) _tvs.classList.add('hidden'); const _cc = document.getElementById('catalogControls'); if (_cc) _cc.classList.remove('hidden');
       const target = document.getElementById('mainModeTabs');
       if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
@@ -1111,8 +1111,21 @@
 
     // ==================== SECTION MODE SWITCHER ====================
     let activeMode = 'articles';
-    function switchMainMode(mode) {
+    window.switchMainMode = switchMainMode;
+    const _AFAQ_HIST_MODES = ['anime','quran','hadith','prayer','games','markets','books','love','countdown','about','releases','ramadan'];
+    function switchMainMode(mode, _fromPop) {
       activeMode = mode;
+      try {
+        if (!_fromPop) {
+          if (mode && mode !== 'articles' && _AFAQ_HIST_MODES.indexOf(mode) !== -1) {
+            if (location.hash !== '#' + mode) {
+              history.pushState({ afaqMode: mode }, '', '#' + mode);
+            }
+          } else if (mode === 'articles' && location.hash && _AFAQ_HIST_MODES.indexOf(location.hash.slice(1)) !== -1) {
+            history.replaceState({ afaqMode: 'articles' }, '', '/');
+          }
+        }
+      } catch (e) {}
       const showArt = mode === 'articles';
       el('homeHero').classList.toggle('hidden', !showArt || !!currentArticleId);
       el('catalogControls').classList.toggle('hidden', !showArt || !!currentArticleId);
@@ -5368,7 +5381,7 @@
       if (typeof currentArticleId !== 'undefined' && currentArticleId && typeof backToHome === 'function') {
         backToHome();
       }
-      if (typeof switchMainMode === 'function') switchMainMode('articles');
+      if (typeof window.switchMainMode === 'function') window.switchMainMode('articles');
       showSavedOnly = false;
       searchQuery = '';
       const si = document.getElementById('searchInput');
@@ -5683,7 +5696,7 @@
   btn.addEventListener('click', () => {
     try {
       if (typeof currentArticleId !== 'undefined' && currentArticleId && typeof showHome === 'function') showHome();
-      if (typeof switchMainMode === 'function') switchMainMode('articles');
+      if (typeof window.switchMainMode === 'function') window.switchMainMode('articles');
     } catch (_) {}
     (el('readerView') && !el('readerView').classList.contains('hidden') ? el('readerView').scrollIntoView({ behavior: 'auto', block: 'start' }) : window.scrollTo(0, 0));
   });
@@ -6163,7 +6176,7 @@ function afaqStepChannel(delta) {
 
   if (backHomeBtn) backHomeBtn.addEventListener('click', () => {
     hideTvOnOtherMode();
-    if (typeof switchMainMode === 'function') switchMainMode('articles');
+    if (typeof window.switchMainMode === 'function') window.switchMainMode('articles');
     const cc = document.getElementById('catalogControls');
     if (cc) cc.classList.remove('hidden');
     (el('readerView') && !el('readerView').classList.contains('hidden') ? el('readerView').scrollIntoView({ behavior: 'auto', block: 'start' }) : window.scrollTo(0, 0));
@@ -6301,7 +6314,7 @@ window.loadSectionSocialBar = function() {
   });
   if (bnAbout) bnAbout.addEventListener('click', () => {
     setBnActive('bnAboutBtn');
-    try { if (typeof switchMainMode === 'function') switchMainMode('about'); } catch (e) {}
+    try { if (typeof window.switchMainMode === 'function') window.switchMainMode('about'); } catch (e) {}
     const ab = document.getElementById('aboutSection');
     if (ab) {
       ab.classList.remove('hidden');
@@ -7722,5 +7735,36 @@ window.afaqQuickShare = function(title, url) {
   window.addEventListener('popstate', function () {
     afaqHideLegacySections();
     try { if (!location.hash || location.hash === '#') window.scrollTo(0, 0); } catch (e) {}
+  });
+})();
+
+;/* === v90: History Back support for internal sections & weatherModal === */
+(function () {
+  var MODES = ['anime','quran','hadith','prayer','games','markets','books','love','countdown','about','releases','ramadan'];
+  // Push #weather when opening weather modal
+  var wb = document.getElementById('bentoWeatherBtn');
+  if (wb) {
+    wb.addEventListener('click', function () {
+      try {
+        if (location.hash !== '#weather') history.pushState({ afaqMode: 'weather' }, '', '#weather');
+      } catch (e) {}
+    });
+  }
+  window.addEventListener('popstate', function () {
+    try {
+      var h = (location.hash || '').replace(/^#/, '');
+      var wm = document.getElementById('weatherModal');
+      if (wm && !wm.classList.contains('hidden') && h !== 'weather') {
+        if (typeof window.closeWeatherModal === 'function') window.closeWeatherModal();
+        else wm.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+      if (h && MODES.indexOf(h) !== -1) {
+        if (typeof window.switchMainMode === 'function') window.switchMainMode(h, true);
+      } else if (!h || h === 'articles') {
+        if (typeof window.switchMainMode === 'function') window.switchMainMode('articles', true);
+        window.scrollTo(0, 0);
+      }
+    } catch (e) {}
   });
 })();

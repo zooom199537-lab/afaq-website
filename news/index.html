@@ -116,6 +116,95 @@
     html, body { overflow-x: hidden !important; max-width: 100% !important; }
     .wrap, .hero, .player-panel, .countries, .grid, .pills, .tabs { max-width: 100% !important; min-width: 0 !important; }
     .hero-actions { flex-wrap: wrap; max-width: 100%; }
+  
+    /* === v77 Unified Tactile Glass Button System === */
+    .btn, .tab, .pill, .cat-btn, .c-btn, .country-btn, .filter-btn, .srv-btn {
+      border-radius: 14px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.01em;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease !important;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    body:not(.light-mode) .btn:not(.btn-gold):not(.btn-theme):not(.theme-toggle-btn),
+    body:not(.light-mode) .tab:not(.active),
+    body:not(.light-mode) .pill:not(.active),
+    body:not(.light-mode) .cat-btn:not(.active),
+    body:not(.light-mode) .c-btn:not(.active) {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.78), rgba(15, 23, 42, 0.88)) !important;
+      border: 1px solid rgba(148, 163, 184, 0.28) !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    }
+    .btn:hover, .tab:hover, .pill:hover, .cat-btn:hover, .c-btn:hover, .country-btn:hover, .filter-btn:hover {
+      transform: translateY(-1px) !important;
+      border-color: rgba(56, 189, 248, 0.6) !important;
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+    }
+    .tab.active, .pill.active, .cat-btn.active, .c-btn.active, .country-btn.active, .filter-btn.active {
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%) !important;
+      color: #fff !important;
+      border: 1px solid rgba(186, 230, 253, 0.65) !important;
+      box-shadow: 0 6px 22px rgba(14, 165, 233, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+      color: #0f172a !important;
+      border: 1px solid rgba(254, 240, 138, 0.55) !important;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.32) !important;
+    }
+    body.light-mode .tab:not(.active),
+    body.light-mode .pill:not(.active),
+    body.light-mode .cat-btn:not(.active),
+    body.light-mode .c-btn:not(.active) {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border: 1px solid rgba(15, 23, 42, 0.16) !important;
+      color: #0f172a !important;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06) !important;
+    }
+    .btn:active, .tab:active, .pill:active, .cat-btn:active, .c-btn:active {
+      transform: translateY(0) scale(0.98) !important;
+    }
+
+    /* === v77 Live Multilingual News Ticker === */
+    .live-ticker-bar {
+      display: flex; align-items: center; gap: 10px;
+      margin: 0 0 14px; padding: 8px 12px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(12, 74, 110, 0.65));
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.30);
+      overflow: hidden;
+    }
+    body.light-mode .live-ticker-bar {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: rgba(2, 132, 199, 0.35);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+    .lt-badge {
+      flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #fff; font-size: 11px; font-weight: 900;
+      padding: 4px 10px; border-radius: 999px;
+      box-shadow: 0 2px 10px rgba(239, 68, 68, 0.45);
+    }
+    .lt-dot { width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: ltPulse 1.2s infinite; }
+    @keyframes ltPulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+    .lt-viewport { flex: 1; overflow: hidden; white-space: nowrap; min-width: 0; }
+    .lt-track {
+      display: inline-block; padding-inline-start: 100%;
+      animation: ltScrollRtl 52s linear infinite;
+    }
+    .lt-viewport[dir="ltr"] .lt-track { animation-name: ltScrollLtr; }
+    .live-ticker-bar:hover .lt-track { animation-play-state: paused; }
+    @keyframes ltScrollRtl { 0% { transform: translateX(0); } 100% { transform: translateX(100%); } }
+    @keyframes ltScrollLtr { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+    .lt-item {
+      display: inline-block; color: #f8fafc; text-decoration: none;
+      font-size: 13px; font-weight: 700; padding: 0 18px;
+    }
+    body.light-mode .lt-item { color: #0f172a; }
+    .lt-item:hover { color: #38bdf8; text-decoration: underline; }
+    .lt-sep { color: #38bdf8; opacity: .75; }
+
   </style>
   <link rel="icon" type="image/png" href="https://ffaa1.com/favicon.png" />
   <link rel="apple-touch-icon" href="https://ffaa1.com/apple-touch-icon.png" />
@@ -137,6 +226,13 @@
         <a class="btn" href="/">← الرئيسية</a>
       </div>
     </header>
+
+    <div id="liveNewsTicker" class="live-ticker-bar" role="region" aria-label="شريط الأخبار المباشر">
+      <span class="lt-badge"><span class="lt-dot"></span><span id="ltBadgeText">عاجل</span></span>
+      <div id="ltViewport" class="lt-viewport" dir="rtl">
+        <div id="ltTrack" class="lt-track"><span class="lt-item">⏳ جاري تحميل آخر الأخبار المباشرة...</span></div>
+      </div>
+    </div>
 
     <div class="tabs">
       <button class="tab active" data-feed="top" type="button">🔥 الأخبار العاجلة</button>
@@ -265,6 +361,81 @@
     }
   } catch(e) {}
 })();
+</script>
+
+<script>
+  (function () {
+    const TICKER_FEEDS = {
+      ar: { dir: 'rtl', badge: 'عاجل مباشر', url: 'https://feeds.bbci.co.uk/arabic/rss.xml' },
+      tr: { dir: 'ltr', badge: 'SON DAKİKA', url: 'https://feeds.bbci.co.uk/turkce/rss.xml' },
+      en: { dir: 'ltr', badge: 'LIVE NEWS', url: 'https://feeds.bbci.co.uk/news/world/rss.xml' },
+      es: { dir: 'ltr', badge: 'EN VIVO', url: 'https://feeds.bbci.co.uk/mundo/rss.xml' },
+      fr: { dir: 'ltr', badge: 'EN DIRECT', url: 'https://feeds.bbci.co.uk/afrique/rss.xml' },
+      de: { dir: 'ltr', badge: 'AKTUELL', url: 'https://www.tagesschau.de/xml/rss2/' },
+      ru: { dir: 'ltr', badge: 'СРОЧНО', url: 'https://feeds.bbci.co.uk/russian/rss.xml' }
+    };
+    function detectLang() {
+      let lang = '';
+      try { lang = (localStorage.getItem('afaq_lang') || '').toLowerCase(); } catch (e) {}
+      if (!lang) {
+        const nav = (navigator.language || 'ar').slice(0, 2).toLowerCase();
+        lang = TICKER_FEEDS[nav] ? nav : 'ar';
+      }
+      return TICKER_FEEDS[lang] ? lang : 'ar';
+    }
+    function decText(s) {
+      const t = document.createElement('textarea');
+      t.innerHTML = String(s || '');
+      return t.value.trim();
+    }
+    const badgeEl = document.getElementById('ltBadgeText');
+    const vpEl = document.getElementById('ltViewport');
+    const trackEl = document.getElementById('ltTrack');
+    if (!trackEl || !vpEl) return;
+
+    function renderItems(items) {
+      trackEl.textContent = '';
+      items.slice(0, 14).forEach(function (it, i) {
+        if (i > 0) {
+          const sep = document.createElement('span');
+          sep.className = 'lt-sep';
+          sep.textContent = '•';
+          trackEl.appendChild(sep);
+        }
+        const a = document.createElement('a');
+        a.className = 'lt-item';
+        a.textContent = decText(it.title);
+        if (it.link && /^https?:\/\//i.test(it.link)) {
+          a.href = it.link;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        }
+        trackEl.appendChild(a);
+      });
+    }
+
+    function loadTicker(lang, isFallback) {
+      const cfg = TICKER_FEEDS[lang] || TICKER_FEEDS.ar;
+      if (badgeEl) badgeEl.textContent = cfg.badge;
+      vpEl.setAttribute('dir', cfg.dir);
+      fetch('/api/news?url=' + encodeURIComponent(cfg.url))
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          const items = (j && j.items) || [];
+          if (items.length) {
+            renderItems(items);
+          } else if (!isFallback && lang !== 'ar') {
+            loadTicker('ar', true);
+          } else {
+            trackEl.textContent = 'تعذّر تحميل شريط الأخبار حالياً — اضغط تحديث الأخبار';
+          }
+        })
+        .catch(function () {
+          if (!isFallback && lang !== 'ar') loadTicker('ar', true);
+        });
+    }
+    loadTicker(detectLang(), false);
+  })();
 </script>
 </body>
 </html>

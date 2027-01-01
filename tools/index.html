@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>أدوات وحاسبات مجانية سريعة (العمر، BMI، الزكاة، الوحدات، QR) | موسوعة آفاق</title>
+  <meta name="description" content="مجموعة أدوات وحاسبات يومية مجانية تعمل فوراً في المتصفح: حاسبة العمر الدقيقة، مؤشر كتلة الجسم BMI، حاسبة الزكاة، محوّل الوحدات، ومولّد رمز QR." />
+  <link rel="canonical" href="https://ffaa1.com/tools/" />
+  <link rel="alternate" hreflang="ar" href="https://ffaa1.com/tools/" />
+  <link rel="alternate" hreflang="en" href="https://ffaa1.com/en/tools/" />
+  <link rel="alternate" hreflang="tr" href="https://ffaa1.com/tr/tools/" />
+  <link rel="alternate" hreflang="es" href="https://ffaa1.com/es/tools/" />
+  <link rel="alternate" hreflang="fr" href="https://ffaa1.com/fr/tools/" />
+  <link rel="alternate" hreflang="de" href="https://ffaa1.com/de/tools/" />
+  <link rel="alternate" hreflang="ru" href="https://ffaa1.com/ru/tools/" />
+  <link rel="alternate" hreflang="x-default" href="https://ffaa1.com/tools/" />
+  <meta property="og:title" content="أدوات وحاسبات مجانية | موسوعة آفاق" />
+  <meta property="og:description" content="حاسبة العمر، BMI، الزكاة، محوّل الوحدات، ومولّد QR مجاناً في متصفحك." />
+  <meta property="og:url" content="https://ffaa1.com/tools/" />
+  <meta property="og:image" content="https://ffaa1.com/favicon.png" />
+  <link rel="icon" type="image/png" href="https://ffaa1.com/favicon.png" />
+  <link rel="apple-touch-icon" href="https://ffaa1.com/apple-touch-icon.png" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; overflow-x: hidden; max-width: 100%; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif; background: radial-gradient(circle at 15% 10%, rgba(14,165,233,0.18), transparent 50%), #071319; color: #f8fafc; min-height: 100vh; padding: 14px; }
+    body.light-mode { background: linear-gradient(165deg, #f0f9ff 0%, #e0f2fe 55%, #f8fafc 100%); color: #0f172a; }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; border-radius: 22px; background: linear-gradient(135deg, rgba(15,23,42,0.92), rgba(12,74,110,0.72)); border: 1.5px solid rgba(56,189,248,0.45); box-shadow: 0 14px 36px rgba(0,0,0,0.35); margin-bottom: 14px; }
+    body.light-mode .hero { background: rgba(255,255,255,0.96); box-shadow: 0 8px 24px rgba(15,23,42,0.08); }
+    .hero h1 { margin: 0; font-size: 21px; font-weight: 900; }
+    .hero p { margin: 5px 0 0; font-size: 13px; color: #cbd5e1; }
+    body.light-mode .hero p { color: #334155; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn, .tab { border-radius: 14px; border: 1px solid rgba(148,163,184,0.3); background: rgba(30,41,59,0.75); color: #f8fafc; padding: 8px 14px; font-size: 13px; font-weight: 800; cursor: pointer; text-decoration: none; transition: transform .15s, border-color .15s; }
+    body.light-mode .btn, body.light-mode .tab { background: #fff; color: #0f172a; border-color: rgba(15,23,42,0.16); }
+    .btn:hover, .tab:hover { transform: translateY(-1px); border-color: rgba(56,189,248,0.65); }
+    .tab.active { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; border-color: rgba(186,230,253,0.65); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .panel { display: none; background: rgba(15,23,42,0.78); border: 1px solid rgba(148,163,184,0.25); border-radius: 20px; padding: 20px; }
+    body.light-mode .panel { background: #fff; border-color: rgba(15,23,42,0.12); }
+    .panel.active { display: block; }
+    .panel h2 { margin: 0 0 12px; font-size: 18px; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: #cbd5e1; }
+    body.light-mode label { color: #334155; }
+    input, select { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.35); background: rgba(7,19,25,0.65); color: #fff; font-size: 14px; }
+    body.light-mode input, body.light-mode select { background: #f8fafc; color: #0f172a; }
+    .run-btn { background: linear-gradient(135deg, #f59e0b, #d97706); color: #0f172a; border: none; padding: 10px 18px; border-radius: 12px; font-size: 14px; font-weight: 900; cursor: pointer; }
+    .res { margin-top: 14px; padding: 14px; border-radius: 14px; background: rgba(14,165,233,0.12); border: 1px solid rgba(56,189,248,0.35); font-size: 15px; font-weight: 700; min-height: 46px; }
+    .qr-box { text-align: center; margin-top: 14px; }
+    .qr-box img { max-width: 220px; border-radius: 14px; background: #fff; padding: 10px; }
+    footer { text-align: center; margin-top: 22px; font-size: 12px; opacity: .7; }
+    footer a { color: #38bdf8; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <h1>🧰 الأدوات والحاسبات السريعة</h1>
+        <p>أدوات مجانية تعمل فوراً في المتصفح بدون تحميل أو تسجيل — متاحة بـ 6 لغات عالمية + العربية.</p>
+      </div>
+      <div class="actions">
+        <button id="themeBtn" class="btn" type="button">☀️</button>
+        <a class="btn" href="/rates/">💹 الأسعار</a>
+        <a class="btn" href="/prayer/">🕌 الصلاة</a>
+        <a class="btn" href="/">← الرئيسية</a>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="age" type="button">🎂 حاسبة العمر</button>
+      <button class="tab" data-tab="bmi" type="button">⚖️ مؤشر BMI</button>
+      <button class="tab" data-tab="zakat" type="button">🌙 حاسبة الزكاة</button>
+      <button class="tab" data-tab="unit" type="button">📏 محوّل الوحدات</button>
+      <button class="tab" data-tab="qr" type="button">📱 مولّد QR</button>
+    </div>
+
+    <section id="tab-age" class="panel active">
+      <h2>🎂 حاسبة العمر الدقيقة</h2>
+      <div class="row"><div><label for="dob">تاريخ الميلاد</label><input id="dob" type="date" /></div></div>
+      <button class="run-btn" id="calcAge" type="button">احسب العمر</button>
+      <div class="res" id="ageRes">اختر تاريخ ميلادك واضغط «احسب العمر».</div>
+    </section>
+
+    <section id="tab-bmi" class="panel">
+      <h2>⚖️ حاسبة مؤشر كتلة الجسم (BMI)</h2>
+      <div class="row">
+        <div><label for="weight">الوزن (كغ)</label><input id="weight" type="number" step="0.1" placeholder="72" /></div>
+        <div><label for="height">الطول (سم)</label><input id="height" type="number" step="0.1" placeholder="175" /></div>
+      </div>
+      <button class="run-btn" id="calcBmi" type="button">احسب المؤشر</button>
+      <div class="res" id="bmiRes">أدخل الوزن والطول واضغط «احسب المؤشر».</div>
+    </section>
+
+    <section id="tab-zakat" class="panel">
+      <h2>🌙 حاسبة زكاة المال (2.5%)</h2>
+      <div class="row"><div><label for="wealth">المبلغ المدّخر الذي حال عليه الحول</label><input id="wealth" type="number" step="1" placeholder="5000" /></div></div>
+      <button class="run-btn" id="calcZakat" type="button">احسب الزكاة</button>
+      <div class="res" id="zakatRes">أدخل المبلغ الإجمالي لحساب الزكاة المستحقة.</div>
+    </section>
+
+    <section id="tab-unit" class="panel">
+      <h2>📏 محوّل الوحدات السريع</h2>
+      <div class="row">
+        <div><label for="uVal">القيمة</label><input id="uVal" type="number" step="any" placeholder="10" /></div>
+        <div><label for="uType">نوع التحويل</label>
+          <select id="uType">
+            <option value="km_mi">كيلومتر → ميل</option>
+            <option value="mi_km">ميل → كيلومتر</option>
+            <option value="kg_lb">كيلوغرام → رطل</option>
+            <option value="lb_kg">رطل → كيلوغرام</option>
+            <option value="c_f">مئوية °C → فهرنهايت °F</option>
+            <option value="f_c">فهرنهايت °F → مئوية °C</option>
+          </select>
+        </div>
+      </div>
+      <button class="run-btn" id="calcUnit" type="button">تحويل</button>
+      <div class="res" id="unitRes">أدخل القيمة واختر التحويل.</div>
+    </section>
+
+    <section id="tab-qr" class="panel">
+      <h2>📱 مولّد رمز QR مجاني</h2>
+      <div class="row"><div><label for="qrText">الرابط أو النص</label><input id="qrText" type="text" placeholder="https://ffaa1.com/" /></div></div>
+      <button class="run-btn" id="makeQr" type="button">إنشاء رمز QR</button>
+      <div class="qr-box" id="qrOut"></div>
+    </section>
+
+    <footer>© 2027 <a href="/">موسوعة آفاق (ffaa1.com)</a> — أدوات مجانية وسريعة للجميع</footer>
+  </div>
+  <script>
+    (function () {
+      const themeBtn = document.getElementById('themeBtn');
+      function setTheme(m) {
+        const l = m === 'light';
+        document.body.classList.toggle('light-mode', l);
+        themeBtn.textContent = l ? '🌙' : '☀️';
+      }
+      let cur = 'dark';
+      try { cur = localStorage.getItem('afaq_tools_theme') || 'dark'; } catch (e) {}
+      setTheme(cur);
+      themeBtn.onclick = function () {
+        const n = document.body.classList.contains('light-mode') ? 'dark' : 'light';
+        try { localStorage.setItem('afaq_tools_theme', n); } catch (e) {}
+        setTheme(n);
+      };
+
+      document.querySelectorAll('.tab').forEach(function (btn) {
+        btn.onclick = function () {
+          document.querySelectorAll('.tab').forEach(function (b) { b.classList.remove('active'); });
+          document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('active'); });
+          btn.classList.add('active');
+          const el = document.getElementById('tab-' + btn.dataset.tab);
+          if (el) el.classList.add('active');
+        };
+      });
+
+      document.getElementById('calcAge').onclick = function () {
+        const v = document.getElementById('dob').value;
+        const out = document.getElementById('ageRes');
+        if (!v) { out.textContent = 'يرجى اختيار تاريخ الميلاد أولاً.'; return; }
+        const dob = new Date(v + 'T00:00:00');
+        const now = new Date();
+        if (dob > now) { out.textContent = 'تاريخ الميلاد في المستقبل!'; return; }
+        let y = now.getFullYear() - dob.getFullYear();
+        let m = now.getMonth() - dob.getMonth();
+        let d = now.getDate() - dob.getDate();
+        if (d < 0) { m--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+        if (m < 0) { y--; m += 12; }
+        const days = Math.floor((now - dob) / 86400000);
+        out.textContent = 'عمرك: ' + y + ' سنة و ' + m + ' شهراً و ' + d + ' يوماً (إجمالي ' + days.toLocaleString('en-US') + ' يوماً).';
+      };
+
+      document.getElementById('calcBmi').onclick = function () {
+        const w = parseFloat(document.getElementById('weight').value);
+        const h = parseFloat(document.getElementById('height').value) / 100;
+        const out = document.getElementById('bmiRes');
+        if (!w || !h || w <= 0 || h <= 0) { out.textContent = 'أدخل وزناً وطولاً صحيحين.'; return; }
+        const bmi = w / (h * h);
+        let label = 'وزن مثالي';
+        if (bmi < 18.5) label = 'نقص في الوزن';
+        else if (bmi < 25) label = 'وزن مثالي';
+        else if (bmi < 30) label = 'زيادة وزن';
+        else label = 'سمنة';
+        out.textContent = 'مؤشر BMI: ' + bmi.toFixed(1) + ' — التصنيف: ' + label;
+      };
+
+      document.getElementById('calcZakat').onclick = function () {
+        const w = parseFloat(document.getElementById('wealth').value);
+        const out = document.getElementById('zakatRes');
+        if (!w || w < 0) { out.textContent = 'أدخل مبلغاً صحيحاً.'; return; }
+        out.textContent = 'مقدار الزكاة (2.5%): ' + (w * 0.025).toFixed(2);
+      };
+
+      document.getElementById('calcUnit').onclick = function () {
+        const v = parseFloat(document.getElementById('uVal').value);
+        const t = document.getElementById('uType').value;
+        const out = document.getElementById('unitRes');
+        if (isNaN(v)) { out.textContent = 'أدخل قيمة رقمية صحيحة.'; return; }
+        const map = {
+          km_mi: [v * 0.621371, 'ميل'],
+          mi_km: [v / 0.621371, 'كيلومتر'],
+          kg_lb: [v * 2.20462, 'رطل'],
+          lb_kg: [v / 2.20462, 'كيلوغرام'],
+          c_f: [v * 9 / 5 + 32, '°F'],
+          f_c: [(v - 32) * 5 / 9, '°C']
+        };
+        const r = map[t];
+        out.textContent = 'النتيجة: ' + r[0].toFixed(3) + ' ' + r[1];
+      };
+
+      document.getElementById('makeQr').onclick = function () {
+        const txt = (document.getElementById('qrText').value || '').trim();
+        const box = document.getElementById('qrOut');
+        box.textContent = '';
+        if (!txt) { box.textContent = 'اكتب رابطاً أو نصاً أولاً.'; return; }
+        const img = document.createElement('img');
+        img.alt = 'QR Code';
+        img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=' + encodeURIComponent(txt);
+        box.appendChild(img);
+      };
+    })();
+  </script>
+</body>
+</html>

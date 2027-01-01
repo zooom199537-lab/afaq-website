@@ -338,6 +338,133 @@
       transform: translateY(0) scale(0.98) !important;
     }
 
+  
+    /* === v80 Sleek Unified Top-3 Action Buttons === */
+    .actions, .hero-actions {
+      display: flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      flex-wrap: wrap !important;
+    }
+    .actions .btn, .hero-actions .btn {
+      height: 40px !important;
+      min-height: 40px !important;
+      padding: 0 16px !important;
+      border-radius: 999px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 6px !important;
+      font-size: 13px !important;
+      font-weight: 800 !important;
+      line-height: 1 !important;
+      white-space: nowrap !important;
+      text-decoration: none !important;
+      cursor: pointer !important;
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease !important;
+    }
+    .actions .btn:hover, .hero-actions .btn:hover {
+      transform: translateY(-1.5px) !important;
+      filter: brightness(1.06) !important;
+    }
+    .actions .btn:active, .hero-actions .btn:active {
+      transform: scale(0.97) !important;
+    }
+    /* 1) Primary Refresh button — vibrant gold, crisp dark text */
+    .actions .btn-gold, .hero-actions .btn-gold,
+    .actions #refreshBtn, .hero-actions #refreshBtn,
+    .actions #refreshAllBtn, .hero-actions #refreshAllBtn {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 60%, #d97706 100%) !important;
+      color: #0f172a !important;
+      border: 1px solid rgba(254, 240, 138, 0.78) !important;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+    }
+    /* 2) Theme toggle — sleek circular button */
+    .actions .btn-theme, .hero-actions .btn-theme,
+    .actions .theme-toggle-btn, .hero-actions .theme-toggle-btn,
+    .actions #themeBtn, .hero-actions #themeBtn {
+      width: 40px !important;
+      min-width: 40px !important;
+      padding: 0 !important;
+      border-radius: 50% !important;
+      font-size: 17px !important;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.96)) !important;
+      color: #fde047 !important;
+      border: 1.5px solid rgba(250, 204, 21, 0.5) !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+    }
+    body.light-mode .actions .btn-theme, body.light-mode .hero-actions .btn-theme,
+    body.light-mode .actions #themeBtn, body.light-mode .hero-actions #themeBtn {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: rgba(15, 23, 42, 0.2) !important;
+    }
+    /* 3) Home button — crisp cyan/sky glass pill, pure white text */
+    .actions a.btn[href="/"], .hero-actions a.btn[href="/"] {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(37, 99, 235, 0.34)) !important;
+      color: #f8fafc !important;
+      border: 1.5px solid rgba(56, 189, 248, 0.58) !important;
+      box-shadow: 0 4px 16px rgba(14, 165, 233, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+    }
+    body.light-mode .actions a.btn[href="/"], body.light-mode .hero-actions a.btn[href="/"] {
+      background: linear-gradient(135deg, #0284c7, #1d4ed8) !important;
+      color: #ffffff !important;
+      border-color: transparent !important;
+    }
+
+    /* === v80 Compact Neat Country Pills (.c-card) === */
+    .grid {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 7px !important;
+      justify-content: flex-start !important;
+      grid-template-columns: none !important;
+    }
+    .c-card {
+      width: auto !important;
+      min-width: 0 !important;
+      min-height: 0 !important;
+      padding: 6px 11px !important;
+      border-radius: 999px !important;
+      display: inline-flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 6px !important;
+      text-align: center !important;
+      border: 1px solid rgba(148, 163, 184, 0.28) !important;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22) !important;
+    }
+    .c-card .c-flag {
+      margin: 0 !important;
+      font-size: 16px !important;
+      line-height: 1 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+    }
+    .c-card .c-flag img {
+      width: 20px !important;
+      height: 14px !important;
+      border-radius: 3px !important;
+      object-fit: cover !important;
+      display: block !important;
+    }
+    .c-card .c-name {
+      margin: 0 !important;
+      font-size: 12px !important;
+      font-weight: 800 !important;
+      line-height: 1.2 !important;
+      white-space: nowrap !important;
+    }
+    .c-card .c-sub, .c-card .c-live, .c-card .c-badge {
+      display: none !important;
+    }
+    .c-card:hover, .c-card.active {
+      border-color: rgba(56, 189, 248, 0.72) !important;
+      box-shadow: 0 0 14px rgba(14, 165, 233, 0.35) !important;
+      transform: translateY(-1px) !important;
+    }
+
   </style>
   <link rel="icon" type="image/png" href="https://ffaa1.com/favicon.png" />
   <link rel="apple-touch-icon" href="https://ffaa1.com/apple-touch-icon.png" />
@@ -516,7 +643,7 @@
           fl.className = 'c-flag';
           if (c.id === 'events') {
             fl.textContent = Date.now() < Date.parse('2027-01-01T03:00:00Z') ? '🎆' : '🎉';
-            fl.style.fontSize = '28px';
+            fl.style.fontSize = '16px';
             fl.style.lineHeight = '1';
           } else {
             const img = document.createElement('img');

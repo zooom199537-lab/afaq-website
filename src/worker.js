@@ -1,5 +1,26 @@
 // Cloudflare Worker for موسوعة آفاق (ffaa1.com)
 // Serves static assets + D1 API endpoints (/api/*) + Cloudflare Access protected Admin API (/api/admin/*)
+// v82 Hardened: fail-closed ADMIN_EMAIL check, /api/news RSS allowlist + CORS lock + size cap,
+// timingSafeEqualStr on postback, image_url protocol validation, and isolate-cached table init.
+
+let _articlesTableReady = false;
+let _viewsTableReady = false;
+let _subscribersTableReady = false;
+
+const ALLOWED_NEWS_HOSTS = new Set([
+  'feeds.bbci.co.uk',
+  'www.bbc.com',
+  'www.bbc.co.uk',
+  'www.aljazeera.net',
+  'www.skynewsarabia.com',
+  'www.tagesschau.de',
+  'aitnews.com',
+  'www.aitnews.com',
+  'rss.dw.com',
+  'www.france24.com',
+  'arabic.cnn.com',
+  'www.reutersagency.com',
+]);
 
 function timingSafeEqualStr(aStr, bStr) {
   const enc = new TextEncoder();
@@ -13,15 +34,29 @@ function timingSafeEqualStr(aStr, bStr) {
   return diff === 0 && a.length > 0;
 }
 
+function isAllowedNewsHost(hostname) {
+  const h = String(hostname || '').toLowerCase().replace(/\.$/, '');
+  return ALLOWED_NEWS_HOSTS.has(h);
+}
+
+function sanitizeImageUrl(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  if (s.startsWith('/') && !s.startsWith('//')) return s.slice(0, 500);
+  if (/^https:\/\//i.test(s)) return s.slice(0, 500);
+  return '';
+}
+
 function getAuthenticatedAdmin(request, env) {
   // Primary: Cloudflare Access Zero Trust header (injected ONLY by Cloudflare after Email OTP)
   const cfEmail = (request.headers.get('Cf-Access-Authenticated-User-Email') || '').trim().toLowerCase();
   if (cfEmail) {
     const allowedEmail = (env.ADMIN_EMAIL || '').trim().toLowerCase();
-    if (!allowedEmail || cfEmail === allowedEmail) {
+    // Fail-closed: ADMIN_EMAIL must be explicitly configured
+    if (allowedEmail && cfEmail === allowedEmail) {
       return { ok: true, method: 'cloudflare-access', email: cfEmail };
     }
-    return { ok: false, reason: 'email_mismatch' };
+    return { ok: false, reason: allowedEmail ? 'email_mismatch' : 'admin_email_not_configured' };
   }
 
   // Fallback: optional x-admin-key header matching env.ADMIN_KEY secret
@@ -34,6 +69,7 @@ function getAuthenticatedAdmin(request, env) {
 }
 
 async function ensureArticlesTable(env) {
+  if (_articlesTableReady) return;
   await env.DB.prepare(`
     CREATE TABLE IF NOT EXISTS custom_articles (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -48,10 +84,11 @@ async function ensureArticlesTable(env) {
       updated_at TEXT NOT NULL DEFAULT (datetime('now'))
     )
   `).run();
+  _articlesTableReady = true;
 }
 
-
 async function ensureViewsTable(env) {
+  if (_viewsTableReady) return;
   await env.DB.prepare(
     `CREATE TABLE IF NOT EXISTS page_views (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -64,9 +101,11 @@ async function ensureViewsTable(env) {
     )`
   ).run();
   await env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_pv_day ON page_views(day)`).run();
+  _viewsTableReady = true;
 }
 
 async function ensureSubscribersTable(env) {
+  if (_subscribersTableReady) return;
   await env.DB.prepare(
     `CREATE TABLE IF NOT EXISTS subscribers (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -76,6 +115,7 @@ async function ensureSubscribersTable(env) {
       created_at TEXT DEFAULT CURRENT_TIMESTAMP
     )`
   ).run();
+  _subscribersTableReady = true;
 }
 
 export default {
@@ -93,33 +133,47 @@ export default {
       }
     }
 
-
-    // 1b. Server-side RSS News Proxy (eliminates browser CORS & rate-limit failures across all 12 languages)
+    // 1b. Server-side RSS News Proxy (strict allowlist against SSRF + size cap + origin lock)
     if (path === '/api/news' && request.method === 'GET') {
       const target = (url.searchParams.get('url') || '').trim();
       if (!target || !/^https:\/\//i.test(target)) {
         return Response.json({ ok: false, error: 'Invalid URL' }, { status: 400 });
       }
       try {
-        const parsed = new URL(target);
-        if (parsed.hostname === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(parsed.hostname)) {
+        let parsed = new URL(target);
+        if (!isAllowedNewsHost(parsed.hostname)) {
           return Response.json({ ok: false, error: 'Forbidden host' }, { status: 403 });
         }
-        const upstream = await fetch(target, {
+        const fetchOpts = {
+          redirect: 'manual',
           headers: {
             'User-Agent': 'Mozilla/5.0 (compatible; AfaqNewsBot/1.0; +https://ffaa1.com)',
             'Accept': 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*'
           },
           cf: { cacheTtl: 300, cacheEverything: true }
-        });
+        };
+        let upstream = await fetch(parsed.toString(), fetchOpts);
+        // Follow at most 1 redirect if it stays on an allowlisted HTTPS host
+        if (upstream.status >= 300 && upstream.status < 400) {
+          const loc = upstream.headers.get('location');
+          if (!loc) return Response.json({ ok: false, items: [] }, { status: 502 });
+          const nextUrl = new URL(loc, parsed);
+          if (nextUrl.protocol !== 'https:' || !isAllowedNewsHost(nextUrl.hostname)) {
+            return Response.json({ ok: false, error: 'Forbidden redirect' }, { status: 403 });
+          }
+          upstream = await fetch(nextUrl.toString(), fetchOpts);
+        }
         if (!upstream.ok) {
           return Response.json({ ok: false, status: upstream.status, items: [] }, { status: 502 });
         }
-        const xml = await upstream.text();
+        const rawXml = await upstream.text();
+        if (rawXml.length > 2_000_000) {
+          return Response.json({ ok: false, error: 'Feed too large', items: [] }, { status: 502 });
+        }
         const items = [];
         const entryRegex = /<(?:item|entry)\b[^>]*>([\s\S]*?)<\/(?:item|entry)>/gi;
         let m;
-        while ((m = entryRegex.exec(xml)) !== null && items.length < 25) {
+        while ((m = entryRegex.exec(rawXml)) !== null && items.length < 25) {
           const block = m[1];
           const pick = (tag) => {
             const r = new RegExp('<' + tag + '\\b[^>]*>([\\s\\S]*?)<\\/' + tag + '>', 'i');
@@ -133,19 +187,19 @@ export default {
             const hm = /<link[^>]+href=["']([^"']+)["']/i.exec(block);
             if (hm) link = hm[1];
           }
+          if (link && !/^https?:\/\//i.test(link)) link = '';
           const pubDate = pick('pubDate') || pick('published') || pick('updated') || '';
           const desc = (pick('description') || pick('summary') || '').slice(0, 220);
           if (title) items.push({ title, link, pubDate, description: desc });
         }
         return Response.json(
           { status: 'ok', ok: true, items },
-          { headers: { 'Cache-Control': 'public, max-age=300', 'Access-Control-Allow-Origin': '*' } }
+          { headers: { 'Cache-Control': 'public, max-age=300', 'Access-Control-Allow-Origin': 'https://ffaa1.com' } }
         );
       } catch (err) {
         return Response.json({ ok: false, items: [] }, { status: 502 });
       }
     }
-
 
     // 1c. Public Newsletter Subscribe endpoint (stored safely in Cloudflare D1)
     if (path === '/api/subscribe' && request.method === 'POST') {
@@ -322,7 +376,6 @@ export default {
 
     // 3. Protected Admin API (/api/admin/*) — requires Cloudflare Access Email OTP
     if (path.startsWith('/api/admin/')) {
-      // Backwards-compatible server-side key verification
       if (path === '/api/admin/verify' && request.method === 'POST') {
         const expected = env.ADMIN_KEY;
         if (!expected) {
@@ -330,7 +383,7 @@ export default {
         }
         try {
           const body = await request.json();
-          const provided = String(body && body.key || '');
+          const provided = String((body && body.key) || '');
           if (timingSafeEqualStr(provided, expected)) {
             return Response.json({ ok: true });
           }
@@ -348,12 +401,10 @@ export default {
         );
       }
 
-      // 3a. Who am I
       if (path === '/api/admin/me' && request.method === 'GET') {
         return Response.json({ ok: true, email: auth.email, method: auth.method });
       }
 
-      // 3a-2. Visitor analytics stats (D1 page_views, protected by Cloudflare Access)
       if (path === '/api/admin/stats' && request.method === 'GET') {
         try {
           await ensureViewsTable(env);
@@ -388,9 +439,6 @@ export default {
         }
       }
 
-
-
-      // 3a-3. List newsletter subscribers (protected by Cloudflare Access)
       if (path === '/api/admin/subscribers' && request.method === 'GET') {
         try {
           await ensureSubscribersTable(env);
@@ -403,7 +451,6 @@ export default {
         }
       }
 
-      // 3b. List ALL articles (published + drafts)
       if (path === '/api/admin/articles' && request.method === 'GET') {
         try {
           await ensureArticlesTable(env);
@@ -418,7 +465,6 @@ export default {
         }
       }
 
-      // 3c. Create new article
       if (path === '/api/admin/articles' && request.method === 'POST') {
         try {
           await ensureArticlesTable(env);
@@ -427,7 +473,7 @@ export default {
           const category = String(data.category || 'ثقافة عامة').trim();
           const summary = String(data.summary || '').trim();
           const body = String(data.body || '').trim();
-          const imageUrl = String(data.image_url || '').trim();
+          const imageUrl = sanitizeImageUrl(data.image_url);
           const author = String(data.author || 'موسوعة آفاق').trim() || 'موسوعة آفاق';
           const status = data.status === 'draft' ? 'draft' : 'published';
 
@@ -446,7 +492,6 @@ export default {
         }
       }
 
-      // 3d. Update or Delete article by ID
       const match = path.match(/^\/api\/admin\/articles\/(\d+)$/);
       if (match) {
         const id = Number(match[1]);
@@ -459,7 +504,7 @@ export default {
             const category = String(data.category || 'ثقافة عامة').trim();
             const summary = String(data.summary || '').trim();
             const body = String(data.body || '').trim();
-            const imageUrl = String(data.image_url || '').trim();
+            const imageUrl = sanitizeImageUrl(data.image_url);
             const author = String(data.author || 'موسوعة آفاق').trim() || 'موسوعة آفاق';
             const status = data.status === 'draft' ? 'draft' : 'published';
 
@@ -515,7 +560,7 @@ export default {
       const data = new TextEncoder().encode(userId + ip + revenue + currencyReward + secret);
       const digest = await crypto.subtle.digest('SHA-256', data);
       const expected = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
-      if (hash !== expected) {
+      if (!timingSafeEqualStr(hash, expected)) {
         return new Response('Invalid hash', { status: 403 });
       }
 
@@ -540,7 +585,6 @@ export default {
         return new Response('0', { status: 500 });
       }
     }
-
 
     // 4b. Lightweight privacy-friendly D1 page view tracker (no raw IPs, bot-filtered)
     if (path === '/api/track' && request.method === 'POST') {

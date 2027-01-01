@@ -898,6 +898,14 @@
   /* Fixed Bottom Navigation Bar matching the colorful cream/teal theme */
   #afaqBottomNav.bn-modal-hidden { display: none !important; }
   body:has(#gmPlayerModal:not(.hidden), #gameModal:not(.hidden), #tvPlayerModal:not(.hidden), #adGateModal:not(.hidden), #animeModal:not(.hidden), #hadithModal:not(.hidden), #weatherModal:not(.hidden), #toolsModal:not(.hidden), #quizModal:not(.hidden), #azkarModal:not(.hidden), #qrModal:not(.hidden), #dailyCheckinModal:not(.hidden), #aiChatModal:not(.hidden), #subscribeModal:not(.hidden), #legalModal:not(.hidden), #rewardsSoonModal:not(.hidden)) #afaqBottomNav { display: none !important; }
+  /* Keep floating bottom Social Bar widgets above #afaqBottomNav */
+  body > div[style*="position: fixed"][style*="bottom: 0"],
+  body > div[style*="position:fixed"][style*="bottom:0"],
+  body > iframe[style*="position: fixed"][style*="bottom: 0"],
+  body > iframe[style*="position:fixed"][style*="bottom:0"] {
+    bottom: 74px !important;
+  }
+  #afaqBottomNav { bottom: 0 !important; }
   #afaqBottomNav {
     position: fixed;
     bottom: 0;
@@ -1153,10 +1161,10 @@
   <header class="sticky top-0 z-40 glass bg-[#faf7f2]/92 dark:bg-[#0b161a]/92 border-b border-[#e8dfd1] dark:border-slate-800">
     <div class="max-w-7xl mx-auto px-2.5 sm:px-6 py-1.5 sm:py-0 sm:h-16 flex flex-nowrap items-center justify-between gap-1.5 sm:gap-3 overflow-visible">
       <!-- Brand (always shows full name on phone!) -->
-      <button id="brandHomeBtn" class="flex items-center gap-1.5 sm:gap-2.5 text-start min-w-0 shrink-0 group">
+      <button id="brandHomeBtn" class="flex items-center gap-1.5 sm:gap-2.5 text-start flex-1 min-w-0 overflow-hidden group">
         <img src="images/logo.webp" alt="موسوعة آفاق" width="40" height="40" decoding="async" style="min-width:26px;min-height:26px;" class="w-6.5 h-6.5 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl object-cover shadow-md ring-1 ring-[#c8963e]/60 group-hover:scale-105 transition-transform shrink-0" />
         <div class="leading-tight min-w-0">
-          <div id="brandTitleText" class="text-[13.5px] sm:text-lg font-extrabold text-[#0f4c5c] dark:text-[#e3b868] whitespace-nowrap">موسوعة آفاق</div>
+          <div id="brandTitleText" class="text-[13px] sm:text-lg font-extrabold text-[#0f4c5c] dark:text-[#e3b868] truncate">موسوعة آفاق</div>
           <div id="brandSubText" class="text-[11px] text-slate-500 dark:text-slate-400 truncate hidden sm:block">آلاف المقالات والقصص • قرآن • أحاديث • تلفزيون مباشر • ألعاب • دول زرتها</div>
         </div>
       </button>
@@ -1243,7 +1251,7 @@
         <span id="ny2027Text" class="notranslate" translate="no">رأس السنة 2027: جاري الحساب...</span>
       </div>
       <div style="display:flex;align-items:center;gap:6px;">
-        <button id="openNyCardBtn" type="button" style="background:#f59e0b;color:#1c1917;border:none;border-radius:10px;padding:4px 10px;font-size:10.5px;font-weight:900;cursor:pointer;">اصنع بطاقة 2027</button>
+        <button id="openNyCardBtn" type="button" style="background:#f59e0b;color:#1c1917;border:none;border-radius:10px;padding:4px 10px;font-size:10.5px;font-weight:900;cursor:pointer;">بطاقة رمضان</button>
       </div>
       </div>
     </div>
@@ -1256,7 +1264,7 @@
         <div id="siteUpdatesTrack" class="updates-ticker-track text-[11px] sm:text-xs font-bold">
           <span class="px-5">📢 <strong>أعلن معنا:</strong> لإضافة إعلانك في موسوعة آفاق تواصل عبر قسم <strong>«من نحن»</strong></span>
           <span>•</span>
-          <span class="px-5">📺 جديد: <strong>قنوات التلفزيون المباشرة</strong> لـ 18 دولة + <strong>القنوات الرياضية المفتوحة</strong> مع عدة سيرفرات وزر تحديث فوري</span>
+          <span class="px-5">📺 جديد: <strong>قنوات التلفزيون المباشرة</strong> لـ 37 دولة + <strong>القنوات الرياضية المفتوحة</strong> مع عدة سيرفرات وزر تحديث فوري</span>
           <span>•</span>
           <span class="px-5">🔥 <strong>3,628 لعبة مجانية</strong> (200 حديثة + 3,328 أشهر الألعاب + 100 كلاسيكية بدون نت) بدون تحميل</span>
           <span>•</span>
@@ -1268,7 +1276,7 @@
           <span>•</span>
           <span class="px-5">📢 <strong>أعلن معنا:</strong> لإضافة إعلانك في موسوعة آفاق تواصل عبر قسم <strong>«من نحن»</strong></span>
           <span>•</span>
-          <span class="px-5">📺 جديد: <strong>قنوات التلفزيون المباشرة</strong> لـ 18 دولة + <strong>القنوات الرياضية المفتوحة</strong> مع عدة سيرفرات وزر تحديث فوري</span>
+          <span class="px-5">📺 جديد: <strong>قنوات التلفزيون المباشرة</strong> لـ 37 دولة + <strong>القنوات الرياضية المفتوحة</strong> مع عدة سيرفرات وزر تحديث فوري</span>
           <span>•</span>
           <span class="px-5">🔥 <strong>3,628 لعبة مجانية</strong> (200 حديثة + 3,328 أشهر الألعاب + 100 كلاسيكية بدون نت) بدون تحميل</span>
           <span>•</span>
@@ -1944,7 +1952,7 @@
         <div id="pgCountLine" class="text-xs font-bold text-slate-500 dark:text-slate-400"></div>
         <div id="pgGamesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3"></div>
         <div class="text-center pt-2">
-          <button id="pgLoadMoreBtn" type="button" class="hidden px-6 py-2.5 rounded-xl bg-gradient-to-l from-amber-600 to-orange-500 hover:opacity-95 text-white font-extrabold text-sm shadow transition">عرض المزيد من الألعاب</button>
+          <button id="pgLoadMoreBtn" type="button" style="background:linear-gradient(135deg,#b45309,#d97706);color:#ffffff;border:none;box-shadow:0 6px 18px rgba(180,83,9,0.35);" class="hidden px-6 py-2.5 rounded-xl hover:opacity-95 font-extrabold text-sm transition cursor-pointer">عرض المزيد من الألعاب</button>
         </div>
       </div>
 
@@ -2181,7 +2189,7 @@
                 «بكبر فيكن، وبوجودكن ودعمكن بستمر… وإن شاء الله دايماً أقدر فيدكن بشي حقيقي وممتع من خلال موسوعة آفاق.»
               </p>
               <p class="text-sm text-white/85 leading-relaxed">
-                أعمل في مجال <strong>البرمجة وكتابة المقالات</strong>، وهدفي من بناء هذه المنصة أن تكون مرجعاً عربياً متكاملاً وعصرياً يجمع بين المعرفة والترفيه: <strong>1,208 مقالاً وقصة</strong>، ويومياتي الشخصية في <strong>«دول زرتها»</strong>، و<strong>قنوات التلفزيون المباشرة</strong> لـ 18 دولة مع القنوات الرياضية المفتوحة، و<strong>مكتبة 100 كتاب</strong>، و<strong>300 قصة أنمي</strong>، و<strong>3,628 لعبة فورية</strong>، إلى جانب القرآن الكريم والأحاديث الصحيحة وأوقات الأذان وأسعار السوق والطقس والأدوات الذكية بـ <strong>24 لغة</strong> — كل ذلك في مكان واحد سريع ومريح يليق بالزائر العربي.
+                أعمل في مجال <strong>البرمجة وكتابة المقالات</strong>، وهدفي من بناء هذه المنصة أن تكون مرجعاً عربياً متكاملاً وعصرياً يجمع بين المعرفة والترفيه: <strong>1,208 مقالاً وقصة</strong>، ويومياتي الشخصية في <strong>«دول زرتها»</strong>، و<strong>قنوات التلفزيون المباشرة</strong> لـ 37 دولة مع القنوات الرياضية المفتوحة، و<strong>مكتبة 100 كتاب</strong>، و<strong>300 قصة أنمي</strong>، و<strong>3,628 لعبة فورية</strong>، إلى جانب القرآن الكريم والأحاديث الصحيحة وأوقات الأذان وأسعار السوق والطقس والأدوات الذكية بـ <strong>24 لغة</strong> — كل ذلك في مكان واحد سريع ومريح يليق بالزائر العربي.
               </p>
             </div>
 
@@ -2392,7 +2400,7 @@
 
       <div id="animeGuideWrap" class="space-y-4">
         <div class="flex flex-wrap items-center gap-2">
-          <input id="animeGuideSearch" type="search" placeholder="ابحث عن أنمي (ناروتو، كونان، ون بيس...)" class="flex-1 min-w-[200px] px-4 py-2.5 rounded-2xl bg-white dark:bg-[#132329] border border-[#e4dacb] dark:border-slate-700 text-sm focus:outline-none focus:border-[#c8963e]">
+          <input id="animeGuideSearch" type="search" style="padding-right:2.6rem;padding-left:2.6rem;" placeholder="ابحث عن أنمي (ناروتو، كونان، ون بيس...)" class="flex-1 min-w-[200px] py-2.5 rounded-2xl bg-white dark:bg-[#132329] border border-[#e4dacb] dark:border-slate-700 text-sm focus:outline-none focus:border-[#c8963e]">
           <a href="anime/index.html" class="px-4 py-2.5 rounded-2xl bg-[#c8963e] hover:brightness-110 text-white text-xs font-extrabold shadow transition shrink-0">عرض الفهرس الكامل ←</a>
         </div>
         <div id="animeGuideGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
@@ -2520,7 +2528,7 @@
         <button id="ownerSecretFooterBtn" type="button" class="hover:text-[#c8963e] transition">© <span class="afaq-year">2027</span> موسوعة آفاق — جميع الحقوق محفوظة. يُمنع إعادة نشر المحتوى دون إذن.</button>
       </div>
     </div>
-    <div class="text-center pb-4 text-xs"><a href="articles/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">فهرس المقالات (1,208)</a> • <a href="books/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">مكتبة الكتب (100)</a> • <a href="games/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">فهرس الألعاب (200)</a> • <a href="popular-games/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">أشهر الألعاب</a> • <a href="anime/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">دليل الأنمي (50)</a> • <a href="manga/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">دليل المانغا (50)</a> • <a href="releases-2027/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">إصدارات 2027</a> • <a href="tv/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">قنوات التلفزيون (19)</a></div>
+    <div class="text-center pb-4 text-xs"><a href="articles/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">فهرس المقالات (1,208)</a> • <a href="books/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">مكتبة الكتب (100)</a> • <a href="games/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">فهرس الألعاب (200)</a> • <a href="popular-games/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">أشهر الألعاب</a> • <a href="anime/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">دليل الأنمي (50)</a> • <a href="manga/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">دليل المانغا (50)</a> • <a href="releases-2027/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">إصدارات 2027</a> • <a href="tv/" class="font-bold text-[#0f4c5c] dark:text-[#e3b868] hover:underline">قنوات التلفزيون (37)</a></div>
     <div class="flex justify-center pb-5">
       <a href="//www.dmca.com/Protection/Status.aspx?ID=4899a885-0f42-422a-9ec5-8a20faddab6f" title="DMCA.com Protection Status" class="dmca-badge" target="_blank" rel="noopener noreferrer"><img src="https://images.dmca.com/Badges/dmca_protected_sml_120n.png?ID=4899a885-0f42-422a-9ec5-8a20faddab6f" width="121" height="24" loading="lazy" decoding="async" alt="DMCA.com Protection Status" style="height:24px;width:auto;border-radius:4px;" /></a>
       <script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js" defer></script>
@@ -3605,13 +3613,13 @@
   }
 })();
 </script>
-<script src="js/app.js?v=72" defer></script>
+<script src="js/app.js?v=75" defer></script>
 <div id="afaqShareToast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#0f4c5c] text-white text-xs font-extrabold shadow-lg">✓ تم نسخ الرابط</div>
 <!-- New Year 2027 Greeting Card Maker Modal -->
 <div id="nyCardModal" class="hidden" style="position:fixed;inset:0;z-index:90;background:rgba(2,6,23,0.72);display:none;align-items:center;justify-content:center;padding:16px;">
   <div style="width:100%;max-width:460px;background:#ffffff;color:#1e293b;border-radius:24px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,0.4);direction:rtl;">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-      <div style="font-weight:900;font-size:15px;color:#0f4c5c;">🎉 اصنع بطاقة تهنئة 2027 باسمك</div>
+      <div style="font-weight:900;font-size:15px;color:#0f4c5c;">🌙 اصنع بطاقة تهنئة رمضان 1448 باسمك</div>
       <button id="closeNyCardBtn" type="button" style="background:#f1f5f9;border:none;border-radius:999px;width:28px;height:28px;font-weight:900;cursor:pointer;">✕</button>
     </div>
     <canvas id="nyCardCanvas" width="600" height="360" style="width:100%;border-radius:16px;display:block;margin-bottom:12px;border:1px solid #e2e8f0;"></canvas>

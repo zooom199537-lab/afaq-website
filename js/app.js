@@ -1892,6 +1892,12 @@
     if (!MARKET_STATE.initialized) {
       MARKET_STATE.initialized = true;
       fetchLiveMarkets();
+      setInterval(() => {
+        const ms = document.getElementById('marketsSection');
+        if (ms && !ms.classList.contains('hidden') && !document.hidden) {
+          fetchLiveMarkets();
+        }
+      }, 30000);
     }
   }
   if (el('refreshMarketsBtn')) el('refreshMarketsBtn').addEventListener('click', fetchLiveMarkets);
@@ -7233,8 +7239,12 @@ window.afaqQuickShare = function(title, url) {
     } else {
       const NY_I18N = {
         ar: { pre: 'باقي على 2027:', rpre: '🌙 باقي على رمضان 1448:', d: 'ي', h: 'س', m: 'د', s: 'ث', done: 'كل عام وأنتم بخير — أهلاً بعام 2027! 🎆', rdone: 'رمضان مبارك 1448! 🌙' },
-        tr: { pre: "2027'ye kalan:", rpre: "🌙 Ramazan 2027'ye kalan:", d: 'g', h: 's', m: 'd', s: 'sn', done: 'Mutlu Yıllar — Hoş geldin 2027! 🎆', rdone: 'Hayırlı Ramazanlar! 🌙' },
-        en: { pre: '2027 in:', rpre: '🌙 Ramadan 2027 in:', d: 'd', h: 'h', m: 'm', s: 's', done: 'Happy New Year — Welcome 2027! 🎆', rdone: 'Ramadan Mubarak! 🌙' },
+        tr: { pre: "2027'ye kalan:", rpre: "🌙 Ramazan 1448'e kalan:", d: 'g', h: 's', m: 'd', s: 'sn', done: 'Mutlu Yıllar — Hoş geldin 2027! 🎆', rdone: 'Hayırlı Ramazanlar! 🌙' },
+        en: { pre: '2027 in:', rpre: '🌙 Ramadan 1448 in:', d: 'd', h: 'h', m: 'm', s: 's', done: 'Happy New Year — Welcome 2027! 🎆', rdone: 'Ramadan Mubarak! 🌙' },
+        ru: { pre: 'До 2027:', rpre: '🌙 До Рамадана 1448:', d: 'д', h: 'ч', m: 'м', s: 'с', done: 'С Новым 2027 годом! 🎆', rdone: 'Рамадан Мубарак! 🌙' },
+        es: { pre: '2027 en:', rpre: '🌙 Ramadán 1448 en:', d: 'd', h: 'h', m: 'm', s: 's', done: '¡Feliz 2027! 🎆', rdone: '¡Ramadán Mubarak! 🌙' },
+        fr: { pre: '2027 dans:', rpre: '🌙 Ramadan 1448 dans:', d: 'j', h: 'h', m: 'm', s: 's', done: 'Bonne année 2027! 🎆', rdone: 'Ramadan Moubarak! 🌙' },
+        de: { pre: '2027 in:', rpre: '🌙 Ramadan 1448 in:', d: 'T', h: 'S', m: 'M', s: 'Sek', done: 'Frohes neues Jahr 2027! 🎆', rdone: 'Ramadan Mubarak! 🌙' },
       };
       txt.classList.add('notranslate');
       txt.setAttribute('translate', 'no');
@@ -7307,19 +7317,19 @@ window.afaqQuickShare = function(title, url) {
     ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 3;
     ctx.strokeRect(18, 18, 564, 324);
     ctx.fillStyle = acc; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('✨  كل عام وأنتم بخير  ✨', 300, 74);
+    ctx.fillText('🌙  رمضان كريم 1448  🌙', 300, 74);
     ctx.fillStyle = '#ffffff'; ctx.font = 'bold 68px sans-serif';
-    ctx.fillText('2027', 300, 152);
+    ctx.fillText('رمضان مبارك', 300, 148);
     const toName = (toInp && toInp.value.trim()) ? toInp.value.trim() : 'صديقي العزيز';
     const fromName = (fromInp && fromInp.value.trim()) ? fromInp.value.trim() : 'موسوعة آفاق';
     ctx.fillStyle = acc; ctx.font = 'bold 22px sans-serif';
     ctx.fillText('إلى: ' + toName, 300, 210);
     ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.font = '18px sans-serif';
-    ctx.fillText('سنة جديدة مليئة بالصحة والنجاح وتحقيق الأحلام', 300, 250);
+    ctx.fillText('تقبل الله طاعتكم وأدام عليكم الصحة والبركة', 300, 250);
     ctx.fillStyle = '#fde68a'; ctx.font = 'bold 18px sans-serif';
     ctx.fillText('مع خالص المحبة — ' + fromName, 300, 298);
     ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.font = '12px sans-serif';
-    ctx.fillText('موسوعة آفاق', 300, 328);
+    ctx.fillText('موسوعة آفاق • ffaa1.com', 300, 328);
   }
 
   function showModal() { if (!modal) return; modal.style.display = 'flex'; modal.classList.remove('hidden'); drawCard(); }
@@ -7340,7 +7350,7 @@ window.afaqQuickShare = function(title, url) {
   if (sparkBtn) sparkBtn.addEventListener('click', launchConfetti);
   if (dlBtn && canvas) dlBtn.addEventListener('click', () => {
     const a = document.createElement('a');
-    a.download = 'afaq-2027-card.png';
+    a.download = 'afaq-ramadan-1448-card.png';
     a.href = canvas.toDataURL('image/png');
     a.click();
   });

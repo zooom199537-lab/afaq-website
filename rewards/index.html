@@ -1043,11 +1043,13 @@
       if (data && data.session && data.session.user) {
         currentUser = data.session.user;
         renderAuthUI();
+        if (typeof tryClaimReferralBonus === 'function') await tryClaimReferralBonus();
         await refreshWallet(false);
       }
       sb.auth.onAuthStateChange(async (_event, session) => {
         currentUser = session ? session.user : null;
         renderAuthUI();
+        if (currentUser && typeof tryClaimReferralBonus === 'function') await tryClaimReferralBonus();
         await refreshWallet(false);
       });
     }

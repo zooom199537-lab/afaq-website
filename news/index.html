@@ -656,8 +656,15 @@
 </style>
 
 
-<style id="afaqHubUnifiedV99">
-  /* ===== V99 UNIFIED /TV/-STYLE BUTTON GRID & VIBRANT HOMEPAGE GRADIENTS ===== */
+
+
+
+
+
+
+
+<style id="afaqHubUnifiedV100">
+  /* ===== V100: SLEEK COMPACT /TV/-SIZED BUTTONS ACROSS ALL 4 HUBS ===== */
   html body #countriesBar,
   html body #countryGrid,
   html body #tabsEl,
@@ -677,7 +684,7 @@
     html body #tabsEl,
     html body .countries {
       grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
-      gap: 8px !important;
+      gap: 7px !important;
     }
     html body .tabs:not(#tabsEl) {
       grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
@@ -685,7 +692,7 @@
     }
   }
 
-  /* Match exact /tv/ button sizing & look across all 4 hubs (both light & dark mode) */
+  /* Compact single-row pill/card buttons matching /tv/ exact height */
   html body #countriesBar > *,
   html body #countryGrid > *,
   html body #tabsEl > *,
@@ -698,40 +705,63 @@
   html body.light-mode #tabsEl > .tab:not(.active),
   html body:not(.light-mode) #tabsEl > .tab:not(.active) {
     display: flex !important;
-    flex-direction: column !important;
+    flex-direction: row !important;
     align-items: center !important;
     justify-content: center !important;
     text-align: center !important;
-    gap: 2px !important;
-    min-height: 48px !important;
-    height: auto !important;
-    padding: 7px 6px !important;
+    gap: 5px !important;
+    min-height: 40px !important;
+    height: 40px !important;
+    padding: 4px 7px !important;
     margin: 0 !important;
-    border-radius: 12px !important;
+    border-radius: 10px !important;
     font-size: 11.5px !important;
     font-weight: 800 !important;
-    line-height: 1.25 !important;
+    line-height: 1.15 !important;
     color: #ffffff !important;
     border: 1px solid rgba(255, 255, 255, 0.28) !important;
-    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14) !important;
+    box-shadow: 0 3px 9px rgba(15, 23, 42, 0.14) !important;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22) !important;
     text-decoration: none !important;
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
     box-sizing: border-box !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
     cursor: pointer !important;
     transition: transform .15s ease, filter .15s ease, box-shadow .15s ease !important;
   }
 
-  /* Ensure inner spans/labels inside buttons stay pure white */
+  /* Hide /cams/ extra "بث حي مباشر" line so height matches /tv/ exactly */
+  html body #countryGrid > .c-card .c-sub,
+  html body #countryGrid > .c-card .c-live,
+  html body #countryGrid > .c-card .c-badge {
+    display: none !important;
+  }
+  html body #countryGrid > .c-card .c-flag {
+    margin: 0 !important;
+    font-size: 15px !important;
+    line-height: 1 !important;
+    flex-shrink: 0 !important;
+  }
+  html body #countryGrid > .c-card .c-flag img {
+    width: 19px !important;
+    height: 13px !important;
+    border-radius: 2px !important;
+    object-fit: cover !important;
+    display: block !important;
+  }
   html body #countriesBar > * span,
   html body #countryGrid > * span,
   html body #countryGrid > * .c-name,
-  html body #countryGrid > * .c-sub,
   html body #tabsEl > * span,
   html body .tabs > * span {
     color: #ffffff !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
   }
 
   /* Vibrant Homepage Bento Gradients — high specificity beats light/dark overrides */
@@ -762,34 +792,31 @@
   html body.light-mode .tabs > *.active,
   html body:not(.light-mode) .tabs > *.active {
     border: 2.5px solid #fde047 !important;
-    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.5), 0 6px 14px rgba(0, 0, 0, 0.28) !important;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.5), 0 5px 12px rgba(0, 0, 0, 0.25) !important;
     transform: translateY(-1px) !important;
-  }
-
-  /* Keep /cams/ card height tight like /tv/ */
-  html body #countryGrid > .c-card .c-sub {
-    font-size: 9.5px !important;
-    opacity: 0.9 !important;
-    line-height: 1.15 !important;
   }
 </style>
 
 
 <style id="afaqNativeAd2x2">
+  /* Clean cream card wrapper matching homepage (image_4a6500) */
   .ad-below {
-    margin: 16px 0 8px !important;
-    padding: 10px !important;
-    border-radius: 14px !important;
+    margin: 18px auto 10px !important;
+    padding: 12px !important;
+    border-radius: 16px !important;
     text-align: center !important;
-    background: #f6f1e7 !important;
+    background: #f3ede2 !important;
     border: 1px solid rgba(15, 76, 92, 0.14) !important;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05) !important;
     overflow: hidden !important;
+    max-width: 100% !important;
   }
   body.dark-mode .ad-below,
   body:not(.light-mode) .ad-below {
     background: rgba(19, 35, 41, 0.92) !important;
     border-color: rgba(125, 211, 252, 0.24) !important;
   }
+
   #container-80418b4d2a821779103ea11921362980 {
     direction: ltr !important;
     text-align: left !important;
@@ -801,13 +828,8 @@
     overflow: hidden !important;
     box-sizing: border-box !important;
   }
-  #container-80418b4d2a821779103ea11921362980 > div,
-  #container-80418b4d2a821779103ea11921362980 [class*="stand"],
-  #container-80418b4d2a821779103ea11921362980 [class*="bn-container"] {
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-  }
+
+  /* Outer Adsterra grid: 2x2 mobile, 4-col desktop */
   #container-80418b4d2a821779103ea11921362980 > div > div[class*="stand"],
   #container-80418b4d2a821779103ea11921362980 > div[class*="stand"],
   #container-80418b4d2a821779103ea11921362980 [class*="bn-container"] {
@@ -815,16 +837,22 @@
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 10px !important;
     align-items: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
     padding: 0 !important;
     margin: 0 !important;
+    box-sizing: border-box !important;
   }
   @media (min-width: 640px) {
     #container-80418b4d2a821779103ea11921362980 > div > div[class*="stand"],
     #container-80418b4d2a821779103ea11921362980 > div[class*="stand"],
     #container-80418b4d2a821779103ea11921362980 [class*="bn-container"] {
       grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: 12px !important;
     }
   }
+
+  /* Card shell */
   #container-80418b4d2a821779103ea11921362980 [class*="bn-container"] > *,
   #container-80418b4d2a821779103ea11921362980 [class*="stand"] > * {
     width: 100% !important;
@@ -832,38 +860,75 @@
     min-width: 0 !important;
     height: auto !important;
     margin: 0 !important;
-    padding: 6px !important;
+    padding: 8px !important;
     box-sizing: border-box !important;
     background: #ffffff !important;
     border: 1px solid rgba(15, 76, 92, 0.12) !important;
-    border-radius: 10px !important;
+    border-radius: 12px !important;
     overflow: hidden !important;
   }
-  #container-80418b4d2a821779103ea11921362980 a {
+
+  /* FIX FOR SKINNY VERTICAL STRIP (image_11094d / image_fb70de):
+     Expand EVERY nested wrapper/inner div inside each card to 100% width! */
+  #container-80418b4d2a821779103ea11921362980 [class*="bn-container"] > * *,
+  #container-80418b4d2a821779103ea11921362980 [class*="stand"] > * * {
     width: 100% !important;
     max-width: 100% !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    float: none !important;
     box-sizing: border-box !important;
-    text-decoration: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    grid-template-columns: minmax(0, 1fr) !important;
   }
-  #container-80418b4d2a821779103ea11921362980 img {
+
+  /* Proper stacked card link */
+  #container-80418b4d2a821779103ea11921362980 a {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
     width: 100% !important;
     max-width: 100% !important;
     height: auto !important;
-    aspect-ratio: 16 / 10 !important;
-    max-height: 150px !important;
+    gap: 6px !important;
+    text-decoration: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Crisp full-width 16:10 thumbnail matching homepage */
+  #container-80418b4d2a821779103ea11921362980 img {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 108px !important;
+    max-height: 112px !important;
     object-fit: cover !important;
     border-radius: 8px !important;
     display: block !important;
+    margin: 0 !important;
   }
-  #container-80418b4d2a821779103ea11921362980 [class*="title"] {
+
+  /* Clean horizontal readable title — NEVER letter-by-letter vertical wrap */
+  #container-80418b4d2a821779103ea11921362980 [class*="title"],
+  #container-80418b4d2a821779103ea11921362980 a > span,
+  #container-80418b4d2a821779103ea11921362980 a > div:not([class*="img"]):not([class*="pic"]) {
     width: 100% !important;
     font-size: 11.5px !important;
+    font-weight: 700 !important;
     line-height: 1.35 !important;
     text-align: center !important;
     color: #0f172a !important;
-    padding: 4px 2px 2px !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    padding: 2px 2px 0 !important;
     margin: 0 !important;
-    word-break: break-word !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
   }
 </style>
 

@@ -639,206 +639,11 @@
     color: #ffffff !important;
   }
 
-  /* ===== V97: UNIFIED COMPACT TV-STYLE BUTTONS + EXACT HOMEPAGE BENTO GRADIENTS (image_b450e1) ===== */
-  .tabs, #tabs, #tabsEl, #countryGrid, body .grid:has(.c-card) {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 6px !important;
-    align-items: stretch !important;
-    width: 100% !important;
-  }
-  @media (min-width: 768px) {
-    .tabs, #tabs, #tabsEl, #countryGrid, body .grid:has(.c-card) {
-      grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
-      gap: 8px !important;
-    }
-  }
-  .tabs > button, #tabs > button, #tabsEl > button, .tab, #countryGrid > *, body .grid:has(.c-card) > .c-card {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    text-align: center !important;
-    gap: 2px !important;
-    min-height: 48px !important;
-    padding: 7px 6px !important;
-    border-radius: 14px !important;
-    font-size: 11.5px !important;
-    font-weight: 800 !important;
-    line-height: 1.25 !important;
-    color: #ffffff !important;
-    border: 1px solid rgba(255,255,255,0.28) !important;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14) !important;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.2) !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    box-sizing: border-box !important;
-    transition: transform 0.14s ease, filter 0.14s ease !important;
-    cursor: pointer !important;
-  }
-  .tabs > button:hover, #tabsEl > button:hover, .tab:hover, #countryGrid > *:hover {
-    transform: translateY(-1px) !important;
-    filter: brightness(1.08) !important;
-  }
-  #countryGrid > .c-card .c-name, body .grid:has(.c-card) > .c-card .c-name {
-    color: #ffffff !important;
-    font-size: 11.5px !important;
-    font-weight: 900 !important;
-  }
-  #countryGrid > .c-card .c-sub, body .grid:has(.c-card) > .c-card .c-sub {
-    color: rgba(255,255,255,0.92) !important;
-    font-size: 9.5px !important;
-    font-weight: 700 !important;
-  }
-
-  /* Exact vibrant 2-tone diagonal bento gradients from homepage screenshot */
-  .tabs > button:nth-child(10n+1), #tabsEl > button:nth-child(10n+1), #countryGrid > *:nth-child(10n+1) {
-    background: linear-gradient(135deg, #a21caf 0%, #e11d48 100%) !important;
-  }
-  .tabs > button:nth-child(10n+2), #tabsEl > button:nth-child(10n+2), #countryGrid > *:nth-child(10n+2) {
-    background: linear-gradient(135deg, #0d9488 0%, #06b6d4 100%) !important;
-  }
-  .tabs > button:nth-child(10n+3), #tabsEl > button:nth-child(10n+3), #countryGrid > *:nth-child(10n+3) {
-    background: linear-gradient(135deg, #059669 0%, #b45309 100%) !important;
-  }
-  .tabs > button:nth-child(10n+4), #tabsEl > button:nth-child(10n+4), #countryGrid > *:nth-child(10n+4) {
-    background: linear-gradient(135deg, #0f4c5c 0%, #0284c7 100%) !important;
-  }
-  .tabs > button:nth-child(10n+5), #tabsEl > button:nth-child(10n+5), #countryGrid > *:nth-child(10n+5) {
-    background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%) !important;
-  }
-  .tabs > button:nth-child(10n+6), #tabsEl > button:nth-child(10n+6), #countryGrid > *:nth-child(10n+6) {
-    background: linear-gradient(135deg, #ea580c 0%, #f59e0b 100%) !important;
-  }
-  .tabs > button:nth-child(10n+7), #tabsEl > button:nth-child(10n+7), #countryGrid > *:nth-child(10n+7) {
-    background: linear-gradient(135deg, #db2777 0%, #f43f5e 100%) !important;
-  }
-  .tabs > button:nth-child(10n+8), #tabsEl > button:nth-child(10n+8), #countryGrid > *:nth-child(10n+8) {
-    background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%) !important;
-  }
-  .tabs > button:nth-child(10n+9), #tabsEl > button:nth-child(10n+9), #countryGrid > *:nth-child(10n+9) {
-    background: linear-gradient(135deg, #047857 0%, #14b8a6 100%) !important;
-  }
-  .tabs > button:nth-child(10n+10), #tabsEl > button:nth-child(10n+10), #countryGrid > *:nth-child(10n+10) {
-    background: linear-gradient(135deg, #b45309 0%, #eab308 100%) !important;
-  }
-
-  /* Active country — crisp glowing gold border */
-  .tabs > button.active, #tabsEl > button.active, .tab.active, #countryGrid > *.active {
-    border: 2.5px solid #fde047 !important;
-    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.5), 0 6px 14px rgba(0,0,0,0.28) !important;
-    transform: translateY(-1px) scale(1.02) !important;
-  }
-
-
-  /* ===== V98: EXACT /CAMS/ BUTTON LOOK ACROSS ALL 4 HUBS (both <button> and <a>) ===== */
-  .tabs, #tabs, #tabsEl, #countryTabs, #catTabs, #countryGrid, body .grid:has(.c-card) {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 6px !important;
-    align-items: stretch !important;
-    width: 100% !important;
-  }
-  @media (min-width: 768px) {
-    .tabs, #tabs, #tabsEl, #countryTabs, #catTabs, #countryGrid, body .grid:has(.c-card) {
-      grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
-      gap: 8px !important;
-    }
-  }
-  .tabs > *, #tabs > *, #tabsEl > *, #countryTabs > *, #catTabs > *, #countryGrid > *, body .grid:has(.c-card) > .c-card {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    text-align: center !important;
-    gap: 2px !important;
-    min-height: 52px !important;
-    padding: 8px 6px !important;
-    border-radius: 14px !important;
-    font-size: 11.5px !important;
-    font-weight: 800 !important;
-    line-height: 1.25 !important;
-    color: #ffffff !important;
-    border: 1px solid rgba(255,255,255,0.28) !important;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14) !important;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.2) !important;
-    text-decoration: none !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    box-sizing: border-box !important;
-  }
-  .tabs > *:nth-child(10n+1), #tabs > *:nth-child(10n+1), #tabsEl > *:nth-child(10n+1), #countryTabs > *:nth-child(10n+1), #countryGrid > *:nth-child(10n+1) { background: linear-gradient(135deg, #a21caf 0%, #e11d48 100%) !important; }
-  .tabs > *:nth-child(10n+2), #tabs > *:nth-child(10n+2), #tabsEl > *:nth-child(10n+2), #countryTabs > *:nth-child(10n+2), #countryGrid > *:nth-child(10n+2) { background: linear-gradient(135deg, #0d9488 0%, #06b6d4 100%) !important; }
-  .tabs > *:nth-child(10n+3), #tabs > *:nth-child(10n+3), #tabsEl > *:nth-child(10n+3), #countryTabs > *:nth-child(10n+3), #countryGrid > *:nth-child(10n+3) { background: linear-gradient(135deg, #059669 0%, #b45309 100%) !important; }
-  .tabs > *:nth-child(10n+4), #tabs > *:nth-child(10n+4), #tabsEl > *:nth-child(10n+4), #countryTabs > *:nth-child(10n+4), #countryGrid > *:nth-child(10n+4) { background: linear-gradient(135deg, #0f4c5c 0%, #0284c7 100%) !important; }
-  .tabs > *:nth-child(10n+5), #tabs > *:nth-child(10n+5), #tabsEl > *:nth-child(10n+5), #countryTabs > *:nth-child(10n+5), #countryGrid > *:nth-child(10n+5) { background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%) !important; }
-  .tabs > *:nth-child(10n+6), #tabs > *:nth-child(10n+6), #tabsEl > *:nth-child(10n+6), #countryTabs > *:nth-child(10n+6), #countryGrid > *:nth-child(10n+6) { background: linear-gradient(135deg, #ea580c 0%, #f59e0b 100%) !important; }
-  .tabs > *:nth-child(10n+7), #tabs > *:nth-child(10n+7), #tabsEl > *:nth-child(10n+7), #countryTabs > *:nth-child(10n+7), #countryGrid > *:nth-child(10n+7) { background: linear-gradient(135deg, #db2777 0%, #f43f5e 100%) !important; }
-  .tabs > *:nth-child(10n+8), #tabs > *:nth-child(10n+8), #tabsEl > *:nth-child(10n+8), #countryTabs > *:nth-child(10n+8), #countryGrid > *:nth-child(10n+8) { background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%) !important; }
-  .tabs > *:nth-child(10n+9), #tabs > *:nth-child(10n+9), #tabsEl > *:nth-child(10n+9), #countryTabs > *:nth-child(10n+9), #countryGrid > *:nth-child(10n+9) { background: linear-gradient(135deg, #047857 0%, #14b8a6 100%) !important; }
-  .tabs > *:nth-child(10n+10), #tabs > *:nth-child(10n+10), #tabsEl > *:nth-child(10n+10), #countryTabs > *:nth-child(10n+10), #countryGrid > *:nth-child(10n+10) { background: linear-gradient(135deg, #b45309 0%, #eab308 100%) !important; }
-  .tabs > *.active, #tabs > *.active, #tabsEl > *.active, #countryTabs > *.active, #countryGrid > *.active {
-    border: 2.5px solid #fde047 !important;
-    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.5), 0 6px 14px rgba(0,0,0,0.28) !important;
-  }
+  
 </style>
 
 
-<style id="afaqNativeAd2x2">
-  #container-80418b4d2a821779103ea11921362980 { width: 100% !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; overflow: visible !important; }
-  #container-80418b4d2a821779103ea11921362980 > div > div[class*="stand"],
-  #container-80418b4d2a821779103ea11921362980 > div[class*="stand"],
-  #container-80418b4d2a821779103ea11921362980 [class*="bn-container"] {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 8px !important;
-    align-items: stretch !important;
-    width: 100% !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-  @media (min-width: 640px) {
-    #container-80418b4d2a821779103ea11921362980 > div > div[class*="stand"],
-    #container-80418b4d2a821779103ea11921362980 > div[class*="stand"],
-    #container-80418b4d2a821779103ea11921362980 [class*="bn-container"] {
-      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-      gap: 8px !important;
-    }
-  }
-  #container-80418b4d2a821779103ea11921362980 [class*="bn-container"] > *,
-  #container-80418b4d2a821779103ea11921362980 [class*="stand"] > * {
-    width: 100% !important; max-width: 100% !important; height: auto !important;
-    margin: 0 !important; padding: 6px !important; box-sizing: border-box !important;
-    background: #ffffff !important; border: 1px solid rgba(15,76,92,0.12) !important; border-radius: 10px !important;
-    display: flex !important; flex-direction: column !important; gap: 6px !important;
-  }
-  #container-80418b4d2a821779103ea11921362980 [class*="bn-container"] a,
-  #container-80418b4d2a821779103ea11921362980 [class*="stand"] a {
-    display: flex !important; flex-direction: column !important; width: 100% !important;
-    height: auto !important; overflow: visible !important; text-decoration: none !important;
-    gap: 5px !important; margin: 0 !important; padding: 0 !important;
-  }
-  #container-80418b4d2a821779103ea11921362980 img {
-    width: 100% !important; max-width: 100% !important; height: auto !important;
-    aspect-ratio: 16 / 10 !important; max-height: 140px !important;
-    object-fit: cover !important; border-radius: 8px !important; margin: 0 !important; display: block !important;
-  }
-  #container-80418b4d2a821779103ea11921362980 [class*="img"],
-  #container-80418b4d2a821779103ea11921362980 [class*="pic"] {
-    width: 100% !important; min-height: 92px !important; border-radius: 8px !important;
-    background-size: cover !important; background-position: center !important;
-    margin: 0 !important; padding: 0 !important; overflow: hidden !important;
-  }
-  #container-80418b4d2a821779103ea11921362980 [class*="title"] {
-    font-size: 11px !important; line-height: 1.35 !important; padding: 0 2px !important; margin: 0 !important;
-    display: -webkit-box !important; -webkit-line-clamp: 2 !important; -webkit-box-orient: vertical !important;
-    overflow: hidden !important; text-align: center !important; color: #0f172a !important;
-  }
-</style>
+
 <style id="afaqNativeDarkAddon">
   body.dark-mode #container-80418b4d2a821779103ea11921362980 [class*="bn-container"] > *,
   body.dark-mode #container-80418b4d2a821779103ea11921362980 [class*="stand"] > * {
@@ -849,6 +654,219 @@
     color: #f1f5f9 !important;
   }
 </style>
+
+
+<style id="afaqHubUnifiedV99">
+  /* ===== V99 UNIFIED /TV/-STYLE BUTTON GRID & VIBRANT HOMEPAGE GRADIENTS ===== */
+  html body #countriesBar,
+  html body #countryGrid,
+  html body #tabsEl,
+  html body .tabs,
+  html body .countries {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 14px !important;
+  }
+  @media (min-width: 768px) {
+    html body #countriesBar,
+    html body #countryGrid,
+    html body #tabsEl,
+    html body .countries {
+      grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+    }
+    html body .tabs:not(#tabsEl) {
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+    }
+  }
+
+  /* Match exact /tv/ button sizing & look across all 4 hubs (both light & dark mode) */
+  html body #countriesBar > *,
+  html body #countryGrid > *,
+  html body #tabsEl > *,
+  html body .tabs > *,
+  html body .countries > *,
+  html body.light-mode .tabs > .tab,
+  html body.light-mode .tabs > .tab:not(.active),
+  html body:not(.light-mode) .tabs > .tab,
+  html body:not(.light-mode) .tabs > .tab:not(.active),
+  html body.light-mode #tabsEl > .tab:not(.active),
+  html body:not(.light-mode) #tabsEl > .tab:not(.active) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 2px !important;
+    min-height: 48px !important;
+    height: auto !important;
+    padding: 7px 6px !important;
+    margin: 0 !important;
+    border-radius: 12px !important;
+    font-size: 11.5px !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14) !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22) !important;
+    text-decoration: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    cursor: pointer !important;
+    transition: transform .15s ease, filter .15s ease, box-shadow .15s ease !important;
+  }
+
+  /* Ensure inner spans/labels inside buttons stay pure white */
+  html body #countriesBar > * span,
+  html body #countryGrid > * span,
+  html body #countryGrid > * .c-name,
+  html body #countryGrid > * .c-sub,
+  html body #tabsEl > * span,
+  html body .tabs > * span {
+    color: #ffffff !important;
+  }
+
+  /* Vibrant Homepage Bento Gradients — high specificity beats light/dark overrides */
+  html body #countriesBar > *:nth-child(10n+1), html body #countryGrid > *:nth-child(10n+1), html body #tabsEl > *:nth-child(10n+1), html body .tabs > *:nth-child(10n+1), html body.light-mode .tabs > *:nth-child(10n+1), html body:not(.light-mode) .tabs > *:nth-child(10n+1) { background: linear-gradient(135deg, #a21caf 0%, #e11d48 100%) !important; }
+  html body #countriesBar > *:nth-child(10n+2), html body #countryGrid > *:nth-child(10n+2), html body #tabsEl > *:nth-child(10n+2), html body .tabs > *:nth-child(10n+2), html body.light-mode .tabs > *:nth-child(10n+2), html body:not(.light-mode) .tabs > *:nth-child(10n+2) { background: linear-gradient(135deg, #0d9488 0%, #06b6d4 100%) !important; }
+  html body #countriesBar > *:nth-child(10n+3), html body #countryGrid > *:nth-child(10n+3), html body #tabsEl > *:nth-child(10n+3), html body .tabs > *:nth-child(10n+3), html body.light-mode .tabs > *:nth-child(10n+3), html body:not(.light-mode) .tabs > *:nth-child(10n+3) { background: linear-gradient(135deg, #059669 0%, #b45309 100%) !important; }
+  html body #countriesBar > *:nth-child(10n+4), html body #countryGrid > *:nth-child(10n+4), html body #tabsEl > *:nth-child(10n+4), html body .tabs > *:nth-child(10n+4), html body.light-mode .tabs > *:nth-child(10n+4), html body:not(.light-mode) .tabs > *:nth-child(10n+4) { background: linear-gradient(135deg, #0f4c5c 0%, #0284c7 100%) !important; }
+  html body #countriesBar > *:nth-child(10n+5), html body #countryGrid > *:nth-child(10n+5), html body #tabsEl > *:nth-child(10n+5), html body .tabs > *:nth-child(10n+5), html body.light-mode .tabs > *:nth-child(10n+5), html body:not(.light-mode) .tabs > *:nth-child(10n+5) { background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%) !important; }
+  html body #countriesBar > *:nth-child(10n+6), html body #countryGrid > *:nth-child(10n+6), html body #tabsEl > *:nth-child(10n+6), html body .tabs > *:nth-child(10n+6), html body.light-mode .tabs > *:nth-child(10n+6), html body:not(.light-mode) .tabs > *:nth-child(10n+6) { background: linear-gradient(135deg, #ea580c 0%, #f59e0b 100%) !important; }
+  html body #countriesBar > *:nth-child(10n+7), html body #countryGrid > *:nth-child(10n+7), html body #tabsEl > *:nth-child(10n+7), html body .tabs > *:nth-child(10n+7), html body.light-mode .tabs > *:nth-child(10n+7), html body:not(.light-mode) .tabs > *:nth-child(10n+7) { background: linear-gradient(135deg, #db2777 0%, #f43f5e 100%) !important; }
+  html body #countriesBar > *:nth-child(10n+8), html body #countryGrid > *:nth-child(10n+8), html body #tabsEl > *:nth-child(10n+8), html body .tabs > *:nth-child(10n+8), html body.light-mode .tabs > *:nth-child(10n+8), html body:not(.light-mode) .tabs > *:nth-child(10n+8) { background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%) !important; }
+  html body #countriesBar > *:nth-child(10n+9), html body #countryGrid > *:nth-child(10n+9), html body #tabsEl > *:nth-child(10n+9), html body .tabs > *:nth-child(10n+9), html body.light-mode .tabs > *:nth-child(10n+9), html body:not(.light-mode) .tabs > *:nth-child(10n+9) { background: linear-gradient(135deg, #047857 0%, #14b8a6 100%) !important; }
+  html body #countriesBar > *:nth-child(10n+10), html body #countryGrid > *:nth-child(10n+10), html body #tabsEl > *:nth-child(10n+10), html body .tabs > *:nth-child(10n+10), html body.light-mode .tabs > *:nth-child(10n+10), html body:not(.light-mode) .tabs > *:nth-child(10n+10) { background: linear-gradient(135deg, #b45309 0%, #eab308 100%) !important; }
+
+  html body #countriesBar > *:hover,
+  html body #countryGrid > *:hover,
+  html body #tabsEl > *:hover,
+  html body .tabs > *:hover {
+    transform: translateY(-1px) !important;
+    filter: brightness(1.08) !important;
+  }
+
+  /* Active button — unmistakable gold ring */
+  html body #countriesBar > *.active,
+  html body #countryGrid > *.active,
+  html body #tabsEl > *.active,
+  html body .tabs > *.active,
+  html body.light-mode .tabs > *.active,
+  html body:not(.light-mode) .tabs > *.active {
+    border: 2.5px solid #fde047 !important;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.5), 0 6px 14px rgba(0, 0, 0, 0.28) !important;
+    transform: translateY(-1px) !important;
+  }
+
+  /* Keep /cams/ card height tight like /tv/ */
+  html body #countryGrid > .c-card .c-sub {
+    font-size: 9.5px !important;
+    opacity: 0.9 !important;
+    line-height: 1.15 !important;
+  }
+</style>
+
+
+<style id="afaqNativeAd2x2">
+  .ad-below {
+    margin: 16px 0 8px !important;
+    padding: 10px !important;
+    border-radius: 14px !important;
+    text-align: center !important;
+    background: #f6f1e7 !important;
+    border: 1px solid rgba(15, 76, 92, 0.14) !important;
+    overflow: hidden !important;
+  }
+  body.dark-mode .ad-below,
+  body:not(.light-mode) .ad-below {
+    background: rgba(19, 35, 41, 0.92) !important;
+    border-color: rgba(125, 211, 252, 0.24) !important;
+  }
+  #container-80418b4d2a821779103ea11921362980 {
+    direction: ltr !important;
+    text-align: left !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  #container-80418b4d2a821779103ea11921362980 > div,
+  #container-80418b4d2a821779103ea11921362980 [class*="stand"],
+  #container-80418b4d2a821779103ea11921362980 [class*="bn-container"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #container-80418b4d2a821779103ea11921362980 > div > div[class*="stand"],
+  #container-80418b4d2a821779103ea11921362980 > div[class*="stand"],
+  #container-80418b4d2a821779103ea11921362980 [class*="bn-container"] {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    align-items: stretch !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  @media (min-width: 640px) {
+    #container-80418b4d2a821779103ea11921362980 > div > div[class*="stand"],
+    #container-80418b4d2a821779103ea11921362980 > div[class*="stand"],
+    #container-80418b4d2a821779103ea11921362980 [class*="bn-container"] {
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
+  }
+  #container-80418b4d2a821779103ea11921362980 [class*="bn-container"] > *,
+  #container-80418b4d2a821779103ea11921362980 [class*="stand"] > * {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 6px !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(15, 76, 92, 0.12) !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+  }
+  #container-80418b4d2a821779103ea11921362980 a {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    text-decoration: none !important;
+  }
+  #container-80418b4d2a821779103ea11921362980 img {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 10 !important;
+    max-height: 150px !important;
+    object-fit: cover !important;
+    border-radius: 8px !important;
+    display: block !important;
+  }
+  #container-80418b4d2a821779103ea11921362980 [class*="title"] {
+    width: 100% !important;
+    font-size: 11.5px !important;
+    line-height: 1.35 !important;
+    text-align: center !important;
+    color: #0f172a !important;
+    padding: 4px 2px 2px !important;
+    margin: 0 !important;
+    word-break: break-word !important;
+  }
+</style>
+
 </head>
 <body>
   <div class="wrap">

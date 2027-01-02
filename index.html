@@ -3970,18 +3970,46 @@
       ru: { dir: 'ltr', t: 'Добро пожаловать в энциклопедию Afaq ✨', b: 'Читайте 1 212 статей и историй, смотрите ТВ, играйте и пользуйтесь умными инструментами!' },
       hi: { dir: 'ltr', t: 'Afaq विश्वकोश में आपका स्वागत है ✨', b: '1,212 लेख और कहानियाँ, लाइव टीवी, गेम्स, कुरान और स्मार्ट टूल्स का आनंद लें!' },
       ur: { dir: 'rtl', t: 'آفاق انسائیکلوپیڈیا میں خوش آمدید ✨', b: '1,212 مضامین اور کہانیاں، لائیو ٹی وی، گیمز، قرآن اور سمارٹ ٹولز دریافت کریں!' },
-      fa: { dir: 'rtl', t: 'به دانشنامه آفاق خوش آمدید ✨', b: '۱,۲۰۸ مقاله و داستان، تلویزیون زنده، بازی، قرآن و ابزارهای هوشمند را کشف کنید!' }
+      fa: { dir: 'rtl', t: 'به دانشنامه آفاق خوش آمدید ✨', b: '۱,۲۱۲ مقاله و داستان، تلویزیون زنده، بازی، قرآن و ابزارهای هوشمند را کشف کنید!' }
+    };
+
+    var subLabels = {
+      ar: '🔔 اشترك بالمدونة',
+      en: '🔔 Subscribe',
+      tr: '🔔 Bloga Abone Ol',
+      fr: "🔔 S'abonner",
+      es: '🔔 Suscribirse',
+      de: '🔔 Abonnieren',
+      it: '🔔 Iscriviti',
+      pt: '🔔 Inscrever-se',
+      ru: '🔔 Подписаться',
+      hi: '🔔 सब्सक्राइब करें',
+      ur: '🔔 سبسکرائب کریں',
+      fa: '🔔 عضویت در وبلاگ'
     };
 
     var savedLang = '';
     try { savedLang = (localStorage.getItem('afaq_lang') || localStorage.getItem('site_lang') || '').toLowerCase(); } catch (e) {}
-    var navLang = (navigator.language || navigator.userLanguage || 'ar').toLowerCase();
-    var pick = (savedLang || navLang || 'ar').split('-')[0];
+    var navList = [];
+    if (Array.isArray(navigator.languages) && navigator.languages.length) navList = navigator.languages;
+    else if (navigator.language || navigator.userLanguage) navList = [navigator.language || navigator.userLanguage];
+    var pick = '';
+    if (savedLang) {
+      pick = savedLang.split('-')[0];
+    } else {
+      for (var li = 0; li < navList.length; li++) {
+        var code = String(navList[li] || '').toLowerCase().split('-')[0];
+        if (msgs[code]) { pick = code; break; }
+      }
+    }
+    if (!pick) pick = 'ar';
     var m = msgs[pick] || msgs.ar;
 
     wp.setAttribute('dir', m.dir);
     if (wt) wt.textContent = m.t;
     if (wb) wb.textContent = m.b;
+    var wsLabelBtn = document.getElementById('welcomeSubscribeBtn');
+    if (wsLabelBtn) wsLabelBtn.textContent = subLabels[pick] || subLabels.ar;
     wp.style.display = 'flex';
 
     function hideWelcome() {

@@ -347,7 +347,7 @@
   <link rel="apple-touch-icon" href="https://ffaa1.com/apple-touch-icon.png" />
   <meta property="og:image" content="https://ffaa1.com/favicon.png" />
 
-<style id="afaqLuxuryThemeV93">
+<style id="afaqLuxuryThemeV95">
   /* ===== LIGHT MODE (DEFAULT — matches ffaa1.com homepage with STRONG readable contrast) ===== */
   body, body.light-mode {
     background: linear-gradient(180deg, #faf7f2 0%, #f1eadc 100%) !important;
@@ -588,7 +588,7 @@
     color: #f8fafc !important;
   }
 
-  /* ===== NATIVE BANNER 2x2 FULL-WIDTH CARDS (ZERO EMPTY MARGINS!) ===== */
+  /* ===== NATIVE BANNER 2x2 FULL-WIDTH CARDS (SAFE — never reveals hidden "Ad was closed" elements!) ===== */
   .ad-box, .ad-wrap, .ad-slot, .afaq-native-wrap {
     background: linear-gradient(135deg, #faf5ea 0%, #efe4ce 100%) !important;
     border: 1px solid #dfc9a2 !important;
@@ -610,28 +610,20 @@
     background: linear-gradient(135deg, #1a2f36 0%, #112126 100%) !important;
     border-color: #2c4a55 !important;
   }
-  #container-80418b4d2a821779103ea11921362980,
-  #container-80418b4d2a821779103ea11921362980 > div {
+  #container-80418b4d2a821779103ea11921362980 {
     width: 100% !important;
     max-width: 100% !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
+    overflow: hidden !important;
     box-sizing: border-box !important;
   }
   #container-80418b4d2a821779103ea11921362980 > div > div[class*="stand"],
   #container-80418b4d2a821779103ea11921362980 > div[class*="stand"],
-  #container-80418b4d2a821779103ea11921362980 [class*="bn-container"],
-  #container-80418b4d2a821779103ea11921362980 [class*="container-"] {
+  #container-80418b4d2a821779103ea11921362980 [class*="bn-container"] {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 8px !important;
     width: 100% !important;
     max-width: 100% !important;
-    justify-items: stretch !important;
-    align-items: stretch !important;
-    margin: 0 !important;
-    padding: 0 !important;
     box-sizing: border-box !important;
   }
   @media (min-width: 640px) {
@@ -648,66 +640,178 @@
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
-    flex: 1 1 100% !important;
-    justify-self: stretch !important;
-    align-self: stretch !important;
-    height: auto !important;
     margin: 0 !important;
     padding: 6px !important;
     box-sizing: border-box !important;
     background: #ffffff !important;
     border: 1px solid #e7decb !important;
     border-radius: 14px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 6px !important;
-    overflow: hidden !important;
-  }
-  #container-80418b4d2a821779103ea11921362980 [class*="bn-container"] > * > *,
-  #container-80418b4d2a821779103ea11921362980 > div > div[class*="stand"] > * > * {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    box-sizing: border-box !important;
   }
   #container-80418b4d2a821779103ea11921362980 img {
     width: 100% !important;
     max-width: 100% !important;
-    min-width: 100% !important;
     height: 112px !important;
     object-fit: cover !important;
     border-radius: 10px !important;
-    display: block !important;
-    margin: 0 !important;
-  }
-  #container-80418b4d2a821779103ea11921362980 a,
-  #container-80418b4d2a821779103ea11921362980 span,
-  #container-80418b4d2a821779103ea11921362980 p,
-  #container-80418b4d2a821779103ea11921362980 div[class*="title"] {
-    width: 100% !important;
-    max-width: 100% !important;
-    color: #0f172a !important;
-    font-size: 12px !important;
-    line-height: 1.35 !important;
-    height: auto !important;
-    max-height: none !important;
-    overflow: visible !important;
-    white-space: normal !important;
-    text-align: center !important;
-    font-weight: 700 !important;
   }
   body.dark-mode #container-80418b4d2a821779103ea11921362980 [class*="bn-container"] > *,
-  body.dark-mode #container-80418b4d2a821779103ea11921362980 > div > div[class*="stand"] > * {
+  body.dark-mode #container-80418b4d2a821779103ea11921362980 > div > div[class*="stand"] > *,
+  body.dark-mode #container-80418b4d2a821779103ea11921362980 > div[class*="stand"] > * {
     background: #132329 !important;
     border-color: #26414b !important;
   }
   body.dark-mode #container-80418b4d2a821779103ea11921362980 a,
   body.dark-mode #container-80418b4d2a821779103ea11921362980 span,
-  body.dark-mode #container-80418b4d2a821779103ea11921362980 p,
   body.dark-mode #container-80418b4d2a821779103ea11921362980 div[class*="title"] {
     color: #f1f5f9 !important;
+  }
+
+  /* ===== EXTRA CONTRAST POLISH (1000736153 & 1000736154) ===== */
+  /* Force Home button in ALL 4 hubs to vivid emerald with PURE WHITE text (beats inline styles!) */
+  body .topbar a.btn[href="/"], body header a.btn[href="/"],
+  body.light-mode .topbar a.btn[href="/"], body.light-mode header a.btn[href="/"],
+  body .topbar .actions a.btn, body header .actions a.btn,
+  body .topbar a[href="/"], body header a[href="/"] {
+    background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%) !important;
+    color: #ffffff !important;
+    border: 1.5px solid rgba(153, 246, 228, 0.65) !important;
+    opacity: 1 !important;
+  }
+  /* Darker, crystal-clear text on bottom notes, hints, captions & "إعلان" label */
+  body .note, body .notice, body .hint, body .info, body .footnote, body .tip,
+  body .caption, body footer, body footer p, body .ad-label, body .afaq-bottom-ad > div:first-child,
+  body.light-mode .note, body.light-mode .notice, body.light-mode .hint, body.light-mode .footnote {
+    color: #1e293b !important;
+    opacity: 1 !important;
+  }
+  body .note strong, body .notice strong, body .footnote strong, body .info strong {
+    color: #0b3c49 !important;
+  }
+  body .note, body .notice, body .footnote {
+    background: #ffffff !important;
+    border: 1px solid #d6c9b4 !important;
+  }
+  body.dark-mode .note, body.dark-mode .notice, body.dark-mode .hint, body.dark-mode .footnote,
+  body.dark-mode footer, body.dark-mode footer p, body.dark-mode .afaq-bottom-ad > div:first-child {
+    color: #e2e8f0 !important;
+    background: #132329 !important;
+    border-color: #24404a !important;
+  }
+  /* Darker "بث حي مباشر" badge inside /cams/ .c-card */
+  body .c-card .c-sub, body .c-card span, body .c-card small, body.light-mode .c-card .c-sub {
+    color: #0f766e !important;
+    font-weight: 800 !important;
+    opacity: 1 !important;
+  }
+  body.dark-mode .c-card .c-sub, body.dark-mode .c-card span {
+    color: #5eead4 !important;
+  }
+
+  /* ===== V95: COMPACT /CAMS/ CARDS + COLORFUL HOMEPAGE-STYLE COUNTRY BUTTONS ACROSS ALL 4 HUBS ===== */
+  /* Shrink /cams/ country cards to compact uniform pills matching /tv/, /radio/, /news/ */
+  body .grid:has(.c-card) {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  @media (min-width: 640px) {
+    body .grid:has(.c-card) {
+      grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+      gap: 7px !important;
+    }
+  }
+  body .c-card {
+    min-height: 48px !important;
+    padding: 6px 4px !important;
+    border-radius: 12px !important;
+    gap: 2px !important;
+    border: 1px solid rgba(255,255,255,0.28) !important;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.14) !important;
+  }
+  body .c-card .c-name {
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    color: #ffffff !important;
+    font-weight: 900 !important;
+  }
+  body .c-card .c-sub, body .c-card span, body .c-card small,
+  body.light-mode .c-card .c-sub, body.dark-mode .c-card .c-sub, body.dark-mode .c-card span {
+    font-size: 9.5px !important;
+    color: rgba(255,255,255,0.92) !important;
+    font-weight: 700 !important;
+  }
+
+  /* Compact uniform buttons for /tv/, /radio/, /news/ tabs */
+  .tabs, #tabs, .countries, #countries, .pills, #countryPills {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  @media (min-width: 640px) {
+    .tabs, #tabs, .countries, #countries, .pills, #countryPills {
+      grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+      gap: 7px !important;
+    }
+  }
+  .tabs button, #tabs button, .countries button, #countries button, .pills button, #countryPills button,
+  .tab, .pill, .country-btn {
+    min-height: 44px !important;
+    padding: 6px 5px !important;
+    font-size: 11.5px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,0.28) !important;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12) !important;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.18) !important;
+    transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease !important;
+  }
+  .tabs button:hover, #tabs button:hover, .tab:hover, .pill:hover, body .c-card:hover {
+    transform: translateY(-1px) !important;
+    filter: brightness(1.08) !important;
+  }
+
+  /* 10-color cycling palette matching ffaa1.com homepage bento & category cards */
+  .tabs button:nth-child(10n+1), #tabs button:nth-child(10n+1), .countries button:nth-child(10n+1), .pills button:nth-child(10n+1), body .grid:has(.c-card) .c-card:nth-child(10n+1) {
+    background: linear-gradient(135deg, #0f4c5c 0%, #1f7a8c 100%) !important;
+  }
+  .tabs button:nth-child(10n+2), #tabs button:nth-child(10n+2), .countries button:nth-child(10n+2), .pills button:nth-child(10n+2), body .grid:has(.c-card) .c-card:nth-child(10n+2) {
+    background: linear-gradient(135deg, #094532 0%, #158f67 100%) !important;
+  }
+  .tabs button:nth-child(10n+3), #tabs button:nth-child(10n+3), .countries button:nth-child(10n+3), .pills button:nth-child(10n+3), body .grid:has(.c-card) .c-card:nth-child(10n+3) {
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%) !important;
+  }
+  .tabs button:nth-child(10n+4), #tabs button:nth-child(10n+4), .countries button:nth-child(10n+4), .pills button:nth-child(10n+4), body .grid:has(.c-card) .c-card:nth-child(10n+4) {
+    background: linear-gradient(135deg, #b45309 0%, #d97706 100%) !important;
+  }
+  .tabs button:nth-child(10n+5), #tabs button:nth-child(10n+5), .countries button:nth-child(10n+5), .pills button:nth-child(10n+5), body .grid:has(.c-card) .c-card:nth-child(10n+5) {
+    background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%) !important;
+  }
+  .tabs button:nth-child(10n+6), #tabs button:nth-child(10n+6), .countries button:nth-child(10n+6), .pills button:nth-child(10n+6), body .grid:has(.c-card) .c-card:nth-child(10n+6) {
+    background: linear-gradient(135deg, #be123c 0%, #e11d48 100%) !important;
+  }
+  .tabs button:nth-child(10n+7), #tabs button:nth-child(10n+7), .countries button:nth-child(10n+7), .pills button:nth-child(10n+7), body .grid:has(.c-card) .c-card:nth-child(10n+7) {
+    background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 100%) !important;
+  }
+  .tabs button:nth-child(10n+8), #tabs button:nth-child(10n+8), .countries button:nth-child(10n+8), .pills button:nth-child(10n+8), body .grid:has(.c-card) .c-card:nth-child(10n+8) {
+    background: linear-gradient(135deg, #4338ca 0%, #6366f1 100%) !important;
+  }
+  .tabs button:nth-child(10n+9), #tabs button:nth-child(10n+9), .countries button:nth-child(10n+9), .pills button:nth-child(10n+9), body .grid:has(.c-card) .c-card:nth-child(10n+9) {
+    background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%) !important;
+  }
+  .tabs button:nth-child(10n+10), #tabs button:nth-child(10n+10), .countries button:nth-child(10n+10), .pills button:nth-child(10n+10), body .grid:has(.c-card) .c-card:nth-child(10n+10) {
+    background: linear-gradient(135deg, #9a3412 0%, #ea580c 100%) !important;
+  }
+
+  /* Active country gets unmistakable gold glow ring */
+  .tabs button.active, #tabs button.active, .countries button.active, .pills button.active,
+  .tab.active, .pill.active, .country-btn.active, body .grid:has(.c-card) .c-card.active {
+    border: 2.5px solid #fde047 !important;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.45), 0 6px 14px rgba(0,0,0,0.28) !important;
+    transform: translateY(-1px) scale(1.02) !important;
+  }
+  /* Ensure text inside dark-mode colorful buttons stays pure crisp white */
+  body.dark-mode .tabs button, body.dark-mode #tabs button, body.dark-mode .tab, body.dark-mode .pill,
+  body.dark-mode .countries button, body.dark-mode .pills button, body.dark-mode .c-card .c-name {
+    color: #ffffff !important;
   }
 </style>
 
